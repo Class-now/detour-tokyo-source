@@ -1,0 +1,488 @@
+[
+  {
+    "railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "from": "odpt.Station:TokyoMetro.Marunouchi.Shinjuku",
+    "to": "odpt.Station:TokyoMetro.Marunouchi.ShinjukuSanchome",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "from": "odpt.Station:TokyoMetro.Marunouchi.ShinjukuSanchome",
+    "to": "odpt.Station:TokyoMetro.Marunouchi.ShinjukuGyoemmae",
+    "minutes": 1
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "from": "odpt.Station:TokyoMetro.Marunouchi.ShinjukuGyoemmae",
+    "to": "odpt.Station:TokyoMetro.Marunouchi.YotsuyaSanchome",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "from": "odpt.Station:TokyoMetro.Marunouchi.YotsuyaSanchome",
+    "to": "odpt.Station:TokyoMetro.Marunouchi.Yotsuya",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "from": "odpt.Station:TokyoMetro.Marunouchi.Yotsuya",
+    "to": "odpt.Station:TokyoMetro.Marunouchi.AkasakaMitsuke",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "from": "odpt.Station:TokyoMetro.Marunouchi.AkasakaMitsuke",
+    "to": "odpt.Station:TokyoMetro.Marunouchi.KokkaiGijidomae",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "from": "odpt.Station:TokyoMetro.Marunouchi.KokkaiGijidomae",
+    "to": "odpt.Station:TokyoMetro.Marunouchi.Kasumigaseki",
+    "minutes": 1
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "from": "odpt.Station:TokyoMetro.Marunouchi.Kasumigaseki",
+    "to": "odpt.Station:TokyoMetro.Marunouchi.Ginza",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "from": "odpt.Station:TokyoMetro.Marunouchi.Ginza",
+    "to": "odpt.Station:TokyoMetro.Marunouchi.Tokyo",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "from": "odpt.Station:TokyoMetro.Marunouchi.Tokyo",
+    "to": "odpt.Station:TokyoMetro.Marunouchi.Otemachi",
+    "minutes": 1
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "from": "odpt.Station:TokyoMetro.Marunouchi.Otemachi",
+    "to": "odpt.Station:TokyoMetro.Marunouchi.Awajicho",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "from": "odpt.Station:TokyoMetro.Marunouchi.Awajicho",
+    "to": "odpt.Station:TokyoMetro.Marunouchi.Ochanomizu",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "from": "odpt.Station:TokyoMetro.Marunouchi.Ochanomizu",
+    "to": "odpt.Station:TokyoMetro.Marunouchi.HongoSanchome",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "from": "odpt.Station:TokyoMetro.Marunouchi.HongoSanchome",
+    "to": "odpt.Station:TokyoMetro.Marunouchi.Korakuen",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Ginza",
+    "from": "odpt.Station:TokyoMetro.Ginza.Shibuya",
+    "to": "odpt.Station:TokyoMetro.Ginza.OmoteSando",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Ginza",
+    "from": "odpt.Station:TokyoMetro.Ginza.OmoteSando",
+    "to": "odpt.Station:TokyoMetro.Ginza.Gaiemmae",
+    "minutes": 1
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Ginza",
+    "from": "odpt.Station:TokyoMetro.Ginza.Gaiemmae",
+    "to": "odpt.Station:TokyoMetro.Ginza.AoyamaItchome",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Ginza",
+    "from": "odpt.Station:TokyoMetro.Ginza.AoyamaItchome",
+    "to": "odpt.Station:TokyoMetro.Ginza.AkasakaMitsuke",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Ginza",
+    "from": "odpt.Station:TokyoMetro.Ginza.AkasakaMitsuke",
+    "to": "odpt.Station:TokyoMetro.Ginza.TameikeSanno",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Ginza",
+    "from": "odpt.Station:TokyoMetro.Ginza.TameikeSanno",
+    "to": "odpt.Station:TokyoMetro.Ginza.Toranomon",
+    "minutes": 1
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Ginza",
+    "from": "odpt.Station:TokyoMetro.Ginza.Toranomon",
+    "to": "odpt.Station:TokyoMetro.Ginza.Shimbashi",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Ginza",
+    "from": "odpt.Station:TokyoMetro.Ginza.Shimbashi",
+    "to": "odpt.Station:TokyoMetro.Ginza.Ginza",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Ginza",
+    "from": "odpt.Station:TokyoMetro.Ginza.Ginza",
+    "to": "odpt.Station:TokyoMetro.Ginza.Kyobashi",
+    "minutes": 1
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Ginza",
+    "from": "odpt.Station:TokyoMetro.Ginza.Kyobashi",
+    "to": "odpt.Station:TokyoMetro.Ginza.Nihombashi",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Ginza",
+    "from": "odpt.Station:TokyoMetro.Ginza.Nihombashi",
+    "to": "odpt.Station:TokyoMetro.Ginza.Mitsukoshimae",
+    "minutes": 1
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Ginza",
+    "from": "odpt.Station:TokyoMetro.Ginza.Mitsukoshimae",
+    "to": "odpt.Station:TokyoMetro.Ginza.Kanda",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Ginza",
+    "from": "odpt.Station:TokyoMetro.Ginza.Kanda",
+    "to": "odpt.Station:TokyoMetro.Ginza.Suehirocho",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Ginza",
+    "from": "odpt.Station:TokyoMetro.Ginza.Suehirocho",
+    "to": "odpt.Station:TokyoMetro.Ginza.UenoHirokoji",
+    "minutes": 1
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Ginza",
+    "from": "odpt.Station:TokyoMetro.Ginza.UenoHirokoji",
+    "to": "odpt.Station:TokyoMetro.Ginza.Ueno",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Chiyoda",
+    "from": "odpt.Station:TokyoMetro.Chiyoda.MeijiJingumae",
+    "to": "odpt.Station:TokyoMetro.Chiyoda.OmoteSando",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Chiyoda",
+    "from": "odpt.Station:TokyoMetro.Chiyoda.OmoteSando",
+    "to": "odpt.Station:TokyoMetro.Chiyoda.Nogizaka",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Chiyoda",
+    "from": "odpt.Station:TokyoMetro.Chiyoda.Nogizaka",
+    "to": "odpt.Station:TokyoMetro.Chiyoda.Akasaka",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Chiyoda",
+    "from": "odpt.Station:TokyoMetro.Chiyoda.Akasaka",
+    "to": "odpt.Station:TokyoMetro.Chiyoda.KokkaiGijidomae",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Chiyoda",
+    "from": "odpt.Station:TokyoMetro.Chiyoda.KokkaiGijidomae",
+    "to": "odpt.Station:TokyoMetro.Chiyoda.Kasumigaseki",
+    "minutes": 1
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Chiyoda",
+    "from": "odpt.Station:TokyoMetro.Chiyoda.Kasumigaseki",
+    "to": "odpt.Station:TokyoMetro.Chiyoda.Hibiya",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Chiyoda",
+    "from": "odpt.Station:TokyoMetro.Chiyoda.Hibiya",
+    "to": "odpt.Station:TokyoMetro.Chiyoda.Nijubashimae",
+    "minutes": 1
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Chiyoda",
+    "from": "odpt.Station:TokyoMetro.Chiyoda.Nijubashimae",
+    "to": "odpt.Station:TokyoMetro.Chiyoda.Otemachi",
+    "minutes": 1
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Chiyoda",
+    "from": "odpt.Station:TokyoMetro.Chiyoda.Otemachi",
+    "to": "odpt.Station:TokyoMetro.Chiyoda.ShinOchanomizu",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Hanzomon",
+    "from": "odpt.Station:TokyoMetro.Hanzomon.Shibuya",
+    "to": "odpt.Station:TokyoMetro.Hanzomon.OmoteSando",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Hanzomon",
+    "from": "odpt.Station:TokyoMetro.Hanzomon.OmoteSando",
+    "to": "odpt.Station:TokyoMetro.Hanzomon.AoyamaItchome",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Hanzomon",
+    "from": "odpt.Station:TokyoMetro.Hanzomon.AoyamaItchome",
+    "to": "odpt.Station:TokyoMetro.Hanzomon.Nagatacho",
+    "minutes": 3
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Hanzomon",
+    "from": "odpt.Station:TokyoMetro.Hanzomon.Nagatacho",
+    "to": "odpt.Station:TokyoMetro.Hanzomon.Hanzomon",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Hanzomon",
+    "from": "odpt.Station:TokyoMetro.Hanzomon.Hanzomon",
+    "to": "odpt.Station:TokyoMetro.Hanzomon.Kudanshita",
+    "minutes": 3
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Hanzomon",
+    "from": "odpt.Station:TokyoMetro.Hanzomon.Kudanshita",
+    "to": "odpt.Station:TokyoMetro.Hanzomon.Jimbocho",
+    "minutes": 1
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Hanzomon",
+    "from": "odpt.Station:TokyoMetro.Hanzomon.Jimbocho",
+    "to": "odpt.Station:TokyoMetro.Hanzomon.Otemachi",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Hanzomon",
+    "from": "odpt.Station:TokyoMetro.Hanzomon.Otemachi",
+    "to": "odpt.Station:TokyoMetro.Hanzomon.Mitsukoshimae",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Tozai",
+    "from": "odpt.Station:TokyoMetro.Tozai.Iidabashi",
+    "to": "odpt.Station:TokyoMetro.Tozai.Kudanshita",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Tozai",
+    "from": "odpt.Station:TokyoMetro.Tozai.Kudanshita",
+    "to": "odpt.Station:TokyoMetro.Tozai.Takebashi",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Tozai",
+    "from": "odpt.Station:TokyoMetro.Tozai.Takebashi",
+    "to": "odpt.Station:TokyoMetro.Tozai.Otemachi",
+    "minutes": 1
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Tozai",
+    "from": "odpt.Station:TokyoMetro.Tozai.Otemachi",
+    "to": "odpt.Station:TokyoMetro.Tozai.Nihombashi",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:TokyoMetro.Tozai",
+    "from": "odpt.Station:TokyoMetro.Tozai.Nihombashi",
+    "to": "odpt.Station:TokyoMetro.Tozai.Kayabacho",
+    "minutes": 1
+  },
+  {
+    "railway": "odpt.Railway:Toei.Mita",
+    "from": "odpt.Station:Toei.Mita.Mita",
+    "to": "odpt.Station:Toei.Mita.Shibakoen",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Mita",
+    "from": "odpt.Station:Toei.Mita.Shibakoen",
+    "to": "odpt.Station:Toei.Mita.Onarimon",
+    "minutes": 1
+  },
+  {
+    "railway": "odpt.Railway:Toei.Mita",
+    "from": "odpt.Station:Toei.Mita.Onarimon",
+    "to": "odpt.Station:Toei.Mita.Uchisaiwaicho",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Mita",
+    "from": "odpt.Station:Toei.Mita.Uchisaiwaicho",
+    "to": "odpt.Station:Toei.Mita.Hibiya",
+    "minutes": 1
+  },
+  {
+    "railway": "odpt.Railway:Toei.Mita",
+    "from": "odpt.Station:Toei.Mita.Hibiya",
+    "to": "odpt.Station:Toei.Mita.Otemachi",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Mita",
+    "from": "odpt.Station:Toei.Mita.Otemachi",
+    "to": "odpt.Station:Toei.Mita.Jimbocho",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Mita",
+    "from": "odpt.Station:Toei.Mita.Jimbocho",
+    "to": "odpt.Station:Toei.Mita.Suidobashi",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Mita",
+    "from": "odpt.Station:Toei.Mita.Suidobashi",
+    "to": "odpt.Station:Toei.Mita.Kasuga",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Shinjuku",
+    "from": "odpt.Station:Toei.Shinjuku.Shinjuku",
+    "to": "odpt.Station:Toei.Shinjuku.ShinjukuSanchome",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Shinjuku",
+    "from": "odpt.Station:Toei.Shinjuku.ShinjukuSanchome",
+    "to": "odpt.Station:Toei.Shinjuku.Akebonobashi",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Shinjuku",
+    "from": "odpt.Station:Toei.Shinjuku.Akebonobashi",
+    "to": "odpt.Station:Toei.Shinjuku.Ichigaya",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Shinjuku",
+    "from": "odpt.Station:Toei.Shinjuku.Ichigaya",
+    "to": "odpt.Station:Toei.Shinjuku.Kudanshita",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Shinjuku",
+    "from": "odpt.Station:Toei.Shinjuku.Kudanshita",
+    "to": "odpt.Station:Toei.Shinjuku.Jimbocho",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Shinjuku",
+    "from": "odpt.Station:Toei.Shinjuku.Jimbocho",
+    "to": "odpt.Station:Toei.Shinjuku.Ogawamachi",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Shinjuku",
+    "from": "odpt.Station:Toei.Shinjuku.Ogawamachi",
+    "to": "odpt.Station:Toei.Shinjuku.Iwamotocho",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Oedo",
+    "from": "odpt.Station:Toei.Oedo.Tochomae",
+    "to": "odpt.Station:Toei.Oedo.ShinjukuNishiguchi",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Oedo",
+    "from": "odpt.Station:Toei.Oedo.ShinjukuNishiguchi",
+    "to": "odpt.Station:Toei.Oedo.HigashiShinjuku",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Oedo",
+    "from": "odpt.Station:Toei.Oedo.HigashiShinjuku",
+    "to": "odpt.Station:Toei.Oedo.WakamatsuKawada",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Oedo",
+    "from": "odpt.Station:Toei.Oedo.WakamatsuKawada",
+    "to": "odpt.Station:Toei.Oedo.UshigomeYanagicho",
+    "minutes": 1
+  },
+  {
+    "railway": "odpt.Railway:Toei.Oedo",
+    "from": "odpt.Station:Toei.Oedo.UshigomeYanagicho",
+    "to": "odpt.Station:Toei.Oedo.UshigomeKagurazaka",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Oedo",
+    "from": "odpt.Station:Toei.Oedo.UshigomeKagurazaka",
+    "to": "odpt.Station:Toei.Oedo.Iidabashi",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Oedo",
+    "from": "odpt.Station:Toei.Oedo.Iidabashi",
+    "to": "odpt.Station:Toei.Oedo.Kasuga",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Oedo",
+    "from": "odpt.Station:Toei.Oedo.Kasuga",
+    "to": "odpt.Station:Toei.Oedo.HongoSanchome",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Oedo",
+    "from": "odpt.Station:Toei.Oedo.HongoSanchome",
+    "to": "odpt.Station:Toei.Oedo.UenoOkachimachi",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Oedo",
+    "from": "odpt.Station:Toei.Oedo.Shinjuku",
+    "to": "odpt.Station:Toei.Oedo.Yoyogi",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Oedo",
+    "from": "odpt.Station:Toei.Oedo.Yoyogi",
+    "to": "odpt.Station:Toei.Oedo.KokuritsuKyogijo",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Oedo",
+    "from": "odpt.Station:Toei.Oedo.KokuritsuKyogijo",
+    "to": "odpt.Station:Toei.Oedo.AoyamaItchome",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Oedo",
+    "from": "odpt.Station:Toei.Oedo.AoyamaItchome",
+    "to": "odpt.Station:Toei.Oedo.Roppongi",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Oedo",
+    "from": "odpt.Station:Toei.Oedo.Roppongi",
+    "to": "odpt.Station:Toei.Oedo.Azabujuban",
+    "minutes": 2
+  },
+  {
+    "railway": "odpt.Railway:Toei.Oedo",
+    "from": "odpt.Station:Toei.Oedo.Azabujuban",
+    "to": "odpt.Station:Toei.Oedo.Daimon",
+    "minutes": 3
+  }
+]

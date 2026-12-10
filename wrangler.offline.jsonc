@@ -1,0 +1,17 @@
+// Offline config: no AI or KV bindings, serves fixtures/odpt/* (labelled "sample data") with an in-memory cache.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "detour-tokyo-offline",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/", "/index.html"] },
+  "vars": {
+    "ODPT_BASE_URL": "https://api.odpt.org/api/v4/",
+    "ODPT_PUBLIC_BASE_URL": "https://api-public.odpt.org/api/v4/",
+    "ODPT_CHALLENGE_BASE_URL": "https://api-challenge.odpt.org/api/v4/",
+    "GTFS_API_BASE_URL": "https://api.gtfs-data.jp/v2/",
+    "CONTACT_EMAIL": "contact@example.com",
+    "DATA_MODE": "fixtures"
+  }
+}

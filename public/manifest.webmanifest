@@ -1,0 +1,11 @@
+{
+  "name": "Detour Tokyo",
+  "short_name": "Detour Tokyo",
+  "description": "Multilingual, step-free help when your Tokyo train stops",
+  "start_url": "/#now",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b5394",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

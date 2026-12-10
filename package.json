@@ -1,0 +1,31 @@
+{
+  "name": "detour-tokyo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Multilingual, step-free help when your Tokyo train stops (ODPT Challenge 2026)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "data": "node scripts/build-data.mjs",
+    "build": "node scripts/build-data.mjs --if-missing && esbuild src/client/main.ts --bundle --minify --format=esm --target=es2022 --outfile=public/app.js",
+    "dev": "node scripts/build-data.mjs --fixtures && npm run build && wrangler dev -c wrangler.offline.jsonc --port 8797",
+    "deploy": "node scripts/build-data.mjs --strict && npm run build && wrangler deploy",
+    "pretypecheck": "node scripts/build-data.mjs --if-missing",
+    "typecheck": "tsc --noEmit",
+    "pretest": "node scripts/build-data.mjs --if-missing",
+    "test": "vitest run",
+    "smoke": "npm run build && node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261109.1",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.65.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0",
+    "wrangler": "^4.159.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261109.1": true
+  }
+}

@@ -1,0 +1,138 @@
+[
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000132",
+    "@type": "odpt:TrainInformation",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "dct:valid": "2026-11-10T08:20:00+09:00",
+    "owl:sameAs": "odpt.TrainInformation:TokyoMetro.Marunouchi",
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "odpt:timeOfOrigin": "2026-11-10T07:52:00+09:00",
+    "odpt:trainInformationStatus": {
+      "ja": "運転見合わせ",
+      "en": "Operation suspended"
+    },
+    "odpt:trainInformationCause": {
+      "ja": "車両故障",
+      "en": "Vehicle malfunction"
+    },
+    "odpt:trainInformationRange": {
+      "ja": "銀座駅～御茶ノ水駅間",
+      "en": "Between Ginza and Ochanomizu"
+    },
+    "odpt:stationFrom": "odpt.Station:TokyoMetro.Marunouchi.Ginza",
+    "odpt:stationTo": "odpt.Station:TokyoMetro.Marunouchi.Ochanomizu",
+    "odpt:resumeEstimate": "2026-11-10T09:30:00+09:00",
+    "odpt:transferRailways": [
+      "odpt.Railway:TokyoMetro.Chiyoda",
+      "odpt.Railway:Toei.Mita"
+    ],
+    "odpt:trainInformationText": {
+      "ja": "7時52分頃、東京駅で発生した車両故障の影響で、丸ノ内線は銀座駅～御茶ノ水駅間の運転を見合わせています。運転再開は9時30分頃を見込んでいます。千代田線、都営三田線への振替輸送を実施しています。",
+      "en": "Due to a vehicle malfunction at Tokyo Station at around 7:52, Marunouchi Line service between Ginza and Ochanomizu is suspended. Service is expected to resume at around 9:30. Transfer to the Chiyoda Line and Toei Mita Line is available."
+    }
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000133",
+    "@type": "odpt:TrainInformation",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "dct:valid": "2026-11-10T08:20:00+09:00",
+    "owl:sameAs": "odpt.TrainInformation:TokyoMetro.Ginza",
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Ginza",
+    "odpt:timeOfOrigin": "2026-11-10T08:15:00+09:00",
+    "odpt:trainInformationText": {
+      "ja": "現在、平常どおり運転しています。",
+      "en": "Trains are operating normally."
+    }
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000134",
+    "@type": "odpt:TrainInformation",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "dct:valid": "2026-11-10T08:20:00+09:00",
+    "owl:sameAs": "odpt.TrainInformation:TokyoMetro.Chiyoda",
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Chiyoda",
+    "odpt:timeOfOrigin": "2026-11-10T08:15:00+09:00",
+    "odpt:trainInformationText": {
+      "ja": "現在、平常どおり運転しています。",
+      "en": "Trains are operating normally."
+    }
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000135",
+    "@type": "odpt:TrainInformation",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "dct:valid": "2026-11-10T08:20:00+09:00",
+    "owl:sameAs": "odpt.TrainInformation:TokyoMetro.Hanzomon",
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Hanzomon",
+    "odpt:timeOfOrigin": "2026-11-10T08:15:00+09:00",
+    "odpt:trainInformationText": {
+      "ja": "現在、平常どおり運転しています。",
+      "en": "Trains are operating normally."
+    }
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000136",
+    "@type": "odpt:TrainInformation",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "dct:valid": "2026-11-10T08:20:00+09:00",
+    "owl:sameAs": "odpt.TrainInformation:TokyoMetro.Tozai",
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Tozai",
+    "odpt:timeOfOrigin": "2026-11-10T08:15:00+09:00",
+    "odpt:trainInformationText": {
+      "ja": "現在、平常どおり運転しています。",
+      "en": "Trains are operating normally."
+    }
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000137",
+    "@type": "odpt:TrainInformation",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "dct:valid": "2026-11-10T08:20:00+09:00",
+    "owl:sameAs": "odpt.TrainInformation:Toei.Mita",
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Mita",
+    "odpt:timeOfOrigin": "2026-11-10T08:05:00+09:00",
+    "odpt:trainInformationText": {
+      "ja": "８時０５分頃、混雑の影響で、三田線の一部列車に最大１５分程度の遅れが出ています。"
+    }
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000138",
+    "@type": "odpt:TrainInformation",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "dct:valid": "2026-11-10T08:20:00+09:00",
+    "owl:sameAs": "odpt.TrainInformation:Toei.Shinjuku",
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Shinjuku",
+    "odpt:timeOfOrigin": "2026-11-10T08:15:00+09:00",
+    "odpt:trainInformationText": {
+      "ja": "現在、１５分以上の遅延はありません。"
+    }
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000139",
+    "@type": "odpt:TrainInformation",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "dct:valid": "2026-11-10T08:20:00+09:00",
+    "owl:sameAs": "odpt.TrainInformation:Toei.Oedo",
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Oedo",
+    "odpt:timeOfOrigin": "2026-11-10T08:15:00+09:00",
+    "odpt:trainInformationText": {
+      "ja": "現在、１５分以上の遅延はありません。"
+    }
+  }
+]

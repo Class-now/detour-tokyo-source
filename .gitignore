@@ -1,0 +1,21 @@
+node_modules/
+dist/
+dist-dry/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.dev.vars.example
+public/app.js
+public/app.js.map
+coverage/
+out/
+test-results/
+*.log
+.DS_Store
+# Data built from licensed sources at deploy time (see docs/data-licenses.md)
+data/raw/
+data/*.json
+
+# demo recordings (scripts/record-demo.mjs)
+docs/demo/

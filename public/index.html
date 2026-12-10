@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Multilingual, step-free help when your Tokyo train stops: live line status, plain-language explanations and accessible detours." />
+    <meta name="theme-color" content="#0b5394" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#10161f" media="(prefers-color-scheme: dark)" />
+    <title>Detour Tokyo</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#app">Skip to content</a>
+    <header class="top">
+      <h1><span aria-hidden="true" class="logo">⤳</span> Detour Tokyo</h1>
+      <p id="tagline"></p>
+    </header>
+    <nav id="nav" aria-label="Main"></nav>
+    <div id="banner"></div>
+    <main id="app" tabindex="-1"></main>
+    <footer id="footer" lang="ja">
+      <p id="foot-sources"><span id="foot-sources-label">データ</span>: <span lang="ja">公共交通オープンデータセンター（ODPT）・東京都交通局・国土交通省 歩行空間ナビゲーションデータプラットフォーム（ほこナビ）・国土交通省 Project LINKS</span></p>
+      <p id="foot-time"><span id="foot-built">データの時点：駅・路線のデータの作成日時と運行情報の取得時刻をここに表示します。</span> <span id="foot-fetched"></span></p>
+      <p id="foot-contact"><span id="foot-contact-label">このアプリへのお問い合わせ：</span> <a id="foot-email" href="mailto:shotaro.takakura@gmail.com">shotaro.takakura@gmail.com</a></p>
+      <p id="foot-disclaimer">鉄道事業者や公共交通オープンデータセンターの公式の案内ではありません。データの正確さ・完全さは保証しません。このアプリの表示内容について、鉄道事業者に問い合わせないでください。</p>
+      <p id="foot-about"><a href="#about">Detour Tokyo について / About</a></p>
+    </footer>
+    <div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <noscript><p>Detour Tokyo needs JavaScript.</p></noscript>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

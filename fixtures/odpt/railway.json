@@ -1,0 +1,866 @@
+[
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000003",
+    "@type": "odpt:Railway",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Railway:TokyoMetro.Marunouchi",
+    "dc:title": "丸ノ内線",
+    "odpt:railwayTitle": {
+      "ja": "丸ノ内線",
+      "en": "Marunouchi Line"
+    },
+    "odpt:kana": "",
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:lineCode": "M",
+    "odpt:color": "#F62E36",
+    "odpt:stationOrder": [
+      {
+        "odpt:index": 1,
+        "odpt:station": "odpt.Station:TokyoMetro.Marunouchi.Shinjuku",
+        "odpt:stationTitle": {
+          "ja": "新宿",
+          "en": "Shinjuku"
+        }
+      },
+      {
+        "odpt:index": 2,
+        "odpt:station": "odpt.Station:TokyoMetro.Marunouchi.ShinjukuSanchome",
+        "odpt:stationTitle": {
+          "ja": "新宿三丁目",
+          "en": "Shinjuku-sanchome"
+        }
+      },
+      {
+        "odpt:index": 3,
+        "odpt:station": "odpt.Station:TokyoMetro.Marunouchi.ShinjukuGyoemmae",
+        "odpt:stationTitle": {
+          "ja": "新宿御苑前",
+          "en": "Shinjuku-gyoemmae"
+        }
+      },
+      {
+        "odpt:index": 4,
+        "odpt:station": "odpt.Station:TokyoMetro.Marunouchi.YotsuyaSanchome",
+        "odpt:stationTitle": {
+          "ja": "四谷三丁目",
+          "en": "Yotsuya-sanchome"
+        }
+      },
+      {
+        "odpt:index": 5,
+        "odpt:station": "odpt.Station:TokyoMetro.Marunouchi.Yotsuya",
+        "odpt:stationTitle": {
+          "ja": "四ツ谷",
+          "en": "Yotsuya"
+        }
+      },
+      {
+        "odpt:index": 6,
+        "odpt:station": "odpt.Station:TokyoMetro.Marunouchi.AkasakaMitsuke",
+        "odpt:stationTitle": {
+          "ja": "赤坂見附",
+          "en": "Akasaka-mitsuke"
+        }
+      },
+      {
+        "odpt:index": 7,
+        "odpt:station": "odpt.Station:TokyoMetro.Marunouchi.KokkaiGijidomae",
+        "odpt:stationTitle": {
+          "ja": "国会議事堂前",
+          "en": "Kokkai-gijidomae"
+        }
+      },
+      {
+        "odpt:index": 8,
+        "odpt:station": "odpt.Station:TokyoMetro.Marunouchi.Kasumigaseki",
+        "odpt:stationTitle": {
+          "ja": "霞ケ関",
+          "en": "Kasumigaseki"
+        }
+      },
+      {
+        "odpt:index": 9,
+        "odpt:station": "odpt.Station:TokyoMetro.Marunouchi.Ginza",
+        "odpt:stationTitle": {
+          "ja": "銀座",
+          "en": "Ginza"
+        }
+      },
+      {
+        "odpt:index": 10,
+        "odpt:station": "odpt.Station:TokyoMetro.Marunouchi.Tokyo",
+        "odpt:stationTitle": {
+          "ja": "東京",
+          "en": "Tokyo"
+        }
+      },
+      {
+        "odpt:index": 11,
+        "odpt:station": "odpt.Station:TokyoMetro.Marunouchi.Otemachi",
+        "odpt:stationTitle": {
+          "ja": "大手町",
+          "en": "Otemachi"
+        }
+      },
+      {
+        "odpt:index": 12,
+        "odpt:station": "odpt.Station:TokyoMetro.Marunouchi.Awajicho",
+        "odpt:stationTitle": {
+          "ja": "淡路町",
+          "en": "Awajicho"
+        }
+      },
+      {
+        "odpt:index": 13,
+        "odpt:station": "odpt.Station:TokyoMetro.Marunouchi.Ochanomizu",
+        "odpt:stationTitle": {
+          "ja": "御茶ノ水",
+          "en": "Ochanomizu"
+        }
+      },
+      {
+        "odpt:index": 14,
+        "odpt:station": "odpt.Station:TokyoMetro.Marunouchi.HongoSanchome",
+        "odpt:stationTitle": {
+          "ja": "本郷三丁目",
+          "en": "Hongo-sanchome"
+        }
+      },
+      {
+        "odpt:index": 15,
+        "odpt:station": "odpt.Station:TokyoMetro.Marunouchi.Korakuen",
+        "odpt:stationTitle": {
+          "ja": "後楽園",
+          "en": "Korakuen"
+        }
+      }
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000004",
+    "@type": "odpt:Railway",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Railway:TokyoMetro.Ginza",
+    "dc:title": "銀座線",
+    "odpt:railwayTitle": {
+      "ja": "銀座線",
+      "en": "Ginza Line"
+    },
+    "odpt:kana": "",
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:lineCode": "G",
+    "odpt:color": "#FF9500",
+    "odpt:stationOrder": [
+      {
+        "odpt:index": 1,
+        "odpt:station": "odpt.Station:TokyoMetro.Ginza.Shibuya",
+        "odpt:stationTitle": {
+          "ja": "渋谷",
+          "en": "Shibuya"
+        }
+      },
+      {
+        "odpt:index": 2,
+        "odpt:station": "odpt.Station:TokyoMetro.Ginza.OmoteSando",
+        "odpt:stationTitle": {
+          "ja": "表参道",
+          "en": "Omote-sando"
+        }
+      },
+      {
+        "odpt:index": 3,
+        "odpt:station": "odpt.Station:TokyoMetro.Ginza.Gaiemmae",
+        "odpt:stationTitle": {
+          "ja": "外苑前",
+          "en": "Gaiemmae"
+        }
+      },
+      {
+        "odpt:index": 4,
+        "odpt:station": "odpt.Station:TokyoMetro.Ginza.AoyamaItchome",
+        "odpt:stationTitle": {
+          "ja": "青山一丁目",
+          "en": "Aoyama-itchome"
+        }
+      },
+      {
+        "odpt:index": 5,
+        "odpt:station": "odpt.Station:TokyoMetro.Ginza.AkasakaMitsuke",
+        "odpt:stationTitle": {
+          "ja": "赤坂見附",
+          "en": "Akasaka-mitsuke"
+        }
+      },
+      {
+        "odpt:index": 6,
+        "odpt:station": "odpt.Station:TokyoMetro.Ginza.TameikeSanno",
+        "odpt:stationTitle": {
+          "ja": "溜池山王",
+          "en": "Tameike-sanno"
+        }
+      },
+      {
+        "odpt:index": 7,
+        "odpt:station": "odpt.Station:TokyoMetro.Ginza.Toranomon",
+        "odpt:stationTitle": {
+          "ja": "虎ノ門",
+          "en": "Toranomon"
+        }
+      },
+      {
+        "odpt:index": 8,
+        "odpt:station": "odpt.Station:TokyoMetro.Ginza.Shimbashi",
+        "odpt:stationTitle": {
+          "ja": "新橋",
+          "en": "Shimbashi"
+        }
+      },
+      {
+        "odpt:index": 9,
+        "odpt:station": "odpt.Station:TokyoMetro.Ginza.Ginza",
+        "odpt:stationTitle": {
+          "ja": "銀座",
+          "en": "Ginza"
+        }
+      },
+      {
+        "odpt:index": 10,
+        "odpt:station": "odpt.Station:TokyoMetro.Ginza.Kyobashi",
+        "odpt:stationTitle": {
+          "ja": "京橋",
+          "en": "Kyobashi"
+        }
+      },
+      {
+        "odpt:index": 11,
+        "odpt:station": "odpt.Station:TokyoMetro.Ginza.Nihombashi",
+        "odpt:stationTitle": {
+          "ja": "日本橋",
+          "en": "Nihombashi"
+        }
+      },
+      {
+        "odpt:index": 12,
+        "odpt:station": "odpt.Station:TokyoMetro.Ginza.Mitsukoshimae",
+        "odpt:stationTitle": {
+          "ja": "三越前",
+          "en": "Mitsukoshimae"
+        }
+      },
+      {
+        "odpt:index": 13,
+        "odpt:station": "odpt.Station:TokyoMetro.Ginza.Kanda",
+        "odpt:stationTitle": {
+          "ja": "神田",
+          "en": "Kanda"
+        }
+      },
+      {
+        "odpt:index": 14,
+        "odpt:station": "odpt.Station:TokyoMetro.Ginza.Suehirocho",
+        "odpt:stationTitle": {
+          "ja": "末広町",
+          "en": "Suehirocho"
+        }
+      },
+      {
+        "odpt:index": 15,
+        "odpt:station": "odpt.Station:TokyoMetro.Ginza.UenoHirokoji",
+        "odpt:stationTitle": {
+          "ja": "上野広小路",
+          "en": "Ueno-hirokoji"
+        }
+      },
+      {
+        "odpt:index": 16,
+        "odpt:station": "odpt.Station:TokyoMetro.Ginza.Ueno",
+        "odpt:stationTitle": {
+          "ja": "上野",
+          "en": "Ueno"
+        }
+      }
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000005",
+    "@type": "odpt:Railway",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Railway:TokyoMetro.Chiyoda",
+    "dc:title": "千代田線",
+    "odpt:railwayTitle": {
+      "ja": "千代田線",
+      "en": "Chiyoda Line"
+    },
+    "odpt:kana": "",
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:lineCode": "C",
+    "odpt:color": "#00BB85",
+    "odpt:stationOrder": [
+      {
+        "odpt:index": 1,
+        "odpt:station": "odpt.Station:TokyoMetro.Chiyoda.MeijiJingumae",
+        "odpt:stationTitle": {
+          "ja": "明治神宮前〈原宿〉",
+          "en": "Meiji-jingumae <Harajuku>"
+        }
+      },
+      {
+        "odpt:index": 2,
+        "odpt:station": "odpt.Station:TokyoMetro.Chiyoda.OmoteSando",
+        "odpt:stationTitle": {
+          "ja": "表参道",
+          "en": "Omote-sando"
+        }
+      },
+      {
+        "odpt:index": 3,
+        "odpt:station": "odpt.Station:TokyoMetro.Chiyoda.Nogizaka",
+        "odpt:stationTitle": {
+          "ja": "乃木坂",
+          "en": "Nogizaka"
+        }
+      },
+      {
+        "odpt:index": 4,
+        "odpt:station": "odpt.Station:TokyoMetro.Chiyoda.Akasaka",
+        "odpt:stationTitle": {
+          "ja": "赤坂",
+          "en": "Akasaka"
+        }
+      },
+      {
+        "odpt:index": 5,
+        "odpt:station": "odpt.Station:TokyoMetro.Chiyoda.KokkaiGijidomae",
+        "odpt:stationTitle": {
+          "ja": "国会議事堂前",
+          "en": "Kokkai-gijidomae"
+        }
+      },
+      {
+        "odpt:index": 6,
+        "odpt:station": "odpt.Station:TokyoMetro.Chiyoda.Kasumigaseki",
+        "odpt:stationTitle": {
+          "ja": "霞ケ関",
+          "en": "Kasumigaseki"
+        }
+      },
+      {
+        "odpt:index": 7,
+        "odpt:station": "odpt.Station:TokyoMetro.Chiyoda.Hibiya",
+        "odpt:stationTitle": {
+          "ja": "日比谷",
+          "en": "Hibiya"
+        }
+      },
+      {
+        "odpt:index": 8,
+        "odpt:station": "odpt.Station:TokyoMetro.Chiyoda.Nijubashimae",
+        "odpt:stationTitle": {
+          "ja": "二重橋前〈丸の内〉",
+          "en": "Nijubashimae <Marunouchi>"
+        }
+      },
+      {
+        "odpt:index": 9,
+        "odpt:station": "odpt.Station:TokyoMetro.Chiyoda.Otemachi",
+        "odpt:stationTitle": {
+          "ja": "大手町",
+          "en": "Otemachi"
+        }
+      },
+      {
+        "odpt:index": 10,
+        "odpt:station": "odpt.Station:TokyoMetro.Chiyoda.ShinOchanomizu",
+        "odpt:stationTitle": {
+          "ja": "新御茶ノ水",
+          "en": "Shin-ochanomizu"
+        }
+      }
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000006",
+    "@type": "odpt:Railway",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Railway:TokyoMetro.Hanzomon",
+    "dc:title": "半蔵門線",
+    "odpt:railwayTitle": {
+      "ja": "半蔵門線",
+      "en": "Hanzomon Line"
+    },
+    "odpt:kana": "",
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:lineCode": "Z",
+    "odpt:color": "#8F76D6",
+    "odpt:stationOrder": [
+      {
+        "odpt:index": 1,
+        "odpt:station": "odpt.Station:TokyoMetro.Hanzomon.Shibuya",
+        "odpt:stationTitle": {
+          "ja": "渋谷",
+          "en": "Shibuya"
+        }
+      },
+      {
+        "odpt:index": 2,
+        "odpt:station": "odpt.Station:TokyoMetro.Hanzomon.OmoteSando",
+        "odpt:stationTitle": {
+          "ja": "表参道",
+          "en": "Omote-sando"
+        }
+      },
+      {
+        "odpt:index": 3,
+        "odpt:station": "odpt.Station:TokyoMetro.Hanzomon.AoyamaItchome",
+        "odpt:stationTitle": {
+          "ja": "青山一丁目",
+          "en": "Aoyama-itchome"
+        }
+      },
+      {
+        "odpt:index": 4,
+        "odpt:station": "odpt.Station:TokyoMetro.Hanzomon.Nagatacho",
+        "odpt:stationTitle": {
+          "ja": "永田町",
+          "en": "Nagatacho"
+        }
+      },
+      {
+        "odpt:index": 5,
+        "odpt:station": "odpt.Station:TokyoMetro.Hanzomon.Hanzomon",
+        "odpt:stationTitle": {
+          "ja": "半蔵門",
+          "en": "Hanzomon"
+        }
+      },
+      {
+        "odpt:index": 6,
+        "odpt:station": "odpt.Station:TokyoMetro.Hanzomon.Kudanshita",
+        "odpt:stationTitle": {
+          "ja": "九段下",
+          "en": "Kudanshita"
+        }
+      },
+      {
+        "odpt:index": 7,
+        "odpt:station": "odpt.Station:TokyoMetro.Hanzomon.Jimbocho",
+        "odpt:stationTitle": {
+          "ja": "神保町",
+          "en": "Jimbocho"
+        }
+      },
+      {
+        "odpt:index": 8,
+        "odpt:station": "odpt.Station:TokyoMetro.Hanzomon.Otemachi",
+        "odpt:stationTitle": {
+          "ja": "大手町",
+          "en": "Otemachi"
+        }
+      },
+      {
+        "odpt:index": 9,
+        "odpt:station": "odpt.Station:TokyoMetro.Hanzomon.Mitsukoshimae",
+        "odpt:stationTitle": {
+          "ja": "三越前",
+          "en": "Mitsukoshimae"
+        }
+      }
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000007",
+    "@type": "odpt:Railway",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Railway:TokyoMetro.Tozai",
+    "dc:title": "東西線",
+    "odpt:railwayTitle": {
+      "ja": "東西線",
+      "en": "Tozai Line"
+    },
+    "odpt:kana": "",
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:lineCode": "T",
+    "odpt:color": "#009BBF",
+    "odpt:stationOrder": [
+      {
+        "odpt:index": 1,
+        "odpt:station": "odpt.Station:TokyoMetro.Tozai.Iidabashi",
+        "odpt:stationTitle": {
+          "ja": "飯田橋",
+          "en": "Iidabashi"
+        }
+      },
+      {
+        "odpt:index": 2,
+        "odpt:station": "odpt.Station:TokyoMetro.Tozai.Kudanshita",
+        "odpt:stationTitle": {
+          "ja": "九段下",
+          "en": "Kudanshita"
+        }
+      },
+      {
+        "odpt:index": 3,
+        "odpt:station": "odpt.Station:TokyoMetro.Tozai.Takebashi",
+        "odpt:stationTitle": {
+          "ja": "竹橋",
+          "en": "Takebashi"
+        }
+      },
+      {
+        "odpt:index": 4,
+        "odpt:station": "odpt.Station:TokyoMetro.Tozai.Otemachi",
+        "odpt:stationTitle": {
+          "ja": "大手町",
+          "en": "Otemachi"
+        }
+      },
+      {
+        "odpt:index": 5,
+        "odpt:station": "odpt.Station:TokyoMetro.Tozai.Nihombashi",
+        "odpt:stationTitle": {
+          "ja": "日本橋",
+          "en": "Nihombashi"
+        }
+      },
+      {
+        "odpt:index": 6,
+        "odpt:station": "odpt.Station:TokyoMetro.Tozai.Kayabacho",
+        "odpt:stationTitle": {
+          "ja": "茅場町",
+          "en": "Kayabacho"
+        }
+      }
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000008",
+    "@type": "odpt:Railway",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Railway:Toei.Mita",
+    "dc:title": "都営三田線",
+    "odpt:railwayTitle": {
+      "ja": "都営三田線",
+      "en": "Toei Mita Line"
+    },
+    "odpt:kana": "",
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:lineCode": "I",
+    "odpt:color": "#0079C2",
+    "odpt:stationOrder": [
+      {
+        "odpt:index": 1,
+        "odpt:station": "odpt.Station:Toei.Mita.Mita",
+        "odpt:stationTitle": {
+          "ja": "三田",
+          "en": "Mita"
+        }
+      },
+      {
+        "odpt:index": 2,
+        "odpt:station": "odpt.Station:Toei.Mita.Shibakoen",
+        "odpt:stationTitle": {
+          "ja": "芝公園",
+          "en": "Shibakoen"
+        }
+      },
+      {
+        "odpt:index": 3,
+        "odpt:station": "odpt.Station:Toei.Mita.Onarimon",
+        "odpt:stationTitle": {
+          "ja": "御成門",
+          "en": "Onarimon"
+        }
+      },
+      {
+        "odpt:index": 4,
+        "odpt:station": "odpt.Station:Toei.Mita.Uchisaiwaicho",
+        "odpt:stationTitle": {
+          "ja": "内幸町",
+          "en": "Uchisaiwaicho"
+        }
+      },
+      {
+        "odpt:index": 5,
+        "odpt:station": "odpt.Station:Toei.Mita.Hibiya",
+        "odpt:stationTitle": {
+          "ja": "日比谷",
+          "en": "Hibiya"
+        }
+      },
+      {
+        "odpt:index": 6,
+        "odpt:station": "odpt.Station:Toei.Mita.Otemachi",
+        "odpt:stationTitle": {
+          "ja": "大手町",
+          "en": "Otemachi"
+        }
+      },
+      {
+        "odpt:index": 7,
+        "odpt:station": "odpt.Station:Toei.Mita.Jimbocho",
+        "odpt:stationTitle": {
+          "ja": "神保町",
+          "en": "Jimbocho"
+        }
+      },
+      {
+        "odpt:index": 8,
+        "odpt:station": "odpt.Station:Toei.Mita.Suidobashi",
+        "odpt:stationTitle": {
+          "ja": "水道橋",
+          "en": "Suidobashi"
+        }
+      },
+      {
+        "odpt:index": 9,
+        "odpt:station": "odpt.Station:Toei.Mita.Kasuga",
+        "odpt:stationTitle": {
+          "ja": "春日",
+          "en": "Kasuga"
+        }
+      }
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000009",
+    "@type": "odpt:Railway",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Railway:Toei.Shinjuku",
+    "dc:title": "都営新宿線",
+    "odpt:railwayTitle": {
+      "ja": "都営新宿線",
+      "en": "Toei Shinjuku Line"
+    },
+    "odpt:kana": "",
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:lineCode": "S",
+    "odpt:color": "#6CBB5A",
+    "odpt:stationOrder": [
+      {
+        "odpt:index": 1,
+        "odpt:station": "odpt.Station:Toei.Shinjuku.Shinjuku",
+        "odpt:stationTitle": {
+          "ja": "新宿",
+          "en": "Shinjuku"
+        }
+      },
+      {
+        "odpt:index": 2,
+        "odpt:station": "odpt.Station:Toei.Shinjuku.ShinjukuSanchome",
+        "odpt:stationTitle": {
+          "ja": "新宿三丁目",
+          "en": "Shinjuku-sanchome"
+        }
+      },
+      {
+        "odpt:index": 3,
+        "odpt:station": "odpt.Station:Toei.Shinjuku.Akebonobashi",
+        "odpt:stationTitle": {
+          "ja": "曙橋",
+          "en": "Akebonobashi"
+        }
+      },
+      {
+        "odpt:index": 4,
+        "odpt:station": "odpt.Station:Toei.Shinjuku.Ichigaya",
+        "odpt:stationTitle": {
+          "ja": "市ヶ谷",
+          "en": "Ichigaya"
+        }
+      },
+      {
+        "odpt:index": 5,
+        "odpt:station": "odpt.Station:Toei.Shinjuku.Kudanshita",
+        "odpt:stationTitle": {
+          "ja": "九段下",
+          "en": "Kudanshita"
+        }
+      },
+      {
+        "odpt:index": 6,
+        "odpt:station": "odpt.Station:Toei.Shinjuku.Jimbocho",
+        "odpt:stationTitle": {
+          "ja": "神保町",
+          "en": "Jimbocho"
+        }
+      },
+      {
+        "odpt:index": 7,
+        "odpt:station": "odpt.Station:Toei.Shinjuku.Ogawamachi",
+        "odpt:stationTitle": {
+          "ja": "小川町",
+          "en": "Ogawamachi"
+        }
+      },
+      {
+        "odpt:index": 8,
+        "odpt:station": "odpt.Station:Toei.Shinjuku.Iwamotocho",
+        "odpt:stationTitle": {
+          "ja": "岩本町",
+          "en": "Iwamotocho"
+        }
+      }
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000010",
+    "@type": "odpt:Railway",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Railway:Toei.Oedo",
+    "dc:title": "都営大江戸線",
+    "odpt:railwayTitle": {
+      "ja": "都営大江戸線",
+      "en": "Toei Oedo Line"
+    },
+    "odpt:kana": "",
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:lineCode": "E",
+    "odpt:color": "#B6007A",
+    "odpt:stationOrder": [
+      {
+        "odpt:index": 1,
+        "odpt:station": "odpt.Station:Toei.Oedo.Tochomae",
+        "odpt:stationTitle": {
+          "ja": "都庁前",
+          "en": "Tochomae"
+        }
+      },
+      {
+        "odpt:index": 2,
+        "odpt:station": "odpt.Station:Toei.Oedo.ShinjukuNishiguchi",
+        "odpt:stationTitle": {
+          "ja": "新宿西口",
+          "en": "Shinjuku-nishiguchi"
+        }
+      },
+      {
+        "odpt:index": 3,
+        "odpt:station": "odpt.Station:Toei.Oedo.HigashiShinjuku",
+        "odpt:stationTitle": {
+          "ja": "東新宿",
+          "en": "Higashi-shinjuku"
+        }
+      },
+      {
+        "odpt:index": 4,
+        "odpt:station": "odpt.Station:Toei.Oedo.WakamatsuKawada",
+        "odpt:stationTitle": {
+          "ja": "若松河田",
+          "en": "Wakamatsu-kawada"
+        }
+      },
+      {
+        "odpt:index": 5,
+        "odpt:station": "odpt.Station:Toei.Oedo.UshigomeYanagicho",
+        "odpt:stationTitle": {
+          "ja": "牛込柳町",
+          "en": "Ushigome-yanagicho"
+        }
+      },
+      {
+        "odpt:index": 6,
+        "odpt:station": "odpt.Station:Toei.Oedo.UshigomeKagurazaka",
+        "odpt:stationTitle": {
+          "ja": "牛込神楽坂",
+          "en": "Ushigome-kagurazaka"
+        }
+      },
+      {
+        "odpt:index": 7,
+        "odpt:station": "odpt.Station:Toei.Oedo.Iidabashi",
+        "odpt:stationTitle": {
+          "ja": "飯田橋",
+          "en": "Iidabashi"
+        }
+      },
+      {
+        "odpt:index": 8,
+        "odpt:station": "odpt.Station:Toei.Oedo.Kasuga",
+        "odpt:stationTitle": {
+          "ja": "春日",
+          "en": "Kasuga"
+        }
+      },
+      {
+        "odpt:index": 9,
+        "odpt:station": "odpt.Station:Toei.Oedo.HongoSanchome",
+        "odpt:stationTitle": {
+          "ja": "本郷三丁目",
+          "en": "Hongo-sanchome"
+        }
+      },
+      {
+        "odpt:index": 10,
+        "odpt:station": "odpt.Station:Toei.Oedo.UenoOkachimachi",
+        "odpt:stationTitle": {
+          "ja": "上野御徒町",
+          "en": "Ueno-okachimachi"
+        }
+      },
+      {
+        "odpt:index": 11,
+        "odpt:station": "odpt.Station:Toei.Oedo.Shinjuku",
+        "odpt:stationTitle": {
+          "ja": "新宿",
+          "en": "Shinjuku"
+        }
+      },
+      {
+        "odpt:index": 12,
+        "odpt:station": "odpt.Station:Toei.Oedo.Yoyogi",
+        "odpt:stationTitle": {
+          "ja": "代々木",
+          "en": "Yoyogi"
+        }
+      },
+      {
+        "odpt:index": 13,
+        "odpt:station": "odpt.Station:Toei.Oedo.KokuritsuKyogijo",
+        "odpt:stationTitle": {
+          "ja": "国立競技場",
+          "en": "Kokuritsu-kyogijo"
+        }
+      },
+      {
+        "odpt:index": 14,
+        "odpt:station": "odpt.Station:Toei.Oedo.AoyamaItchome",
+        "odpt:stationTitle": {
+          "ja": "青山一丁目",
+          "en": "Aoyama-itchome"
+        }
+      },
+      {
+        "odpt:index": 15,
+        "odpt:station": "odpt.Station:Toei.Oedo.Roppongi",
+        "odpt:stationTitle": {
+          "ja": "六本木",
+          "en": "Roppongi"
+        }
+      },
+      {
+        "odpt:index": 16,
+        "odpt:station": "odpt.Station:Toei.Oedo.Azabujuban",
+        "odpt:stationTitle": {
+          "ja": "麻布十番",
+          "en": "Azabu-juban"
+        }
+      },
+      {
+        "odpt:index": 17,
+        "odpt:station": "odpt.Station:Toei.Oedo.Daimon",
+        "odpt:stationTitle": {
+          "ja": "大門",
+          "en": "Daimon"
+        }
+      }
+    ]
+  }
+]

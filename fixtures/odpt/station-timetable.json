@@ -1,0 +1,56 @@
+[
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000140",
+    "@type": "odpt:StationTimetable",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.StationTimetable:TokyoMetro.Marunouchi.Otemachi.TokyoMetro.Ogikubo.Weekday",
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "odpt:station": "odpt.Station:TokyoMetro.Marunouchi.Otemachi",
+    "odpt:railDirection": "odpt.RailDirection:TokyoMetro.Ogikubo",
+    "odpt:calendar": "odpt.Calendar:Weekday",
+    "odpt:stationTimetableObject": [
+      {
+        "odpt:departureTime": "08:00",
+        "odpt:destinationStation": [
+          "odpt.Station:TokyoMetro.Marunouchi.Ogikubo"
+        ],
+        "odpt:train": "odpt.Train:TokyoMetro.Marunouchi.A0800",
+        "odpt:trainType": "odpt.TrainType:TokyoMetro.Local"
+      },
+      {
+        "odpt:departureTime": "08:02",
+        "odpt:destinationStation": [
+          "odpt.Station:TokyoMetro.Marunouchi.Ogikubo"
+        ],
+        "odpt:train": "odpt.Train:TokyoMetro.Marunouchi.A0801",
+        "odpt:trainType": "odpt.TrainType:TokyoMetro.Local"
+      },
+      {
+        "odpt:departureTime": "08:04",
+        "odpt:destinationStation": [
+          "odpt.Station:TokyoMetro.Marunouchi.Ogikubo"
+        ],
+        "odpt:train": "odpt.Train:TokyoMetro.Marunouchi.A0802",
+        "odpt:trainType": "odpt.TrainType:TokyoMetro.Local"
+      },
+      {
+        "odpt:departureTime": "08:06",
+        "odpt:destinationStation": [
+          "odpt.Station:TokyoMetro.Marunouchi.Ogikubo"
+        ],
+        "odpt:train": "odpt.Train:TokyoMetro.Marunouchi.A0803",
+        "odpt:trainType": "odpt.TrainType:TokyoMetro.Local"
+      },
+      {
+        "odpt:departureTime": "08:08",
+        "odpt:destinationStation": [
+          "odpt.Station:TokyoMetro.Marunouchi.Ogikubo"
+        ],
+        "odpt:train": "odpt.Train:TokyoMetro.Marunouchi.A0804",
+        "odpt:trainType": "odpt.TrainType:TokyoMetro.Local"
+      }
+    ]
+  }
+]

@@ -1,0 +1,2100 @@
+[
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000011",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Marunouchi.Shinjuku",
+    "dc:title": "新宿",
+    "odpt:stationTitle": {
+      "ja": "新宿",
+      "en": "Shinjuku",
+      "ja-Hrkt": "しんじゅく",
+      "ko": "신주쿠",
+      "zh-Hans": "新宿",
+      "zh-Hant": "新宿"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "odpt:stationCode": "M08",
+    "geo:lat": 35.6919,
+    "geo:long": 139.7006,
+    "odpt:connectingRailway": [
+      "odpt.Railway:Toei.Shinjuku",
+      "odpt.Railway:Toei.Oedo"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000012",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Shinjuku.Shinjuku",
+    "dc:title": "新宿",
+    "odpt:stationTitle": {
+      "ja": "新宿",
+      "en": "Shinjuku",
+      "ja-Hrkt": "しんじゅく",
+      "ko": "신주쿠",
+      "zh-Hans": "新宿",
+      "zh-Hant": "新宿"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Shinjuku",
+    "odpt:stationCode": "S-01",
+    "geo:lat": 35.6919,
+    "geo:long": 139.7006,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Marunouchi",
+      "odpt.Railway:Toei.Oedo"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000013",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Oedo.Shinjuku",
+    "dc:title": "新宿",
+    "odpt:stationTitle": {
+      "ja": "新宿",
+      "en": "Shinjuku",
+      "ja-Hrkt": "しんじゅく",
+      "ko": "신주쿠",
+      "zh-Hans": "新宿",
+      "zh-Hant": "新宿"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Oedo",
+    "odpt:stationCode": "E-27",
+    "geo:lat": 35.6919,
+    "geo:long": 139.7006,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Marunouchi",
+      "odpt.Railway:Toei.Shinjuku"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000014",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Marunouchi.ShinjukuSanchome",
+    "dc:title": "新宿三丁目",
+    "odpt:stationTitle": {
+      "ja": "新宿三丁目",
+      "en": "Shinjuku-sanchome",
+      "ja-Hrkt": "しんじゅくさんちょうめ",
+      "ko": "신주쿠산초메",
+      "zh-Hans": "新宿三丁目",
+      "zh-Hant": "新宿三丁目"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "odpt:stationCode": "M09",
+    "geo:lat": 35.6907,
+    "geo:long": 139.7066,
+    "odpt:connectingRailway": [
+      "odpt.Railway:Toei.Shinjuku"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000015",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Shinjuku.ShinjukuSanchome",
+    "dc:title": "新宿三丁目",
+    "odpt:stationTitle": {
+      "ja": "新宿三丁目",
+      "en": "Shinjuku-sanchome",
+      "ja-Hrkt": "しんじゅくさんちょうめ",
+      "ko": "신주쿠산초메",
+      "zh-Hans": "新宿三丁目",
+      "zh-Hant": "新宿三丁目"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Shinjuku",
+    "odpt:stationCode": "S-02",
+    "geo:lat": 35.6907,
+    "geo:long": 139.7066,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Marunouchi"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000016",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Marunouchi.ShinjukuGyoemmae",
+    "dc:title": "新宿御苑前",
+    "odpt:stationTitle": {
+      "ja": "新宿御苑前",
+      "en": "Shinjuku-gyoemmae",
+      "ja-Hrkt": "しんじゅくぎょえんまえ",
+      "ko": "신주쿠교엔마에",
+      "zh-Hans": "新宿御苑前",
+      "zh-Hant": "新宿御苑前"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "odpt:stationCode": "M10",
+    "geo:lat": 35.6885,
+    "geo:long": 139.7105,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000017",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Marunouchi.YotsuyaSanchome",
+    "dc:title": "四谷三丁目",
+    "odpt:stationTitle": {
+      "ja": "四谷三丁目",
+      "en": "Yotsuya-sanchome",
+      "ja-Hrkt": "よつやさんちょうめ",
+      "ko": "요쓰야산초메",
+      "zh-Hans": "四谷三丁目",
+      "zh-Hant": "四谷三丁目"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "odpt:stationCode": "M11",
+    "geo:lat": 35.688,
+    "geo:long": 139.7203,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000018",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Marunouchi.Yotsuya",
+    "dc:title": "四ツ谷",
+    "odpt:stationTitle": {
+      "ja": "四ツ谷",
+      "en": "Yotsuya",
+      "ja-Hrkt": "よつや",
+      "ko": "요쓰야",
+      "zh-Hans": "四谷",
+      "zh-Hant": "四谷"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "odpt:stationCode": "M12",
+    "geo:lat": 35.6847,
+    "geo:long": 139.7302,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000019",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Marunouchi.AkasakaMitsuke",
+    "dc:title": "赤坂見附",
+    "odpt:stationTitle": {
+      "ja": "赤坂見附",
+      "en": "Akasaka-mitsuke",
+      "ja-Hrkt": "あかさかみつけ",
+      "ko": "아카사카미쓰케",
+      "zh-Hans": "赤坂见附",
+      "zh-Hant": "赤坂見附"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "odpt:stationCode": "M13",
+    "geo:lat": 35.677,
+    "geo:long": 139.7371,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Ginza"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000020",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Ginza.AkasakaMitsuke",
+    "dc:title": "赤坂見附",
+    "odpt:stationTitle": {
+      "ja": "赤坂見附",
+      "en": "Akasaka-mitsuke",
+      "ja-Hrkt": "あかさかみつけ",
+      "ko": "아카사카미쓰케",
+      "zh-Hans": "赤坂见附",
+      "zh-Hant": "赤坂見附"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Ginza",
+    "odpt:stationCode": "G05",
+    "geo:lat": 35.677,
+    "geo:long": 139.7371,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Marunouchi"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000021",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Marunouchi.KokkaiGijidomae",
+    "dc:title": "国会議事堂前",
+    "odpt:stationTitle": {
+      "ja": "国会議事堂前",
+      "en": "Kokkai-gijidomae",
+      "ja-Hrkt": "こっかいぎじどうまえ",
+      "ko": "국회의사당앞",
+      "zh-Hans": "国会议事堂前",
+      "zh-Hant": "國會議事堂前"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "odpt:stationCode": "M14",
+    "geo:lat": 35.6741,
+    "geo:long": 139.745,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Chiyoda"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000022",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Chiyoda.KokkaiGijidomae",
+    "dc:title": "国会議事堂前",
+    "odpt:stationTitle": {
+      "ja": "国会議事堂前",
+      "en": "Kokkai-gijidomae",
+      "ja-Hrkt": "こっかいぎじどうまえ",
+      "ko": "국회의사당앞",
+      "zh-Hans": "国会议事堂前",
+      "zh-Hant": "國會議事堂前"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Chiyoda",
+    "odpt:stationCode": "C07",
+    "geo:lat": 35.6741,
+    "geo:long": 139.745,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Marunouchi"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000023",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Marunouchi.Kasumigaseki",
+    "dc:title": "霞ケ関",
+    "odpt:stationTitle": {
+      "ja": "霞ケ関",
+      "en": "Kasumigaseki",
+      "ja-Hrkt": "かすみがせき",
+      "ko": "가스미가세키",
+      "zh-Hans": "霞关",
+      "zh-Hant": "霞關"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "odpt:stationCode": "M15",
+    "geo:lat": 35.6738,
+    "geo:long": 139.7508,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Chiyoda"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000024",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Chiyoda.Kasumigaseki",
+    "dc:title": "霞ケ関",
+    "odpt:stationTitle": {
+      "ja": "霞ケ関",
+      "en": "Kasumigaseki",
+      "ja-Hrkt": "かすみがせき",
+      "ko": "가스미가세키",
+      "zh-Hans": "霞关",
+      "zh-Hant": "霞關"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Chiyoda",
+    "odpt:stationCode": "C08",
+    "geo:lat": 35.6738,
+    "geo:long": 139.7508,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Marunouchi"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000025",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Marunouchi.Ginza",
+    "dc:title": "銀座",
+    "odpt:stationTitle": {
+      "ja": "銀座",
+      "en": "Ginza",
+      "ja-Hrkt": "ぎんざ",
+      "ko": "긴자",
+      "zh-Hans": "银座",
+      "zh-Hant": "銀座"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "odpt:stationCode": "M16",
+    "geo:lat": 35.6717,
+    "geo:long": 139.765,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Ginza"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000026",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Ginza.Ginza",
+    "dc:title": "銀座",
+    "odpt:stationTitle": {
+      "ja": "銀座",
+      "en": "Ginza",
+      "ja-Hrkt": "ぎんざ",
+      "ko": "긴자",
+      "zh-Hans": "银座",
+      "zh-Hant": "銀座"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Ginza",
+    "odpt:stationCode": "G09",
+    "geo:lat": 35.6717,
+    "geo:long": 139.765,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Marunouchi"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000027",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Marunouchi.Tokyo",
+    "dc:title": "東京",
+    "odpt:stationTitle": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "ja-Hrkt": "とうきょう",
+      "ko": "도쿄",
+      "zh-Hans": "东京",
+      "zh-Hant": "東京"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "odpt:stationCode": "M17",
+    "geo:lat": 35.6812,
+    "geo:long": 139.7649,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000028",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Marunouchi.Otemachi",
+    "dc:title": "大手町",
+    "odpt:stationTitle": {
+      "ja": "大手町",
+      "en": "Otemachi",
+      "ja-Hrkt": "おおてまち",
+      "ko": "오테마치",
+      "zh-Hans": "大手町",
+      "zh-Hant": "大手町"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "odpt:stationCode": "M18",
+    "geo:lat": 35.6863,
+    "geo:long": 139.7663,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Chiyoda",
+      "odpt.Railway:TokyoMetro.Hanzomon",
+      "odpt.Railway:TokyoMetro.Tozai",
+      "odpt.Railway:Toei.Mita"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000029",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Chiyoda.Otemachi",
+    "dc:title": "大手町",
+    "odpt:stationTitle": {
+      "ja": "大手町",
+      "en": "Otemachi",
+      "ja-Hrkt": "おおてまち",
+      "ko": "오테마치",
+      "zh-Hans": "大手町",
+      "zh-Hant": "大手町"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Chiyoda",
+    "odpt:stationCode": "C11",
+    "geo:lat": 35.6863,
+    "geo:long": 139.7663,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Marunouchi",
+      "odpt.Railway:TokyoMetro.Hanzomon",
+      "odpt.Railway:TokyoMetro.Tozai",
+      "odpt.Railway:Toei.Mita"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000030",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Hanzomon.Otemachi",
+    "dc:title": "大手町",
+    "odpt:stationTitle": {
+      "ja": "大手町",
+      "en": "Otemachi",
+      "ja-Hrkt": "おおてまち",
+      "ko": "오테마치",
+      "zh-Hans": "大手町",
+      "zh-Hant": "大手町"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Hanzomon",
+    "odpt:stationCode": "Z08",
+    "geo:lat": 35.6863,
+    "geo:long": 139.7663,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Marunouchi",
+      "odpt.Railway:TokyoMetro.Chiyoda",
+      "odpt.Railway:TokyoMetro.Tozai",
+      "odpt.Railway:Toei.Mita"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000031",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Tozai.Otemachi",
+    "dc:title": "大手町",
+    "odpt:stationTitle": {
+      "ja": "大手町",
+      "en": "Otemachi",
+      "ja-Hrkt": "おおてまち",
+      "ko": "오테마치",
+      "zh-Hans": "大手町",
+      "zh-Hant": "大手町"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Tozai",
+    "odpt:stationCode": "T09",
+    "geo:lat": 35.6863,
+    "geo:long": 139.7663,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Marunouchi",
+      "odpt.Railway:TokyoMetro.Chiyoda",
+      "odpt.Railway:TokyoMetro.Hanzomon",
+      "odpt.Railway:Toei.Mita"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000032",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Mita.Otemachi",
+    "dc:title": "大手町",
+    "odpt:stationTitle": {
+      "ja": "大手町",
+      "en": "Otemachi",
+      "ja-Hrkt": "おおてまち",
+      "ko": "오테마치",
+      "zh-Hans": "大手町",
+      "zh-Hant": "大手町"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Mita",
+    "odpt:stationCode": "I-09",
+    "geo:lat": 35.6863,
+    "geo:long": 139.7663,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Marunouchi",
+      "odpt.Railway:TokyoMetro.Chiyoda",
+      "odpt.Railway:TokyoMetro.Hanzomon",
+      "odpt.Railway:TokyoMetro.Tozai"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000033",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Marunouchi.Awajicho",
+    "dc:title": "淡路町",
+    "odpt:stationTitle": {
+      "ja": "淡路町",
+      "en": "Awajicho",
+      "ja-Hrkt": "あわじちょう",
+      "ko": "아와지초",
+      "zh-Hans": "淡路町",
+      "zh-Hant": "淡路町"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "odpt:stationCode": "M19",
+    "geo:lat": 35.6951,
+    "geo:long": 139.7676,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000034",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Marunouchi.Ochanomizu",
+    "dc:title": "御茶ノ水",
+    "odpt:stationTitle": {
+      "ja": "御茶ノ水",
+      "en": "Ochanomizu",
+      "ja-Hrkt": "おちゃのみず",
+      "ko": "오차노미즈",
+      "zh-Hans": "御茶之水",
+      "zh-Hant": "御茶之水"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "odpt:stationCode": "M20",
+    "geo:lat": 35.7006,
+    "geo:long": 139.7647,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000035",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Marunouchi.HongoSanchome",
+    "dc:title": "本郷三丁目",
+    "odpt:stationTitle": {
+      "ja": "本郷三丁目",
+      "en": "Hongo-sanchome",
+      "ja-Hrkt": "ほんごうさんちょうめ",
+      "ko": "혼고산초메",
+      "zh-Hans": "本乡三丁目",
+      "zh-Hant": "本鄉三丁目"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "odpt:stationCode": "M21",
+    "geo:lat": 35.7071,
+    "geo:long": 139.7604,
+    "odpt:connectingRailway": [
+      "odpt.Railway:Toei.Oedo"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000036",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Oedo.HongoSanchome",
+    "dc:title": "本郷三丁目",
+    "odpt:stationTitle": {
+      "ja": "本郷三丁目",
+      "en": "Hongo-sanchome",
+      "ja-Hrkt": "ほんごうさんちょうめ",
+      "ko": "혼고산초메",
+      "zh-Hans": "本乡三丁目",
+      "zh-Hant": "本鄉三丁目"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Oedo",
+    "odpt:stationCode": "E-08",
+    "geo:lat": 35.7071,
+    "geo:long": 139.7604,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Marunouchi"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000037",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Marunouchi.Korakuen",
+    "dc:title": "後楽園",
+    "odpt:stationTitle": {
+      "ja": "後楽園",
+      "en": "Korakuen",
+      "ja-Hrkt": "こうらくえん",
+      "ko": "고라쿠엔",
+      "zh-Hans": "后乐园",
+      "zh-Hant": "後樂園"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Marunouchi",
+    "odpt:stationCode": "M22",
+    "geo:lat": 35.708,
+    "geo:long": 139.7518,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000038",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Ginza.Shibuya",
+    "dc:title": "渋谷",
+    "odpt:stationTitle": {
+      "ja": "渋谷",
+      "en": "Shibuya",
+      "ja-Hrkt": "しぶや",
+      "ko": "시부야",
+      "zh-Hans": "涩谷",
+      "zh-Hant": "澀谷"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Ginza",
+    "odpt:stationCode": "G01",
+    "geo:lat": 35.659,
+    "geo:long": 139.7016,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Hanzomon"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000039",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Hanzomon.Shibuya",
+    "dc:title": "渋谷",
+    "odpt:stationTitle": {
+      "ja": "渋谷",
+      "en": "Shibuya",
+      "ja-Hrkt": "しぶや",
+      "ko": "시부야",
+      "zh-Hans": "涩谷",
+      "zh-Hant": "澀谷"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Hanzomon",
+    "odpt:stationCode": "Z01",
+    "geo:lat": 35.659,
+    "geo:long": 139.7016,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Ginza"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000040",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Ginza.OmoteSando",
+    "dc:title": "表参道",
+    "odpt:stationTitle": {
+      "ja": "表参道",
+      "en": "Omote-sando",
+      "ja-Hrkt": "おもてさんどう",
+      "ko": "오모테산도",
+      "zh-Hans": "表参道",
+      "zh-Hant": "表參道"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Ginza",
+    "odpt:stationCode": "G02",
+    "geo:lat": 35.6652,
+    "geo:long": 139.7123,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Chiyoda",
+      "odpt.Railway:TokyoMetro.Hanzomon"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000041",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Chiyoda.OmoteSando",
+    "dc:title": "表参道",
+    "odpt:stationTitle": {
+      "ja": "表参道",
+      "en": "Omote-sando",
+      "ja-Hrkt": "おもてさんどう",
+      "ko": "오모테산도",
+      "zh-Hans": "表参道",
+      "zh-Hant": "表參道"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Chiyoda",
+    "odpt:stationCode": "C04",
+    "geo:lat": 35.6652,
+    "geo:long": 139.7123,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Ginza",
+      "odpt.Railway:TokyoMetro.Hanzomon"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000042",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Hanzomon.OmoteSando",
+    "dc:title": "表参道",
+    "odpt:stationTitle": {
+      "ja": "表参道",
+      "en": "Omote-sando",
+      "ja-Hrkt": "おもてさんどう",
+      "ko": "오모테산도",
+      "zh-Hans": "表参道",
+      "zh-Hant": "表參道"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Hanzomon",
+    "odpt:stationCode": "Z02",
+    "geo:lat": 35.6652,
+    "geo:long": 139.7123,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Ginza",
+      "odpt.Railway:TokyoMetro.Chiyoda"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000043",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Ginza.Gaiemmae",
+    "dc:title": "外苑前",
+    "odpt:stationTitle": {
+      "ja": "外苑前",
+      "en": "Gaiemmae",
+      "ja-Hrkt": "がいえんまえ",
+      "ko": "가이엔마에",
+      "zh-Hans": "外苑前",
+      "zh-Hant": "外苑前"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Ginza",
+    "odpt:stationCode": "G03",
+    "geo:lat": 35.6704,
+    "geo:long": 139.7178,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000044",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Ginza.AoyamaItchome",
+    "dc:title": "青山一丁目",
+    "odpt:stationTitle": {
+      "ja": "青山一丁目",
+      "en": "Aoyama-itchome",
+      "ja-Hrkt": "あおやまいっちょうめ",
+      "ko": "아오야마잇초메",
+      "zh-Hans": "青山一丁目",
+      "zh-Hant": "青山一丁目"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Ginza",
+    "odpt:stationCode": "G04",
+    "geo:lat": 35.6727,
+    "geo:long": 139.724,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Hanzomon",
+      "odpt.Railway:Toei.Oedo"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000045",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Hanzomon.AoyamaItchome",
+    "dc:title": "青山一丁目",
+    "odpt:stationTitle": {
+      "ja": "青山一丁目",
+      "en": "Aoyama-itchome",
+      "ja-Hrkt": "あおやまいっちょうめ",
+      "ko": "아오야마잇초메",
+      "zh-Hans": "青山一丁目",
+      "zh-Hant": "青山一丁目"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Hanzomon",
+    "odpt:stationCode": "Z03",
+    "geo:lat": 35.6727,
+    "geo:long": 139.724,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Ginza",
+      "odpt.Railway:Toei.Oedo"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000046",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Oedo.AoyamaItchome",
+    "dc:title": "青山一丁目",
+    "odpt:stationTitle": {
+      "ja": "青山一丁目",
+      "en": "Aoyama-itchome",
+      "ja-Hrkt": "あおやまいっちょうめ",
+      "ko": "아오야마잇초메",
+      "zh-Hans": "青山一丁目",
+      "zh-Hant": "青山一丁目"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Oedo",
+    "odpt:stationCode": "E-24",
+    "geo:lat": 35.6727,
+    "geo:long": 139.724,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Ginza",
+      "odpt.Railway:TokyoMetro.Hanzomon"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000047",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Ginza.TameikeSanno",
+    "dc:title": "溜池山王",
+    "odpt:stationTitle": {
+      "ja": "溜池山王",
+      "en": "Tameike-sanno",
+      "ja-Hrkt": "ためいけさんのう",
+      "ko": "다메이케산노",
+      "zh-Hans": "溜池山王",
+      "zh-Hant": "溜池山王"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Ginza",
+    "odpt:stationCode": "G06",
+    "geo:lat": 35.6737,
+    "geo:long": 139.7414,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000048",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Ginza.Toranomon",
+    "dc:title": "虎ノ門",
+    "odpt:stationTitle": {
+      "ja": "虎ノ門",
+      "en": "Toranomon",
+      "ja-Hrkt": "とらのもん",
+      "ko": "도라노몬",
+      "zh-Hans": "虎之门",
+      "zh-Hant": "虎之門"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Ginza",
+    "odpt:stationCode": "G07",
+    "geo:lat": 35.6702,
+    "geo:long": 139.7498,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000049",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Ginza.Shimbashi",
+    "dc:title": "新橋",
+    "odpt:stationTitle": {
+      "ja": "新橋",
+      "en": "Shimbashi",
+      "ja-Hrkt": "しんばし",
+      "ko": "신바시",
+      "zh-Hans": "新桥",
+      "zh-Hant": "新橋"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Ginza",
+    "odpt:stationCode": "G08",
+    "geo:lat": 35.6667,
+    "geo:long": 139.7584,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000050",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Ginza.Kyobashi",
+    "dc:title": "京橋",
+    "odpt:stationTitle": {
+      "ja": "京橋",
+      "en": "Kyobashi",
+      "ja-Hrkt": "きょうばし",
+      "ko": "교바시",
+      "zh-Hans": "京桥",
+      "zh-Hant": "京橋"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Ginza",
+    "odpt:stationCode": "G10",
+    "geo:lat": 35.6767,
+    "geo:long": 139.7701,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000051",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Ginza.Nihombashi",
+    "dc:title": "日本橋",
+    "odpt:stationTitle": {
+      "ja": "日本橋",
+      "en": "Nihombashi",
+      "ja-Hrkt": "にほんばし",
+      "ko": "니혼바시",
+      "zh-Hans": "日本桥",
+      "zh-Hant": "日本橋"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Ginza",
+    "odpt:stationCode": "G11",
+    "geo:lat": 35.682,
+    "geo:long": 139.774,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Tozai"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000052",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Tozai.Nihombashi",
+    "dc:title": "日本橋",
+    "odpt:stationTitle": {
+      "ja": "日本橋",
+      "en": "Nihombashi",
+      "ja-Hrkt": "にほんばし",
+      "ko": "니혼바시",
+      "zh-Hans": "日本桥",
+      "zh-Hant": "日本橋"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Tozai",
+    "odpt:stationCode": "T10",
+    "geo:lat": 35.682,
+    "geo:long": 139.774,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Ginza"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000053",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Ginza.Mitsukoshimae",
+    "dc:title": "三越前",
+    "odpt:stationTitle": {
+      "ja": "三越前",
+      "en": "Mitsukoshimae",
+      "ja-Hrkt": "みつこしまえ",
+      "ko": "미쓰코시마에",
+      "zh-Hans": "三越前",
+      "zh-Hant": "三越前"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Ginza",
+    "odpt:stationCode": "G12",
+    "geo:lat": 35.6871,
+    "geo:long": 139.7731,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Hanzomon"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000054",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Hanzomon.Mitsukoshimae",
+    "dc:title": "三越前",
+    "odpt:stationTitle": {
+      "ja": "三越前",
+      "en": "Mitsukoshimae",
+      "ja-Hrkt": "みつこしまえ",
+      "ko": "미쓰코시마에",
+      "zh-Hans": "三越前",
+      "zh-Hant": "三越前"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Hanzomon",
+    "odpt:stationCode": "Z09",
+    "geo:lat": 35.6871,
+    "geo:long": 139.7731,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Ginza"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000055",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Ginza.Kanda",
+    "dc:title": "神田",
+    "odpt:stationTitle": {
+      "ja": "神田",
+      "en": "Kanda",
+      "ja-Hrkt": "かんだ",
+      "ko": "간다",
+      "zh-Hans": "神田",
+      "zh-Hant": "神田"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Ginza",
+    "odpt:stationCode": "G13",
+    "geo:lat": 35.693,
+    "geo:long": 139.771,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000056",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Ginza.Suehirocho",
+    "dc:title": "末広町",
+    "odpt:stationTitle": {
+      "ja": "末広町",
+      "en": "Suehirocho",
+      "ja-Hrkt": "すえひろちょう",
+      "ko": "스에히로초",
+      "zh-Hans": "末广町",
+      "zh-Hant": "末廣町"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Ginza",
+    "odpt:stationCode": "G14",
+    "geo:lat": 35.7027,
+    "geo:long": 139.7717,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000057",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Ginza.UenoHirokoji",
+    "dc:title": "上野広小路",
+    "odpt:stationTitle": {
+      "ja": "上野広小路",
+      "en": "Ueno-hirokoji",
+      "ja-Hrkt": "うえのひろこうじ",
+      "ko": "우에노히로코지",
+      "zh-Hans": "上野广小路",
+      "zh-Hant": "上野廣小路"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Ginza",
+    "odpt:stationCode": "G15",
+    "geo:lat": 35.7078,
+    "geo:long": 139.7726,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000058",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Ginza.Ueno",
+    "dc:title": "上野",
+    "odpt:stationTitle": {
+      "ja": "上野",
+      "en": "Ueno",
+      "ja-Hrkt": "うえの",
+      "ko": "우에노",
+      "zh-Hans": "上野",
+      "zh-Hant": "上野"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Ginza",
+    "odpt:stationCode": "G16",
+    "geo:lat": 35.7114,
+    "geo:long": 139.7766,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000059",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Chiyoda.MeijiJingumae",
+    "dc:title": "明治神宮前〈原宿〉",
+    "odpt:stationTitle": {
+      "ja": "明治神宮前〈原宿〉",
+      "en": "Meiji-jingumae <Harajuku>",
+      "ja-Hrkt": "めいじじんぐうまえ",
+      "ko": "메이지진구마에〈하라주쿠〉",
+      "zh-Hans": "明治神宫前〈原宿〉",
+      "zh-Hant": "明治神宮前〈原宿〉"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Chiyoda",
+    "odpt:stationCode": "C03",
+    "geo:lat": 35.6686,
+    "geo:long": 139.7056,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000060",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Chiyoda.Nogizaka",
+    "dc:title": "乃木坂",
+    "odpt:stationTitle": {
+      "ja": "乃木坂",
+      "en": "Nogizaka",
+      "ja-Hrkt": "のぎざか",
+      "ko": "노기자카",
+      "zh-Hans": "乃木坂",
+      "zh-Hant": "乃木坂"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Chiyoda",
+    "odpt:stationCode": "C05",
+    "geo:lat": 35.6662,
+    "geo:long": 139.7263,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000061",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Chiyoda.Akasaka",
+    "dc:title": "赤坂",
+    "odpt:stationTitle": {
+      "ja": "赤坂",
+      "en": "Akasaka",
+      "ja-Hrkt": "あかさか",
+      "ko": "아카사카",
+      "zh-Hans": "赤坂",
+      "zh-Hant": "赤坂"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Chiyoda",
+    "odpt:stationCode": "C06",
+    "geo:lat": 35.672,
+    "geo:long": 139.7365,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000062",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Chiyoda.Hibiya",
+    "dc:title": "日比谷",
+    "odpt:stationTitle": {
+      "ja": "日比谷",
+      "en": "Hibiya",
+      "ja-Hrkt": "ひびや",
+      "ko": "히비야",
+      "zh-Hans": "日比谷",
+      "zh-Hant": "日比谷"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Chiyoda",
+    "odpt:stationCode": "C09",
+    "geo:lat": 35.6748,
+    "geo:long": 139.7598,
+    "odpt:connectingRailway": [
+      "odpt.Railway:Toei.Mita"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000063",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Mita.Hibiya",
+    "dc:title": "日比谷",
+    "odpt:stationTitle": {
+      "ja": "日比谷",
+      "en": "Hibiya",
+      "ja-Hrkt": "ひびや",
+      "ko": "히비야",
+      "zh-Hans": "日比谷",
+      "zh-Hant": "日比谷"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Mita",
+    "odpt:stationCode": "I-08",
+    "geo:lat": 35.6748,
+    "geo:long": 139.7598,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Chiyoda"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000064",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Chiyoda.Nijubashimae",
+    "dc:title": "二重橋前〈丸の内〉",
+    "odpt:stationTitle": {
+      "ja": "二重橋前〈丸の内〉",
+      "en": "Nijubashimae <Marunouchi>",
+      "ja-Hrkt": "にじゅうばしまえ",
+      "ko": "니주바시마에〈마루노우치〉",
+      "zh-Hans": "二重桥前〈丸之内〉",
+      "zh-Hant": "二重橋前〈丸之內〉"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Chiyoda",
+    "odpt:stationCode": "C10",
+    "geo:lat": 35.6804,
+    "geo:long": 139.762,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000065",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Chiyoda.ShinOchanomizu",
+    "dc:title": "新御茶ノ水",
+    "odpt:stationTitle": {
+      "ja": "新御茶ノ水",
+      "en": "Shin-ochanomizu",
+      "ja-Hrkt": "しんおちゃのみず",
+      "ko": "신오차노미즈",
+      "zh-Hans": "新御茶之水",
+      "zh-Hant": "新御茶之水"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Chiyoda",
+    "odpt:stationCode": "C12",
+    "geo:lat": 35.6973,
+    "geo:long": 139.7655,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000066",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Hanzomon.Nagatacho",
+    "dc:title": "永田町",
+    "odpt:stationTitle": {
+      "ja": "永田町",
+      "en": "Nagatacho",
+      "ja-Hrkt": "ながたちょう",
+      "ko": "나가타초",
+      "zh-Hans": "永田町",
+      "zh-Hant": "永田町"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Hanzomon",
+    "odpt:stationCode": "Z04",
+    "geo:lat": 35.6786,
+    "geo:long": 139.7404,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000067",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Hanzomon.Hanzomon",
+    "dc:title": "半蔵門",
+    "odpt:stationTitle": {
+      "ja": "半蔵門",
+      "en": "Hanzomon",
+      "ja-Hrkt": "はんぞうもん",
+      "ko": "한조몬",
+      "zh-Hans": "半藏门",
+      "zh-Hant": "半藏門"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Hanzomon",
+    "odpt:stationCode": "Z05",
+    "geo:lat": 35.6857,
+    "geo:long": 139.7415,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000068",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Hanzomon.Kudanshita",
+    "dc:title": "九段下",
+    "odpt:stationTitle": {
+      "ja": "九段下",
+      "en": "Kudanshita",
+      "ja-Hrkt": "くだんした",
+      "ko": "구단시타",
+      "zh-Hans": "九段下",
+      "zh-Hant": "九段下"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Hanzomon",
+    "odpt:stationCode": "Z06",
+    "geo:lat": 35.6955,
+    "geo:long": 139.7514,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Tozai",
+      "odpt.Railway:Toei.Shinjuku"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000069",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Tozai.Kudanshita",
+    "dc:title": "九段下",
+    "odpt:stationTitle": {
+      "ja": "九段下",
+      "en": "Kudanshita",
+      "ja-Hrkt": "くだんした",
+      "ko": "구단시타",
+      "zh-Hans": "九段下",
+      "zh-Hant": "九段下"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Tozai",
+    "odpt:stationCode": "T07",
+    "geo:lat": 35.6955,
+    "geo:long": 139.7514,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Hanzomon",
+      "odpt.Railway:Toei.Shinjuku"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000070",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Shinjuku.Kudanshita",
+    "dc:title": "九段下",
+    "odpt:stationTitle": {
+      "ja": "九段下",
+      "en": "Kudanshita",
+      "ja-Hrkt": "くだんした",
+      "ko": "구단시타",
+      "zh-Hans": "九段下",
+      "zh-Hant": "九段下"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Shinjuku",
+    "odpt:stationCode": "S-05",
+    "geo:lat": 35.6955,
+    "geo:long": 139.7514,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Hanzomon",
+      "odpt.Railway:TokyoMetro.Tozai"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000071",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Hanzomon.Jimbocho",
+    "dc:title": "神保町",
+    "odpt:stationTitle": {
+      "ja": "神保町",
+      "en": "Jimbocho",
+      "ja-Hrkt": "じんぼうちょう",
+      "ko": "진보초",
+      "zh-Hans": "神保町",
+      "zh-Hant": "神保町"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Hanzomon",
+    "odpt:stationCode": "Z07",
+    "geo:lat": 35.6959,
+    "geo:long": 139.7577,
+    "odpt:connectingRailway": [
+      "odpt.Railway:Toei.Mita",
+      "odpt.Railway:Toei.Shinjuku"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000072",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Mita.Jimbocho",
+    "dc:title": "神保町",
+    "odpt:stationTitle": {
+      "ja": "神保町",
+      "en": "Jimbocho",
+      "ja-Hrkt": "じんぼうちょう",
+      "ko": "진보초",
+      "zh-Hans": "神保町",
+      "zh-Hant": "神保町"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Mita",
+    "odpt:stationCode": "I-10",
+    "geo:lat": 35.6959,
+    "geo:long": 139.7577,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Hanzomon",
+      "odpt.Railway:Toei.Shinjuku"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000073",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Shinjuku.Jimbocho",
+    "dc:title": "神保町",
+    "odpt:stationTitle": {
+      "ja": "神保町",
+      "en": "Jimbocho",
+      "ja-Hrkt": "じんぼうちょう",
+      "ko": "진보초",
+      "zh-Hans": "神保町",
+      "zh-Hant": "神保町"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Shinjuku",
+    "odpt:stationCode": "S-06",
+    "geo:lat": 35.6959,
+    "geo:long": 139.7577,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Hanzomon",
+      "odpt.Railway:Toei.Mita"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000074",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Tozai.Iidabashi",
+    "dc:title": "飯田橋",
+    "odpt:stationTitle": {
+      "ja": "飯田橋",
+      "en": "Iidabashi",
+      "ja-Hrkt": "いいだばし",
+      "ko": "이다바시",
+      "zh-Hans": "饭田桥",
+      "zh-Hant": "飯田橋"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Tozai",
+    "odpt:stationCode": "T06",
+    "geo:lat": 35.702,
+    "geo:long": 139.7449,
+    "odpt:connectingRailway": [
+      "odpt.Railway:Toei.Oedo"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000075",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Oedo.Iidabashi",
+    "dc:title": "飯田橋",
+    "odpt:stationTitle": {
+      "ja": "飯田橋",
+      "en": "Iidabashi",
+      "ja-Hrkt": "いいだばし",
+      "ko": "이다바시",
+      "zh-Hans": "饭田桥",
+      "zh-Hant": "飯田橋"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Oedo",
+    "odpt:stationCode": "E-06",
+    "geo:lat": 35.702,
+    "geo:long": 139.7449,
+    "odpt:connectingRailway": [
+      "odpt.Railway:TokyoMetro.Tozai"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000076",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Tozai.Takebashi",
+    "dc:title": "竹橋",
+    "odpt:stationTitle": {
+      "ja": "竹橋",
+      "en": "Takebashi",
+      "ja-Hrkt": "たけばし",
+      "ko": "다케바시",
+      "zh-Hans": "竹桥",
+      "zh-Hant": "竹橋"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Tozai",
+    "odpt:stationCode": "T08",
+    "geo:lat": 35.6904,
+    "geo:long": 139.7576,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000077",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:TokyoMetro.Tozai.Kayabacho",
+    "dc:title": "茅場町",
+    "odpt:stationTitle": {
+      "ja": "茅場町",
+      "en": "Kayabacho",
+      "ja-Hrkt": "かやばちょう",
+      "ko": "가야바초",
+      "zh-Hans": "茅场町",
+      "zh-Hant": "茅場町"
+    },
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:railway": "odpt.Railway:TokyoMetro.Tozai",
+    "odpt:stationCode": "T11",
+    "geo:lat": 35.6797,
+    "geo:long": 139.78,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000078",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Mita.Mita",
+    "dc:title": "三田",
+    "odpt:stationTitle": {
+      "ja": "三田",
+      "en": "Mita",
+      "ja-Hrkt": "みた",
+      "ko": "미타",
+      "zh-Hans": "三田",
+      "zh-Hant": "三田"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Mita",
+    "odpt:stationCode": "I-04",
+    "geo:lat": 35.6481,
+    "geo:long": 139.748,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000079",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Mita.Shibakoen",
+    "dc:title": "芝公園",
+    "odpt:stationTitle": {
+      "ja": "芝公園",
+      "en": "Shibakoen",
+      "ja-Hrkt": "しばこうえん",
+      "ko": "시바코엔",
+      "zh-Hans": "芝公园",
+      "zh-Hant": "芝公園"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Mita",
+    "odpt:stationCode": "I-05",
+    "geo:lat": 35.6543,
+    "geo:long": 139.7493,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000080",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Mita.Onarimon",
+    "dc:title": "御成門",
+    "odpt:stationTitle": {
+      "ja": "御成門",
+      "en": "Onarimon",
+      "ja-Hrkt": "おなりもん",
+      "ko": "오나리몬",
+      "zh-Hans": "御成门",
+      "zh-Hant": "御成門"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Mita",
+    "odpt:stationCode": "I-06",
+    "geo:lat": 35.6614,
+    "geo:long": 139.7513,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000081",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Mita.Uchisaiwaicho",
+    "dc:title": "内幸町",
+    "odpt:stationTitle": {
+      "ja": "内幸町",
+      "en": "Uchisaiwaicho",
+      "ja-Hrkt": "うちさいわいちょう",
+      "ko": "우치사이와이초",
+      "zh-Hans": "内幸町",
+      "zh-Hant": "內幸町"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Mita",
+    "odpt:stationCode": "I-07",
+    "geo:lat": 35.6697,
+    "geo:long": 139.7556,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000082",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Mita.Suidobashi",
+    "dc:title": "水道橋",
+    "odpt:stationTitle": {
+      "ja": "水道橋",
+      "en": "Suidobashi",
+      "ja-Hrkt": "すいどうばし",
+      "ko": "스이도바시",
+      "zh-Hans": "水道桥",
+      "zh-Hant": "水道橋"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Mita",
+    "odpt:stationCode": "I-11",
+    "geo:lat": 35.7036,
+    "geo:long": 139.7514,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000083",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Mita.Kasuga",
+    "dc:title": "春日",
+    "odpt:stationTitle": {
+      "ja": "春日",
+      "en": "Kasuga",
+      "ja-Hrkt": "かすが",
+      "ko": "가스가",
+      "zh-Hans": "春日",
+      "zh-Hant": "春日"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Mita",
+    "odpt:stationCode": "I-12",
+    "geo:lat": 35.7092,
+    "geo:long": 139.7533,
+    "odpt:connectingRailway": [
+      "odpt.Railway:Toei.Oedo"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000084",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Oedo.Kasuga",
+    "dc:title": "春日",
+    "odpt:stationTitle": {
+      "ja": "春日",
+      "en": "Kasuga",
+      "ja-Hrkt": "かすが",
+      "ko": "가스가",
+      "zh-Hans": "春日",
+      "zh-Hant": "春日"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Oedo",
+    "odpt:stationCode": "E-07",
+    "geo:lat": 35.7092,
+    "geo:long": 139.7533,
+    "odpt:connectingRailway": [
+      "odpt.Railway:Toei.Mita"
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000085",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Shinjuku.Akebonobashi",
+    "dc:title": "曙橋",
+    "odpt:stationTitle": {
+      "ja": "曙橋",
+      "en": "Akebonobashi",
+      "ja-Hrkt": "あけぼのばし",
+      "ko": "아케보노바시",
+      "zh-Hans": "曙桥",
+      "zh-Hant": "曙橋"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Shinjuku",
+    "odpt:stationCode": "S-03",
+    "geo:lat": 35.6924,
+    "geo:long": 139.723,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000086",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Shinjuku.Ichigaya",
+    "dc:title": "市ヶ谷",
+    "odpt:stationTitle": {
+      "ja": "市ヶ谷",
+      "en": "Ichigaya",
+      "ja-Hrkt": "いちがや",
+      "ko": "이치가야",
+      "zh-Hans": "市谷",
+      "zh-Hant": "市谷"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Shinjuku",
+    "odpt:stationCode": "S-04",
+    "geo:lat": 35.6914,
+    "geo:long": 139.7357,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000087",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Shinjuku.Ogawamachi",
+    "dc:title": "小川町",
+    "odpt:stationTitle": {
+      "ja": "小川町",
+      "en": "Ogawamachi",
+      "ja-Hrkt": "おがわまち",
+      "ko": "오가와마치",
+      "zh-Hans": "小川町",
+      "zh-Hant": "小川町"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Shinjuku",
+    "odpt:stationCode": "S-07",
+    "geo:lat": 35.695,
+    "geo:long": 139.7666,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000088",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Shinjuku.Iwamotocho",
+    "dc:title": "岩本町",
+    "odpt:stationTitle": {
+      "ja": "岩本町",
+      "en": "Iwamotocho",
+      "ja-Hrkt": "いわもとちょう",
+      "ko": "이와모토초",
+      "zh-Hans": "岩本町",
+      "zh-Hant": "岩本町"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Shinjuku",
+    "odpt:stationCode": "S-08",
+    "geo:lat": 35.6956,
+    "geo:long": 139.7759,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000089",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Oedo.Tochomae",
+    "dc:title": "都庁前",
+    "odpt:stationTitle": {
+      "ja": "都庁前",
+      "en": "Tochomae",
+      "ja-Hrkt": "とちょうまえ",
+      "ko": "도초마에",
+      "zh-Hans": "都厅前",
+      "zh-Hant": "都廳前"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Oedo",
+    "odpt:stationCode": "E-28",
+    "geo:lat": 35.6906,
+    "geo:long": 139.6926,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000090",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Oedo.ShinjukuNishiguchi",
+    "dc:title": "新宿西口",
+    "odpt:stationTitle": {
+      "ja": "新宿西口",
+      "en": "Shinjuku-nishiguchi",
+      "ja-Hrkt": "しんじゅくにしぐち",
+      "ko": "신주쿠니시구치",
+      "zh-Hans": "新宿西口",
+      "zh-Hant": "新宿西口"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Oedo",
+    "odpt:stationCode": "E-01",
+    "geo:lat": 35.6932,
+    "geo:long": 139.699,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000091",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Oedo.HigashiShinjuku",
+    "dc:title": "東新宿",
+    "odpt:stationTitle": {
+      "ja": "東新宿",
+      "en": "Higashi-shinjuku",
+      "ja-Hrkt": "ひがししんじゅく",
+      "ko": "히가시신주쿠",
+      "zh-Hans": "东新宿",
+      "zh-Hant": "東新宿"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Oedo",
+    "odpt:stationCode": "E-02",
+    "geo:lat": 35.6979,
+    "geo:long": 139.7075,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000092",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Oedo.WakamatsuKawada",
+    "dc:title": "若松河田",
+    "odpt:stationTitle": {
+      "ja": "若松河田",
+      "en": "Wakamatsu-kawada",
+      "ja-Hrkt": "わかまつかわだ",
+      "ko": "와카마쓰카와다",
+      "zh-Hans": "若松河田",
+      "zh-Hant": "若松河田"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Oedo",
+    "odpt:stationCode": "E-03",
+    "geo:lat": 35.699,
+    "geo:long": 139.7187,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000093",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Oedo.UshigomeYanagicho",
+    "dc:title": "牛込柳町",
+    "odpt:stationTitle": {
+      "ja": "牛込柳町",
+      "en": "Ushigome-yanagicho",
+      "ja-Hrkt": "うしごめやなぎちょう",
+      "ko": "우시고메야나기초",
+      "zh-Hans": "牛込柳町",
+      "zh-Hant": "牛込柳町"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Oedo",
+    "odpt:stationCode": "E-04",
+    "geo:lat": 35.6996,
+    "geo:long": 139.7246,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000094",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Oedo.UshigomeKagurazaka",
+    "dc:title": "牛込神楽坂",
+    "odpt:stationTitle": {
+      "ja": "牛込神楽坂",
+      "en": "Ushigome-kagurazaka",
+      "ja-Hrkt": "うしごめかぐらざか",
+      "ko": "우시고메카구라자카",
+      "zh-Hans": "牛込神乐坂",
+      "zh-Hant": "牛込神樂坂"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Oedo",
+    "odpt:stationCode": "E-05",
+    "geo:lat": 35.7004,
+    "geo:long": 139.7353,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000095",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Oedo.UenoOkachimachi",
+    "dc:title": "上野御徒町",
+    "odpt:stationTitle": {
+      "ja": "上野御徒町",
+      "en": "Ueno-okachimachi",
+      "ja-Hrkt": "うえのおかちまち",
+      "ko": "우에노오카치마치",
+      "zh-Hans": "上野御徒町",
+      "zh-Hant": "上野御徒町"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Oedo",
+    "odpt:stationCode": "E-09",
+    "geo:lat": 35.7076,
+    "geo:long": 139.7742,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000096",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Oedo.Yoyogi",
+    "dc:title": "代々木",
+    "odpt:stationTitle": {
+      "ja": "代々木",
+      "en": "Yoyogi",
+      "ja-Hrkt": "よよぎ",
+      "ko": "요요기",
+      "zh-Hans": "代代木",
+      "zh-Hant": "代代木"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Oedo",
+    "odpt:stationCode": "E-26",
+    "geo:lat": 35.683,
+    "geo:long": 139.702,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000097",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Oedo.KokuritsuKyogijo",
+    "dc:title": "国立競技場",
+    "odpt:stationTitle": {
+      "ja": "国立競技場",
+      "en": "Kokuritsu-kyogijo",
+      "ja-Hrkt": "こくりつきょうぎじょう",
+      "ko": "고쿠리쓰쿄기조",
+      "zh-Hans": "国立竞技场",
+      "zh-Hant": "國立競技場"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Oedo",
+    "odpt:stationCode": "E-25",
+    "geo:lat": 35.6798,
+    "geo:long": 139.7148,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000098",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Oedo.Roppongi",
+    "dc:title": "六本木",
+    "odpt:stationTitle": {
+      "ja": "六本木",
+      "en": "Roppongi",
+      "ja-Hrkt": "ろっぽんぎ",
+      "ko": "롯폰기",
+      "zh-Hans": "六本木",
+      "zh-Hant": "六本木"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Oedo",
+    "odpt:stationCode": "E-23",
+    "geo:lat": 35.6634,
+    "geo:long": 139.7316,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000099",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Oedo.Azabujuban",
+    "dc:title": "麻布十番",
+    "odpt:stationTitle": {
+      "ja": "麻布十番",
+      "en": "Azabu-juban",
+      "ja-Hrkt": "あざぶじゅうばん",
+      "ko": "아자부주반",
+      "zh-Hans": "麻布十番",
+      "zh-Hant": "麻布十番"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Oedo",
+    "odpt:stationCode": "E-22",
+    "geo:lat": 35.6555,
+    "geo:long": 139.7368,
+    "odpt:connectingRailway": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000100",
+    "@type": "odpt:Station",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Station:Toei.Oedo.Daimon",
+    "dc:title": "大門",
+    "odpt:stationTitle": {
+      "ja": "大門",
+      "en": "Daimon",
+      "ja-Hrkt": "だいもん",
+      "ko": "다이몬",
+      "zh-Hans": "大门",
+      "zh-Hant": "大門"
+    },
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:railway": "odpt.Railway:Toei.Oedo",
+    "odpt:stationCode": "E-20",
+    "geo:lat": 35.6566,
+    "geo:long": 139.7547,
+    "odpt:connectingRailway": []
+  }
+]

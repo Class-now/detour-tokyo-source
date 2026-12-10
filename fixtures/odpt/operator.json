@@ -1,0 +1,26 @@
+[
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000001",
+    "@type": "odpt:Operator",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Operator:TokyoMetro",
+    "dc:title": "東京メトロ",
+    "odpt:operatorTitle": {
+      "ja": "東京メトロ",
+      "en": "Tokyo Metro"
+    }
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000002",
+    "@type": "odpt:Operator",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.Operator:Toei",
+    "dc:title": "都営地下鉄",
+    "odpt:operatorTitle": {
+      "ja": "都営地下鉄",
+      "en": "Toei Subway"
+    }
+  }
+]

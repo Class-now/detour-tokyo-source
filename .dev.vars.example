@@ -1,0 +1,3 @@
+# Copy to .dev.vars for `wrangler dev -c wrangler.jsonc`. Never commit values.
+ODPT_CONSUMER_KEY=
+ODPT_CHALLENGE_KEY=

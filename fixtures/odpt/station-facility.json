@@ -1,0 +1,626 @@
+[
+  {
+    "@context": "http://vocab.odpt.org/context_odpt_StationFacility.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000120",
+    "@type": "odpt:StationFacility",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.StationFacility:TokyoMetro.Otemachi",
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:barrierfreeFacility": [
+      {
+        "@id": "urn:ucode:_00001C00000000000001000003000101",
+        "@type": "ug:Elevator",
+        "owl:sameAs": "odpt.StationFacility:TokyoMetro.Otemachi.Outside.Elevator.1",
+        "odpt:categoryName": "エレベーター",
+        "odpt:placeName": "C13b出入口付近",
+        "odpt:locatedAreaName": "改札外",
+        "odpt:serviceDetail": [
+          {
+            "odpt:serviceStartTime": "05:00",
+            "odpt:serviceEndTime": "24:00"
+          }
+        ],
+        "spac:isAvailableTo": [
+          "spac:Wheelchair",
+          "spac:Stroller"
+        ]
+      },
+      {
+        "@id": "urn:ucode:_00001C00000000000001000003000102",
+        "@type": "ug:Elevator",
+        "owl:sameAs": "odpt.StationFacility:TokyoMetro.Otemachi.Inside.Elevator.2",
+        "odpt:categoryName": "エレベーター",
+        "odpt:placeName": "丸ノ内線ホーム～千代田線ホーム乗換通路",
+        "odpt:locatedAreaName": "改札内",
+        "odpt:serviceDetail": [
+          {
+            "odpt:serviceStartTime": "05:00",
+            "odpt:serviceEndTime": "24:00"
+          }
+        ],
+        "spac:isAvailableTo": [
+          "spac:Wheelchair",
+          "spac:Stroller"
+        ]
+      },
+      {
+        "@id": "urn:ucode:_00001C00000000000001000003000103",
+        "@type": "ug:Elevator",
+        "owl:sameAs": "odpt.StationFacility:TokyoMetro.Otemachi.Inside.Elevator.3",
+        "odpt:categoryName": "エレベーター",
+        "odpt:placeName": "半蔵門線ホーム～東西線ホーム乗換通路",
+        "odpt:locatedAreaName": "改札内",
+        "odpt:serviceDetail": [
+          {
+            "odpt:serviceStartTime": "05:00",
+            "odpt:serviceEndTime": "24:00"
+          }
+        ],
+        "spac:isAvailableTo": [
+          "spac:Wheelchair",
+          "spac:Stroller"
+        ]
+      },
+      {
+        "@id": "urn:ucode:_00001C00000000000001000003000104",
+        "@type": "ug:Toilet",
+        "owl:sameAs": "odpt.StationFacility:TokyoMetro.Otemachi.Inside.Toilet.1",
+        "odpt:categoryName": "トイレ",
+        "odpt:placeName": "丸ノ内線改札内",
+        "odpt:locatedAreaName": "改札内",
+        "spac:hasAssistant": [
+          "spac:WheelchairAssesible",
+          "ug:BabyChangingTable",
+          "ug:ToiletForOstomate"
+        ]
+      }
+    ],
+    "odpt:platformInformation": [
+      {
+        "odpt:railway": "odpt.Railway:TokyoMetro.Marunouchi",
+        "odpt:transferInformation": [
+          {
+            "odpt:railway": "odpt.Railway:TokyoMetro.Chiyoda",
+            "odpt:necessaryTime": 6
+          }
+        ],
+        "odpt:barrierfreeFacility": [
+          "odpt.StationFacility:TokyoMetro.Otemachi.Inside.Elevator.2",
+          "odpt.StationFacility:TokyoMetro.Otemachi.Inside.Elevator.3"
+        ]
+      },
+      {
+        "odpt:railway": "odpt.Railway:TokyoMetro.Chiyoda",
+        "odpt:transferInformation": [
+          {
+            "odpt:railway": "odpt.Railway:TokyoMetro.Hanzomon",
+            "odpt:necessaryTime": 7
+          }
+        ],
+        "odpt:barrierfreeFacility": [
+          "odpt.StationFacility:TokyoMetro.Otemachi.Inside.Elevator.2",
+          "odpt.StationFacility:TokyoMetro.Otemachi.Inside.Elevator.3"
+        ]
+      },
+      {
+        "odpt:railway": "odpt.Railway:TokyoMetro.Hanzomon",
+        "odpt:transferInformation": [
+          {
+            "odpt:railway": "odpt.Railway:TokyoMetro.Tozai",
+            "odpt:necessaryTime": 5
+          }
+        ],
+        "odpt:barrierfreeFacility": [
+          "odpt.StationFacility:TokyoMetro.Otemachi.Inside.Elevator.2",
+          "odpt.StationFacility:TokyoMetro.Otemachi.Inside.Elevator.3"
+        ]
+      },
+      {
+        "odpt:railway": "odpt.Railway:TokyoMetro.Marunouchi",
+        "odpt:transferInformation": [
+          {
+            "odpt:railway": "odpt.Railway:TokyoMetro.Tozai",
+            "odpt:necessaryTime": 6
+          }
+        ],
+        "odpt:barrierfreeFacility": [
+          "odpt.StationFacility:TokyoMetro.Otemachi.Inside.Elevator.2",
+          "odpt.StationFacility:TokyoMetro.Otemachi.Inside.Elevator.3"
+        ]
+      }
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt_StationFacility.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000121",
+    "@type": "odpt:StationFacility",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.StationFacility:TokyoMetro.Kasumigaseki",
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:barrierfreeFacility": [
+      {
+        "@id": "urn:ucode:_00001C00000000000001000003000105",
+        "@type": "ug:Elevator",
+        "owl:sameAs": "odpt.StationFacility:TokyoMetro.Kasumigaseki.Outside.Elevator.1",
+        "odpt:categoryName": "エレベーター",
+        "odpt:placeName": "A11出入口付近",
+        "odpt:locatedAreaName": "改札外",
+        "odpt:serviceDetail": [
+          {
+            "odpt:serviceStartTime": "05:00",
+            "odpt:serviceEndTime": "24:00"
+          }
+        ],
+        "spac:isAvailableTo": [
+          "spac:Wheelchair",
+          "spac:Stroller"
+        ]
+      },
+      {
+        "@id": "urn:ucode:_00001C00000000000001000003000106",
+        "@type": "ug:Elevator",
+        "owl:sameAs": "odpt.StationFacility:TokyoMetro.Kasumigaseki.Inside.Elevator.2",
+        "odpt:categoryName": "エレベーター",
+        "odpt:placeName": "丸ノ内線ホーム～千代田線ホーム乗換通路",
+        "odpt:locatedAreaName": "改札内",
+        "odpt:serviceDetail": [
+          {
+            "odpt:serviceStartTime": "05:00",
+            "odpt:serviceEndTime": "24:00"
+          }
+        ],
+        "spac:isAvailableTo": [
+          "spac:Wheelchair",
+          "spac:Stroller"
+        ]
+      }
+    ],
+    "odpt:platformInformation": [
+      {
+        "odpt:railway": "odpt.Railway:TokyoMetro.Marunouchi",
+        "odpt:transferInformation": [
+          {
+            "odpt:railway": "odpt.Railway:TokyoMetro.Chiyoda",
+            "odpt:necessaryTime": 5
+          }
+        ],
+        "odpt:barrierfreeFacility": [
+          "odpt.StationFacility:TokyoMetro.Kasumigaseki.Inside.Elevator.2"
+        ]
+      }
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt_StationFacility.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000122",
+    "@type": "odpt:StationFacility",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.StationFacility:TokyoMetro.AkasakaMitsuke",
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:barrierfreeFacility": [
+      {
+        "@id": "urn:ucode:_00001C00000000000001000003000107",
+        "@type": "ug:Stairs",
+        "owl:sameAs": "odpt.StationFacility:TokyoMetro.AkasakaMitsuke.Inside.Stairs.1",
+        "odpt:categoryName": "階段",
+        "odpt:placeName": "銀座線ホーム～丸ノ内線ホーム（同一ホーム乗換・一部階段）",
+        "odpt:locatedAreaName": "改札内",
+        "odpt:remark": "乗換通路は階段のみ"
+      },
+      {
+        "@id": "urn:ucode:_00001C00000000000001000003000108",
+        "@type": "ug:Elevator",
+        "owl:sameAs": "odpt.StationFacility:TokyoMetro.AkasakaMitsuke.Outside.Elevator.1",
+        "odpt:categoryName": "エレベーター",
+        "odpt:placeName": "10番出入口付近",
+        "odpt:locatedAreaName": "改札外",
+        "odpt:serviceDetail": [
+          {
+            "odpt:serviceStartTime": "05:00",
+            "odpt:serviceEndTime": "24:00"
+          }
+        ],
+        "spac:isAvailableTo": [
+          "spac:Wheelchair",
+          "spac:Stroller"
+        ]
+      }
+    ],
+    "odpt:platformInformation": [
+      {
+        "odpt:railway": "odpt.Railway:TokyoMetro.Ginza",
+        "odpt:transferInformation": [
+          {
+            "odpt:railway": "odpt.Railway:TokyoMetro.Marunouchi",
+            "odpt:necessaryTime": 1
+          }
+        ],
+        "odpt:barrierfreeFacility": []
+      }
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt_StationFacility.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000123",
+    "@type": "odpt:StationFacility",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.StationFacility:TokyoMetro.Ginza",
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:barrierfreeFacility": [
+      {
+        "@id": "urn:ucode:_00001C00000000000001000003000109",
+        "@type": "ug:Elevator",
+        "owl:sameAs": "odpt.StationFacility:TokyoMetro.Ginza.Outside.Elevator.1",
+        "odpt:categoryName": "エレベーター",
+        "odpt:placeName": "A7出入口付近",
+        "odpt:locatedAreaName": "改札外",
+        "odpt:serviceDetail": [
+          {
+            "odpt:serviceStartTime": "05:00",
+            "odpt:serviceEndTime": "24:00"
+          }
+        ],
+        "spac:isAvailableTo": [
+          "spac:Wheelchair",
+          "spac:Stroller"
+        ]
+      },
+      {
+        "@id": "urn:ucode:_00001C00000000000001000003000110",
+        "@type": "ug:Elevator",
+        "owl:sameAs": "odpt.StationFacility:TokyoMetro.Ginza.Inside.Elevator.2",
+        "odpt:categoryName": "エレベーター",
+        "odpt:placeName": "銀座線ホーム～丸ノ内線ホーム乗換通路",
+        "odpt:locatedAreaName": "改札内",
+        "odpt:serviceDetail": [
+          {
+            "odpt:serviceStartTime": "05:00",
+            "odpt:serviceEndTime": "24:00"
+          }
+        ],
+        "spac:isAvailableTo": [
+          "spac:Wheelchair",
+          "spac:Stroller"
+        ]
+      }
+    ],
+    "odpt:platformInformation": [
+      {
+        "odpt:railway": "odpt.Railway:TokyoMetro.Ginza",
+        "odpt:transferInformation": [
+          {
+            "odpt:railway": "odpt.Railway:TokyoMetro.Marunouchi",
+            "odpt:necessaryTime": 4
+          }
+        ],
+        "odpt:barrierfreeFacility": [
+          "odpt.StationFacility:TokyoMetro.Ginza.Inside.Elevator.2"
+        ]
+      }
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt_StationFacility.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000124",
+    "@type": "odpt:StationFacility",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.StationFacility:TokyoMetro.Kudanshita",
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:barrierfreeFacility": [
+      {
+        "@id": "urn:ucode:_00001C00000000000001000003000111",
+        "@type": "ug:Stairs",
+        "owl:sameAs": "odpt.StationFacility:TokyoMetro.Kudanshita.Inside.Stairs.1",
+        "odpt:categoryName": "階段",
+        "odpt:placeName": "東西線ホーム～半蔵門線ホーム乗換通路",
+        "odpt:locatedAreaName": "改札内",
+        "odpt:remark": "乗換通路は階段のみ"
+      }
+    ],
+    "odpt:platformInformation": [
+      {
+        "odpt:railway": "odpt.Railway:TokyoMetro.Tozai",
+        "odpt:transferInformation": [
+          {
+            "odpt:railway": "odpt.Railway:TokyoMetro.Hanzomon",
+            "odpt:necessaryTime": 4
+          }
+        ],
+        "odpt:barrierfreeFacility": [
+          "odpt.StationFacility:TokyoMetro.Kudanshita.Inside.Stairs.1"
+        ]
+      }
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt_StationFacility.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000125",
+    "@type": "odpt:StationFacility",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.StationFacility:TokyoMetro.OmoteSando",
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:barrierfreeFacility": [
+      {
+        "@id": "urn:ucode:_00001C00000000000001000003000112",
+        "@type": "ug:Elevator",
+        "owl:sameAs": "odpt.StationFacility:TokyoMetro.OmoteSando.Outside.Elevator.1",
+        "odpt:categoryName": "エレベーター",
+        "odpt:placeName": "B2出入口付近",
+        "odpt:locatedAreaName": "改札外",
+        "odpt:serviceDetail": [
+          {
+            "odpt:serviceStartTime": "05:00",
+            "odpt:serviceEndTime": "24:00"
+          }
+        ],
+        "spac:isAvailableTo": [
+          "spac:Wheelchair",
+          "spac:Stroller"
+        ]
+      }
+    ],
+    "odpt:platformInformation": [
+      {
+        "odpt:railway": "odpt.Railway:TokyoMetro.Ginza",
+        "odpt:transferInformation": [
+          {
+            "odpt:railway": "odpt.Railway:TokyoMetro.Hanzomon",
+            "odpt:necessaryTime": 1
+          }
+        ],
+        "odpt:barrierfreeFacility": []
+      },
+      {
+        "odpt:railway": "odpt.Railway:TokyoMetro.Ginza",
+        "odpt:transferInformation": [
+          {
+            "odpt:railway": "odpt.Railway:TokyoMetro.Chiyoda",
+            "odpt:necessaryTime": 4
+          }
+        ],
+        "odpt:barrierfreeFacility": []
+      },
+      {
+        "odpt:railway": "odpt.Railway:TokyoMetro.Chiyoda",
+        "odpt:transferInformation": [
+          {
+            "odpt:railway": "odpt.Railway:TokyoMetro.Hanzomon",
+            "odpt:necessaryTime": 4
+          }
+        ],
+        "odpt:barrierfreeFacility": []
+      }
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt_StationFacility.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000126",
+    "@type": "odpt:StationFacility",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.StationFacility:TokyoMetro.Shinjuku",
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:barrierfreeFacility": [
+      {
+        "@id": "urn:ucode:_00001C00000000000001000003000113",
+        "@type": "ug:Elevator",
+        "owl:sameAs": "odpt.StationFacility:TokyoMetro.Shinjuku.Outside.Elevator.1",
+        "odpt:categoryName": "エレベーター",
+        "odpt:placeName": "A17出入口付近",
+        "odpt:locatedAreaName": "改札外",
+        "odpt:serviceDetail": [
+          {
+            "odpt:serviceStartTime": "05:00",
+            "odpt:serviceEndTime": "24:00"
+          }
+        ],
+        "spac:isAvailableTo": [
+          "spac:Wheelchair",
+          "spac:Stroller"
+        ]
+      }
+    ],
+    "odpt:platformInformation": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt_StationFacility.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000127",
+    "@type": "odpt:StationFacility",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.StationFacility:TokyoMetro.Korakuen",
+    "odpt:operator": "odpt.Operator:TokyoMetro",
+    "odpt:barrierfreeFacility": [
+      {
+        "@id": "urn:ucode:_00001C00000000000001000003000114",
+        "@type": "ug:Elevator",
+        "owl:sameAs": "odpt.StationFacility:TokyoMetro.Korakuen.Outside.Elevator.1",
+        "odpt:categoryName": "エレベーター",
+        "odpt:placeName": "2番出入口付近",
+        "odpt:locatedAreaName": "改札外",
+        "odpt:serviceDetail": [
+          {
+            "odpt:serviceStartTime": "05:00",
+            "odpt:serviceEndTime": "24:00"
+          }
+        ],
+        "spac:isAvailableTo": [
+          "spac:Wheelchair",
+          "spac:Stroller"
+        ]
+      }
+    ],
+    "odpt:platformInformation": []
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt_StationFacility.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000128",
+    "@type": "odpt:StationFacility",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.StationFacility:Toei.Otemachi",
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:barrierfreeFacility": [
+      {
+        "@id": "urn:ucode:_00001C00000000000001000003000115",
+        "@type": "ug:Elevator",
+        "owl:sameAs": "odpt.StationFacility:Toei.Otemachi.Outside.Elevator.1",
+        "odpt:categoryName": "エレベーター",
+        "odpt:placeName": "D2出入口付近",
+        "odpt:locatedAreaName": "改札外",
+        "odpt:serviceDetail": [
+          {
+            "odpt:serviceStartTime": "05:00",
+            "odpt:serviceEndTime": "24:00"
+          }
+        ],
+        "spac:isAvailableTo": [
+          "spac:Wheelchair",
+          "spac:Stroller"
+        ]
+      }
+    ],
+    "odpt:platformInformation": [
+      {
+        "odpt:railway": "odpt.Railway:Toei.Mita",
+        "odpt:transferInformation": [
+          {
+            "odpt:railway": "odpt.Railway:TokyoMetro.Chiyoda",
+            "odpt:necessaryTime": 6
+          }
+        ],
+        "odpt:barrierfreeFacility": []
+      }
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt_StationFacility.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000129",
+    "@type": "odpt:StationFacility",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.StationFacility:Toei.Jimbocho",
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:barrierfreeFacility": [
+      {
+        "@id": "urn:ucode:_00001C00000000000001000003000116",
+        "@type": "ug:Elevator",
+        "owl:sameAs": "odpt.StationFacility:Toei.Jimbocho.Outside.Elevator.1",
+        "odpt:categoryName": "エレベーター",
+        "odpt:placeName": "A9出入口付近",
+        "odpt:locatedAreaName": "改札外",
+        "odpt:serviceDetail": [
+          {
+            "odpt:serviceStartTime": "05:00",
+            "odpt:serviceEndTime": "24:00"
+          }
+        ],
+        "spac:isAvailableTo": [
+          "spac:Wheelchair",
+          "spac:Stroller"
+        ]
+      },
+      {
+        "@id": "urn:ucode:_00001C00000000000001000003000117",
+        "@type": "ug:Elevator",
+        "owl:sameAs": "odpt.StationFacility:Toei.Jimbocho.Inside.Elevator.2",
+        "odpt:categoryName": "エレベーター",
+        "odpt:placeName": "三田線ホーム～新宿線ホーム乗換通路",
+        "odpt:locatedAreaName": "改札内",
+        "odpt:serviceDetail": [
+          {
+            "odpt:serviceStartTime": "05:00",
+            "odpt:serviceEndTime": "24:00"
+          }
+        ],
+        "spac:isAvailableTo": [
+          "spac:Wheelchair",
+          "spac:Stroller"
+        ]
+      }
+    ],
+    "odpt:platformInformation": [
+      {
+        "odpt:railway": "odpt.Railway:Toei.Mita",
+        "odpt:transferInformation": [
+          {
+            "odpt:railway": "odpt.Railway:Toei.Shinjuku",
+            "odpt:necessaryTime": 4
+          }
+        ],
+        "odpt:barrierfreeFacility": [
+          "odpt.StationFacility:Toei.Jimbocho.Inside.Elevator.2"
+        ]
+      }
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt_StationFacility.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000130",
+    "@type": "odpt:StationFacility",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.StationFacility:Toei.Kasuga",
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:barrierfreeFacility": [
+      {
+        "@id": "urn:ucode:_00001C00000000000001000003000118",
+        "@type": "ug:Elevator",
+        "owl:sameAs": "odpt.StationFacility:Toei.Kasuga.Outside.Elevator.1",
+        "odpt:categoryName": "エレベーター",
+        "odpt:placeName": "A6出入口付近",
+        "odpt:locatedAreaName": "改札外",
+        "odpt:serviceDetail": [
+          {
+            "odpt:serviceStartTime": "05:00",
+            "odpt:serviceEndTime": "24:00"
+          }
+        ],
+        "spac:isAvailableTo": [
+          "spac:Wheelchair",
+          "spac:Stroller"
+        ]
+      }
+    ],
+    "odpt:platformInformation": [
+      {
+        "odpt:railway": "odpt.Railway:Toei.Mita",
+        "odpt:transferInformation": [
+          {
+            "odpt:railway": "odpt.Railway:Toei.Oedo",
+            "odpt:necessaryTime": 5
+          }
+        ],
+        "odpt:barrierfreeFacility": []
+      }
+    ]
+  },
+  {
+    "@context": "http://vocab.odpt.org/context_odpt_StationFacility.jsonld",
+    "@id": "urn:ucode:_00001C00000000000001000003000131",
+    "@type": "odpt:StationFacility",
+    "dc:date": "2026-11-10T08:15:00+09:00",
+    "owl:sameAs": "odpt.StationFacility:Toei.Shinjuku",
+    "odpt:operator": "odpt.Operator:Toei",
+    "odpt:barrierfreeFacility": [
+      {
+        "@id": "urn:ucode:_00001C00000000000001000003000119",
+        "@type": "ug:Stairs",
+        "owl:sameAs": "odpt.StationFacility:Toei.Shinjuku.Inside.Stairs.1",
+        "odpt:categoryName": "階段",
+        "odpt:placeName": "新宿線ホーム～大江戸線ホーム乗換通路",
+        "odpt:locatedAreaName": "改札内",
+        "odpt:remark": "乗換通路は階段のみ"
+      }
+    ],
+    "odpt:platformInformation": [
+      {
+        "odpt:railway": "odpt.Railway:Toei.Shinjuku",
+        "odpt:transferInformation": [
+          {
+            "odpt:railway": "odpt.Railway:Toei.Oedo",
+            "odpt:necessaryTime": 6
+          }
+        ],
+        "odpt:barrierfreeFacility": [
+          "odpt.StationFacility:Toei.Shinjuku.Inside.Stairs.1"
+        ]
+      }
+    ]
+  }
+]

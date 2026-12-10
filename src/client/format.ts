@@ -1,0 +1,165 @@
+// Pure helpers for the page: names in the user's language, times in Tokyo, and the bilingual
+// "show to staff" card. No DOM here so vitest can cover it.
+
+import type { Meta } from "../meta";
+import type { Multi } from "../odpt-parse";
+import type { Disruption, Leg, Profile, Route } from "../route";
+import { JA_STAFF, fill, t, type Key, type Lang } from "./i18n";
+
+const NAME_KEYS: Record<Lang, string[]> = {
+  en: ["en"],
+  "zh-Hans": ["zh-Hans", "en"],
+  "zh-Hant": ["zh-Hant", "en"],
+  ko: ["ko", "en"],
+  vi: ["en"],
+  th: ["en"],
+  es: ["en"],
+  "ja-easy": ["ja"],
+};
+
+/** A name in the user's language, falling back to English, then Japanese. */
+export function pickName(m: Multi | undefined, lang: Lang): string {
+  if (!m) return "";
+  for (const k of [...NAME_KEYS[lang], "en", "ja"]) if (m[k]) return m[k];
+  return Object.values(m)[0] ?? "";
+}
+
+export function jaName(m: Multi | undefined): string {
+  return m?.ja ?? m?.en ?? "";
+}
+
+/** "HH:MM" in Japan time; undefined for missing or invalid input. */
+export function tokyoTime(iso: string | undefined): string | undefined {
+  if (!iso) return undefined;
+  const ms = Date.parse(iso);
+  if (Number.isNaN(ms)) return undefined;
+  const d = new Date(ms + 9 * 3600_000);
+  return `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`;
+}
+
+/** "YYYY-MM-DD HH:MM JST" in Japan time; undefined for missing or invalid input. */
+export function tokyoDateTime(iso: string | undefined): string | undefined {
+  if (!iso) return undefined;
+  const ms = Date.parse(iso);
+  if (Number.isNaN(ms)) return undefined;
+  const d = new Date(ms + 9 * 3600_000).toISOString();
+  return `${d.slice(0, 10)} ${d.slice(11, 16)} JST`;
+}
+
+export type State = "normal" | "delayed" | "suspended" | "unknown";
+
+export const STATE_ICONS: Record<State, string> = { normal: "●", delayed: "▲", suspended: "✕", unknown: "?" };
+
+export function stateKey(state: State): Key {
+  return state;
+}
+
+export class Names {
+  private readonly railways = new Map<string, Meta["railways"][number]>();
+  constructor(private readonly meta: Meta) {
+    for (const r of meta.railways) this.railways.set(r.id, r);
+  }
+
+  railway(id: string) {
+    return this.railways.get(id);
+  }
+
+  line(id: string, lang: Lang): string {
+    return pickName(this.railway(id)?.name, lang) || lastSegment(id);
+  }
+
+  lineJa(id: string): string {
+    return jaName(this.railway(id)?.name) || lastSegment(id);
+  }
+
+  station(id: string, lang: Lang): string {
+    return pickName(this.meta.stations[id]?.name, lang) || lastSegment(id);
+  }
+
+  stationJa(id: string): string {
+    return jaName(this.meta.stations[id]?.name) || lastSegment(id);
+  }
+
+  code(id: string): string | undefined {
+    return this.meta.stations[id]?.code;
+  }
+
+  operator(id: string, lang: Lang): string {
+    return pickName(this.meta.operators.find((o) => o.id === id)?.name, lang) || lastSegment(id);
+  }
+}
+
+export function lastSegment(id: string): string {
+  const s = id.split(/[:.]/).pop() ?? id;
+  return s.replace(/([a-z])([A-Z])/g, "$1 $2");
+}
+
+export function transfersLabel(n: number, lang: Lang): string {
+  if (n === 0) return t(lang, "transfers0");
+  if (n === 1) return t(lang, "transfers1");
+  return t(lang, "transfersN", { n });
+}
+
+export function stopsLabel(n: number, lang: Lang): string {
+  return n === 1 ? t(lang, "stops1") : t(lang, "stopsN", { n });
+}
+
+/** "Avoids X" for lines the route never boards; "Avoids the disrupted section of X" for lines it still rides elsewhere. */
+export function avoidLabels(route: Route, names: Names, lang: Lang): string[] {
+  const ridden = new Set(route.legs.flatMap((l) => (l.kind === "ride" ? [l.railway] : [])));
+  const whole = route.avoids.filter((a) => !ridden.has(a)).map((a) => names.line(a, lang));
+  const section = route.avoids.filter((a) => ridden.has(a)).map((a) => names.line(a, lang));
+  const out: string[] = [];
+  if (whole.length > 0) out.push(t(lang, "avoids", { lines: whole.join(", ") }));
+  if (section.length > 0) out.push(t(lang, "avoidsSection", { lines: section.join(", ") }));
+  return out;
+}
+
+function legText(leg: Leg, names: Names, lang: Lang | "ja"): string {
+  if (lang === "ja") {
+    if (leg.kind === "bus") return `都営バス ${leg.name}：${names.stationJa(leg.fromGroup)} → ${names.stationJa(leg.toGroup)}`;
+    return `${names.lineJa(leg.railway)}：${names.stationJa(leg.from)} → ${names.stationJa(leg.to)}`;
+  }
+  if (leg.kind === "bus") return `${t(lang, "bus", { name: leg.name })}: ${names.station(leg.fromGroup, lang)} → ${names.station(leg.toGroup, lang)}`;
+  return `${names.line(leg.railway, lang)}: ${names.station(leg.from, lang)} → ${names.station(leg.to, lang)}`;
+}
+
+export interface StaffCard {
+  user: string[];
+  ja: string[];
+}
+
+/** The bilingual card: user's language first, then standard Japanese for station staff. */
+export function staffCard(
+  input: { from: string; to: string; profile: Profile; route?: Route; disruptions: Disruption[] },
+  names: Names,
+  lang: Lang,
+): StaffCard {
+  const user: string[] = [t(lang, "wantGo", { from: names.station(input.from, lang), to: names.station(input.to, lang) })];
+  const ja: string[] = [fill(JA_STAFF.wantGo, { from: names.stationJa(input.from), to: names.stationJa(input.to) })];
+  if (input.profile === "wheelchair") {
+    user.push(t(lang, "needWheelchair"));
+    ja.push(JA_STAFF.needWheelchair);
+  } else if (input.profile === "stroller") {
+    user.push(t(lang, "needStroller"));
+    ja.push(JA_STAFF.needStroller);
+  }
+  for (const d of input.disruptions) {
+    user.push(t(lang, "lineDisrupted", { line: names.line(d.railway, lang), state: t(lang, d.state) }));
+    ja.push(fill(JA_STAFF.lineDisrupted, { line: names.lineJa(d.railway), state: JA_STAFF[d.state] }));
+  }
+  if (input.route) {
+    user.push(t(lang, "planned"));
+    ja.push(JA_STAFF.planned);
+    for (const leg of input.route.legs) {
+      user.push(`・${legText(leg, names, lang)}`);
+      ja.push(`・${legText(leg, names, "ja")}`);
+    }
+  }
+  return { user, ja };
+}
+
+/** Plain text of the card for the clipboard. */
+export function staffCardText(card: StaffCard): string {
+  return [...card.user, "", ...card.ja].join("\n");
+}
