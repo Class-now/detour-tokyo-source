@@ -40,7 +40,14 @@ export interface StationsFile {
   stations: StationRecord[];
 }
 
-export type StepFree = "step-free" | "stairs" | "unknown";
+/**
+ * "step-free": proven for the whole transfer (both stations' exits and the street walk, or a path inside one station).
+ * "one-side": the street walk is step-free and one station's exit is proven, the other station's exit is not in the data.
+ */
+export type StepFree = "step-free" | "one-side" | "stairs" | "unknown";
+
+/** How a step-free verdict was reached: a street walk between two proven exits, or a path inside one station's data. */
+export type TransferBasis = "both-ends" | "in-station";
 
 export interface Evidence {
   kind: BarrierFreeFacility["kind"];
@@ -67,6 +74,12 @@ export interface TransferEdge {
   estimated: boolean;
   stepFree: StepFree;
   evidence: Evidence[];
+  /** Set on "step-free" transfers: what proved them. */
+  basis?: TransferBasis;
+  /** Station ids whose step-free exit is not in the data, when the street walk itself is step-free. */
+  unconfirmed?: string[];
+  /** Why the verdict is not "step-free" (unknown and one-side transfers). */
+  reason?: GapReason;
 }
 
 export interface GraphFile {
@@ -89,10 +102,21 @@ export interface GroupFacilities {
   sources: string[];
 }
 
+/** Step-free exit of one operator's station (one station id), from that operator's own data. */
+export interface StationExit {
+  /** true: a step-free path from the street to this line's platforms; false: the data shows none. */
+  stepFree: boolean;
+  /** Entrances (or a description of the path) the data names. */
+  entrances: string[];
+  source: string;
+}
+
 export interface FacilitiesFile {
   source: DataSource;
   builtAt: string;
   stations: Record<string, GroupFacilities>;
+  /** By station id. A station without an entry has no exit data of its own. */
+  exits: Record<string, StationExit>;
 }
 
 export interface BusStopOnRoute {
@@ -124,6 +148,12 @@ export interface PathwayStation {
   elevators: number;
   stepFreeEntrances: string[];
   entrances: number;
+  /** Who publishes these pathways ("都営" / "JR東日本"), for the evidence label. */
+  publisher?: string;
+  /** Step-free entrances by platform code; a code is listed only when every platform with it reaches an entrance and back without stairs or escalators. */
+  exitsByCode?: Record<string, string[]>;
+  /** Platform codes joined by a step-free path inside the station, both ways (sorted pairs). */
+  stepFreePairs?: [string, string][];
 }
 
 export interface NetworkInput {
@@ -160,7 +190,8 @@ const WALK_TRANSFER_M_PER_MIN = 70;
 const HOKONAVI = "ほこナビ";
 /** JR East station networks follow the ほこナビ (walking-space network) format but are JR East's own challenge-only data. */
 const JR_EAST_STATION_NETWORK = "JR東日本 駅構内ネットワーク";
-const stationNetworkSource = (operator: string) => (operator === "odpt.Operator:JR-East" ? JR_EAST_STATION_NETWORK : HOKONAVI);
+const TOEI_OEDO = "odpt.Railway:Toei.Oedo";
+const stationNetworkSource =(operator: string) => (operator === "odpt.Operator:JR-East" ? JR_EAST_STATION_NETWORK : HOKONAVI);
 
 /** Great-circle distance in metres. */
 export function distanceMeters(a: { lat?: number; lon?: number }, b: { lat?: number; lon?: number }): number {
@@ -297,7 +328,18 @@ export function buildNetwork(input: NetworkInput): Network {
 
   // Facilities per group, from legacy StationFacility records and GTFS-Pathways.
   const facilityById = new Map<string, BarrierFreeFacility>();
-  const facilities: FacilitiesFile = { source, builtAt, stations: {} };
+  const facilities: FacilitiesFile = { source, builtAt, stations: {}, exits: {} };
+  /** Records a station's own exit fact; a proven exit is never overwritten by a weaker one. */
+  const setExit = (stationId: string, exit: StationExit) => {
+    const cur = facilities.exits[stationId];
+    if (cur?.stepFree === true && !exit.stepFree) return;
+    if (cur?.stepFree === true && exit.stepFree) {
+      cur.entrances = [...new Set([...cur.entrances, ...exit.entrances])].sort();
+      if (!cur.source.includes(exit.source)) cur.source = `${cur.source}・${exit.source}`;
+      return;
+    }
+    facilities.exits[stationId] = { ...exit, entrances: [...exit.entrances].sort() };
+  };
   const groupFacilities = (group: string): GroupFacilities => {
     const existing = facilities.stations[group];
     if (existing) return existing;
@@ -322,22 +364,43 @@ export function buildNetwork(input: NetworkInput): Network {
       else if (f.kind === "escalator") g.escalators.push(evidence(f, src));
       else if (f.kind === "stairs") g.stairs.push(evidence(f, src));
       else if (isAccessibleToilet(f)) g.accessibleToilets.push(evidence(f, src));
-      if (f.kind === "elevator" && !f.inside && f.availableTo.some((a) => /Wheelchair/i.test(a))) g.stepFreeExit = true;
+      if (f.kind === "elevator" && !f.inside && f.availableTo.some((a) => /Wheelchair/i.test(a))) {
+        g.stepFreeExit = true;
+        // This operator's station(s) of that name: the elevator is in its own facility record.
+        for (const s of input.stations) if (s.operator === sf.operator && lastSegment(s.id) === name) setExit(s.id, { stepFree: true, entrances: [f.place ?? "elevator"], source: src });
+      }
     }
   }
   for (const p of input.pathways ?? []) {
-    const member = input.stations.find((s) => s.code && p.codes.includes(s.code));
-    if (!member) continue;
-    const g = groupFacilities(groups.get(member.id)!);
-    if (!g.sources.includes("GTFS-Pathways")) g.sources.push("GTFS-Pathways");
-    g.stepFreeEntrances = [...new Set([...g.stepFreeEntrances, ...p.stepFreeEntrances])].sort();
-    g.stepFreeExit = g.stepFreeExit === true || p.stepFreeEntrances.length > 0;
+    const covered = input.stations.filter((s) => s.code && p.codes.includes(s.code));
+    if (covered.length === 0) continue;
+    const src = p.publisher ? `GTFS-Pathways（${p.publisher}）` : "GTFS-Pathways";
+    for (const member of covered) {
+      const g = groupFacilities(groups.get(member.id)!);
+      if (!g.sources.includes("GTFS-Pathways")) g.sources.push("GTFS-Pathways");
+      g.stepFreeEntrances = [...new Set([...g.stepFreeEntrances, ...p.stepFreeEntrances])].sort();
+      g.stepFreeExit = g.stepFreeExit === true || p.stepFreeEntrances.length > 0;
+      // Per line: only the platforms with this station's code count (older data without per-code results: the whole station).
+      const entrances = p.exitsByCode ? p.exitsByCode[member.code!] : p.stepFreeEntrances.length > 0 ? p.stepFreeEntrances : undefined;
+      if (entrances && entrances.length > 0) setExit(member.id, { stepFree: true, entrances, source: src });
+    }
   }
   for (const hs of input.hokonaviStations ?? []) {
-    const member = input.stations.find(
-      (s) => s.operator === hs.operator && hs.names.some((n) => (s.title.ja !== undefined && sameStationName(s.title.ja, n)) || sameStationName(lastSegment(s.id), n)),
+    const matches = input.stations.filter(
+      (s) =>
+        s.operator === hs.operator &&
+        // Toei's ほこナビ station networks are Oedo Line stations only; the Shinjuku Line's 新宿 is another station.
+        (hs.operator !== "odpt.Operator:Toei" || s.railway === TOEI_OEDO) &&
+        hs.names.some((n) => (s.title.ja !== undefined && sameStationName(s.title.ja, n)) || sameStationName(lastSegment(s.id), n)),
     );
+    const member = matches[0];
     if (!member) continue;
+    // A station network covers the operator's whole station of that name (JR 新宿 = every JR line there).
+    for (const s of matches) {
+      if (groups.get(s.id) !== groups.get(member.id)) continue;
+      if (hs.stepFreeToPlatform) setExit(s.id, { stepFree: true, entrances: ["地上⇔ホームの段差なしの経路"], source: stationNetworkSource(hs.operator) });
+      else if (hs.unknownLinks === 0 && hs.elevators.length === 0) setExit(s.id, { stepFree: false, entrances: [], source: stationNetworkSource(hs.operator) });
+    }
     const g = groupFacilities(groups.get(member.id)!);
     const src = stationNetworkSource(hs.operator);
     if (!g.sources.includes(src)) g.sources.push(src);
@@ -350,6 +413,14 @@ export function buildNetwork(input: NetworkInput): Network {
     if (hs.stepFreeToPlatform) g.stepFreeExit = true;
     else if (g.stepFreeExit === null && hs.unknownLinks === 0 && hs.elevators.length === 0) g.stepFreeExit = false;
   }
+
+  /** A step-free path between the platforms of two lines inside one GTFS-Pathways station, if the data has one. */
+  const insideStepFree = (a: StationRecord, b: StationRecord): { name: string; source: string } | undefined => {
+    if (!a.code || !b.code || a.code === b.code) return undefined;
+    const pair = [a.code, b.code].sort().join("|");
+    const p = (input.pathways ?? []).find((x) => x.codes.includes(a.code!) && x.codes.includes(b.code!) && (x.stepFreePairs ?? []).some((q) => q.join("|") === pair));
+    return p ? { name: p.name, source: p.publisher ? `GTFS-Pathways（${p.publisher}）` : "GTFS-Pathways" } : undefined;
+  };
 
   // Transfer edges between stations of different lines in one group.
   const platformTransfers = (input.facilities ?? []).flatMap((sf) => sf.transfers.map((t) => ({ ...t, group: facilityGroup.get(sf.id) })));
@@ -376,18 +447,43 @@ export function buildNetwork(input: NetworkInput): Network {
           stepFree = "stairs";
           ev = stairs.map((f) => evidence(f, src));
         }
+        let basis: TransferBasis | undefined = stepFree === "step-free" ? "in-station" : undefined;
+        let unconfirmed: string[] | undefined;
         let minutes = published?.minutes ?? (a.operator === b.operator ? SAME_OPERATOR_TRANSFER_MIN : OTHER_OPERATOR_TRANSFER_MIN);
         const apart = distanceMeters(a, b) >= SAME_BUILDING_M;
-        let reason: GapReason = apart ? "no-street-network" : "no-station-data";
-        if (stepFree === "unknown" && (input.walkNetworks?.length ?? 0) > 0 && apart) {
+        const sameOperator = a.operator === b.operator;
+        let reason: GapReason = apart && !sameOperator ? "no-street-network" : "no-station-data";
+        if (stepFree === "unknown" && sameOperator) {
+          // A change between lines of one operator happens inside the fare gates: the street proves nothing.
+          // Only the operator's own station data (GTFS-Pathways) can show a step-free path between the two platforms.
+          const inside = insideStepFree(a, b);
+          if (inside) {
+            stepFree = "step-free";
+            basis = "in-station";
+            ev = [{ kind: "link", place: `駅の中の段差なしの経路（${inside.name}）`, source: inside.source }];
+          }
+        } else if (stepFree === "unknown" && (input.walkNetworks?.length ?? 0) > 0 && apart) {
           const walk = input.walkNetworks!.map((n) => streetWalk(n, a, b)).find((w) => w?.anyMeters !== undefined || w?.stepFreeMeters !== undefined);
           if (walk) {
             const meters = walk.stepFreeMeters ?? walk.anyMeters!;
             if (walk.stepFreeMeters !== undefined) {
               ev = [{ kind: "link", place: `段差なしの道 約${walk.stepFreeMeters} m${walk.elevators > 0 ? `（エレベーター ${walk.elevators}）` : ""}`, source: HOKONAVI }];
-              // The street part is proven; the whole transfer only when both ends have a step-free exit too.
-              if (facilities.stations[group]?.stepFreeExit === true) stepFree = "step-free";
-              else reason = "no-exit-data";
+              // The street part is proven; each end needs its own operator's step-free exit at that station.
+              const ea = facilities.exits[a.id];
+              const eb = facilities.exits[b.id];
+              for (const [s, e] of [[a, ea], [b, eb]] as const) {
+                if (e?.stepFree) ev.push({ kind: "elevator", place: `${s.name.ja ?? s.id} 段差なしの出入口 ${e.entrances.slice(0, 3).join("・")}`, source: e.source });
+              }
+              if (ea?.stepFree === false || eb?.stepFree === false) {
+                stepFree = "stairs";
+              } else if (ea?.stepFree && eb?.stepFree) {
+                stepFree = "step-free";
+                basis = "both-ends";
+              } else {
+                unconfirmed = [a, b].filter((s) => !facilities.exits[s.id]?.stepFree).map((s) => s.id);
+                if (unconfirmed.length === 1) stepFree = "one-side";
+                reason = "no-exit-data";
+              }
             } else {
               ev = [{ kind: "stairs", place: `地上の道は段差あり 約${walk.anyMeters} m`, source: HOKONAVI }];
               reason = "street-steps";
@@ -395,8 +491,19 @@ export function buildNetwork(input: NetworkInput): Network {
             if (published?.minutes === undefined) minutes = Math.max(minutes, Math.ceil(meters / WALK_TRANSFER_M_PER_MIN) + 2);
           }
         }
-        if (stepFree === "unknown") gapReasons.set(`${a.id}|${b.id}`, reason);
-        edges.push({ kind: "transfer", from: a.id, to: b.id, minutes, estimated: published?.minutes === undefined, stepFree, evidence: ev });
+        if (stepFree === "unknown" || stepFree === "one-side") gapReasons.set(`${a.id}|${b.id}`, reason);
+        edges.push({
+          kind: "transfer",
+          from: a.id,
+          to: b.id,
+          minutes,
+          estimated: published?.minutes === undefined,
+          stepFree,
+          evidence: ev,
+          ...(basis && stepFree === "step-free" ? { basis } : {}),
+          ...(unconfirmed ? { unconfirmed } : {}),
+          ...(stepFree === "unknown" || stepFree === "one-side" ? { reason } : {}),
+        });
       }
     }
   }
@@ -408,7 +515,7 @@ export function buildNetwork(input: NetworkInput): Network {
  * Step-free reachability inside GTFS-Pathways stations: an entrance (location_type 2) counts
  * when a path without stairs (mode 2) or escalators (mode 4) leads to a platform and back.
  */
-export function analysePathways(stops: CsvRow[], pathways: CsvRow[]): PathwayStation[] {
+export function analysePathways(stops: CsvRow[], pathways: CsvRow[], publisher?: string): PathwayStation[] {
   const parents = new Map<string, CsvRow>();
   for (const s of stops) if (s.location_type === "1") parents.set(s.stop_id!, s);
   const parentOf = new Map(stops.filter((s) => s.parent_station).map((s) => [s.stop_id!, s.parent_station!]));
@@ -459,12 +566,39 @@ export function analysePathways(stops: CsvRow[], pathways: CsvRow[]): PathwaySta
     const starts = [...platforms, ...boarding].map((s) => s.stop_id!);
     const down = reach(starts, back);
     const up = reach(starts, fwd);
+    // Per platform: a platform and the boarding areas under it, reached both ways from the street and from each other.
+    const boardingOf = (p: CsvRow) => boarding.filter((b) => b.parent_station === p.stop_id).map((b) => b.stop_id!);
+    const perPlatform = platforms.map((p) => {
+      const start = [p.stop_id!, ...boardingOf(p)];
+      const fromP = reach(start, fwd);
+      const toP = reach(start, back);
+      return { p, start, both: (id: string) => fromP.has(id) && toP.has(id) };
+    });
+    const exitsByCode: Record<string, string[]> = {};
+    const byCode = new Map<string, typeof perPlatform>();
+    for (const x of perPlatform) if (x.p.stop_code) byCode.set(x.p.stop_code, [...(byCode.get(x.p.stop_code) ?? []), x]);
+    for (const [code, list] of byCode) {
+      const per = list.map((x) => entrances.filter((e) => x.both(e.stop_id!)).map((e) => e.stop_name || e.stop_id!));
+      if (per.every((names) => names.length > 0)) exitsByCode[code] = [...new Set(per.flat())].sort();
+    }
+    const stepFreePairs: [string, string][] = [];
+    const codes = [...byCode.keys()].sort();
+    for (let i = 0; i < codes.length; i++) {
+      for (let j = i + 1; j < codes.length; j++) {
+        // A platform is reached through itself or a boarding area under it (JR East links only the boarding areas).
+        const ok = byCode.get(codes[i]!)!.every((x) => byCode.get(codes[j]!)!.every((y) => y.start.some((id) => x.both(id))));
+        if (ok) stepFreePairs.push([codes[i]!, codes[j]!]);
+      }
+    }
     out.push({
       name: parent.stop_name ?? id,
       codes: [...new Set(platforms.map((s) => s.stop_code!).filter(Boolean))],
       elevators: elevatorsByStation.get(id) ?? 0,
       stepFreeEntrances: entrances.filter((e) => down.has(e.stop_id!) && up.has(e.stop_id!)).map((e) => e.stop_name || e.stop_id!).sort(),
       entrances: entrances.length,
+      ...(publisher ? { publisher } : {}),
+      exitsByCode,
+      stepFreePairs,
     });
   }
   return out;

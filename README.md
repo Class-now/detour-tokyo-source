@@ -1,6 +1,6 @@
 # Detour Tokyo
 
-Multilingual, step-free help when your Tokyo train stops. An entry for 公共交通オープンデータチャレンジ2026 (ODPT Challenge 2026).
+Step-free detours when your Tokyo train stops, explained in 8 languages. An entry for 公共交通オープンデータチャレンジ2026 (ODPT Challenge 2026).
 
 Live: https://detour-tokyo.shotaro-takakura.workers.dev
 
@@ -8,7 +8,7 @@ Live: https://detour-tokyo.shotaro-takakura.workers.dev
 
 When a Tokyo line is suspended or badly delayed, the people hit hardest are people who cannot use stairs (wheelchair users, parents with strollers, travellers with heavy luggage) and visitors who cannot read Japanese announcements. The obvious detour may include a stairs-only transfer, and no guide says whether the walk to another line, street included, is step-free.
 
-Combining the ほこナビ walking-space network data (MLIT) with live train status gives 578 transfers between stations evidence for the walk outside the station; 436 of them are verified step-free to both exits (for example a step-free walk of about 191 m at Shibuya).
+Combining the ほこナビ walking-space network data (MLIT) with live train status finds a step-free street walk for 456 transfers at 22 interchanges (counted per direction). 20 of them, between JR and the Toei Oedo Line at Shinjuku, also have a step-free exit at both stations in each operator's own data (GTFS-Pathway, station networks); these alone are called step-free. 194 have one exit not yet in the data and are marked "walk step-free, exit at X not confirmed". Between JR East lines, JR East's GTFS-Pathway proves 60 in-station transfers step-free at six stations. Changes between lines of one operator never get a street walk.
 
 Detour Tokyo puts the answer on one page:
 

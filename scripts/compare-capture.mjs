@@ -54,6 +54,8 @@ function countDetour(result) {
     shown: routes.length,
     avoidsDisruption: routes.filter((r) => r.rides.length === 0).length,
     stepFree: routes.filter((r) => r.stepFree === "step-free").length,
+    /** Walk step-free, one station's exit not in the data: shown, but not counted as step-free. */
+    oneSide: routes.filter((r) => r.stepFree === "one-side").length,
     evidencePerTransfer: routes.filter((r) => r.transfers.length > 0 && r.transfers.every((t) => t.evidence.length > 0)).length,
     noTransfer: routes.filter((r) => platformTransfers(r).length === 0).length,
   };

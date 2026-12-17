@@ -30,10 +30,10 @@
   .card .e { font-size: 15px; color: #51606d; margin-top: 8px; line-height: 1.45; }
   .answer { margin-top: 24px; background: #e6f2ea; border-radius: 14px; padding: 16px 22px; font-size: 20px; font-weight: 700; color: #1b5e20; }
   .answer span { display: block; font-size: 16px; font-weight: 500; color: #33603a; margin-top: 4px; }
-  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .shot img { width: 100%; height: 300px; object-fit: cover; object-position: top; border: 1px solid #ccd6df; border-radius: 10px; }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 0 30px; }
+  .shot img { width: 100%; height: 430px; object-fit: cover; object-position: top; border: 1px solid #ccd6df; border-radius: 10px; }
   .shot .n { font-size: 20px; font-weight: 700; margin: 10px 0 2px; }
-  .shot .d { font-size: 16px; color: #3b4853; line-height: 1.5; }
+  .shot .d { font-size: 15px; color: #3b4853; line-height: 1.45; }
   table { border-collapse: collapse; width: 100%; font-size: 18px; }
   th, td { border-bottom: 1px solid #d5dee6; padding: 9px 10px; text-align: left; vertical-align: top; }
   th { background: #eef3f7; font-size: 16px; }
@@ -62,6 +62,8 @@
   .stat.tight .big { font-size: 36px; }
   .s7 li, .s7 p { font-size: 19px; }
   .two ul li { font-size: 18px; }
+  .two ul.data li { font-size: 16px; }
+  table.compact.tight th, table.compact.tight td { padding: 4px 8px; font-size: 14px; }
   .sources { font-size: 14px; line-height: 1.6; color: #3b4853; columns: 2; column-gap: 30px; margin-top: 14px; }
   .sources p { margin: 0 0 6px; font-size: 14px; line-height: 1.5; break-inside: avoid; }
 </style>
@@ -75,13 +77,14 @@
     <p class="lead-en">When your train stops: a step-free way to another line</p>
     <p class="meta" style="margin:0">国土交通省のほこナビの歩行空間ネットワークデータを運行情報と重ねて、初めて出た結果</p>
     <div class="hero">
-      <div><b>578本</b>駅の外の道のりの根拠を付けた乗換え<br><span style="opacity:.8">transfers with a walking-route verdict</span></div>
-      <div><b>436本</b>両端の出口まで段差なしと確かめた乗換え<br><span style="opacity:.8">verified step-free to both exits</span></div>
-      <div><b>約191m</b>渋谷の乗換えで示す段差なしの道<br><span style="opacity:.8">step-free walk at Shibuya</span></div>
+      <div><b>456本</b>ほこナビで段差なしの道が見つかった乗換え<br><span style="opacity:.8">transfers with a step-free street walk</span></div>
+      <div><b>20本</b>両端の駅の出入口まで確かめた乗換え。JR側はJR東日本のGTFS-Pathway、大江戸線側はほこナビの駅構内ネットワーク<br><span style="opacity:.8">verified to the exits at both ends</span></div>
+      <div><b>約211m</b>20本のうち、埼京線から大江戸線の新宿駅への段差なしの道<br><span style="opacity:.8">Saikyo Line ⇔ Oedo Line Shinjuku, one of the 20</span></div>
     </div>
+    <p class="meta" style="margin:6px 0 0;font-size:14px">本数は乗換えの向きごと。段差なしの道は東京とその周辺の22の駅のまとまり。両端まで確かめた20本は、新宿のJR5路線と大江戸線の新宿駅・新宿西口駅の間で、道は新宿駅へ約211〜261m、新宿西口駅へ約586m。片側の出口が未確認の194本は別の印で出します。段差の判定は乗換えが対象で、乗る駅・降りる駅の出入口は含みません。</p>
     <div class="meta">
       公開URL　https://detour-tokyo.shotaro-takakura.workers.dev<br>
-      無料・登録不要・スマートフォン対応／8言語（やさしい日本語を含む）<br>
+      無料・登録不要・スマートフォン対応／日本語と8言語（英・やさしい日本語・中 簡体・中 繁体・韓・越・泰・西）<br>
       作者　東京の大学で外国語を学ぶ学生（個人）　問い合わせ　shotaro.takakura@gmail.com
     </div>
   </div>
@@ -97,8 +100,8 @@
     <div class="card"><h3>2. 言葉</h3><p>運行トラブルの案内は日本語が中心で、事業者ごとに載る場所も書き方も違います。何が起きて、いつ戻り、どう迂回すればよいか分かりません。</p><p class="e">Notices are mostly in Japanese and differ by operator.</p></div>
     <div class="card"><h3>3. 会話</h3><p>駅員に尋ねようにも、言葉が通じないことがあります。混み合った改札で長い説明はできません。</p><p class="e">Asking staff is hard without a shared language.</p></div>
   </div>
-  <div class="answer">Detour Tokyo は 3 つを 1 画面で扱います：段差なしを根拠つきで確かめた迂回、8言語の説明と事業者の原文、駅員に見せるカード
-    <span>One screen: detours verified step-free with their evidence, the status in 8 languages next to the original, and a card for staff.</span></div>
+  <div class="answer">Detour Tokyo は 3 つを 1 画面で扱います：乗換えごとに段差の根拠と確かめた範囲を出す迂回、8言語の説明と事業者の原文、駅員に見せるカード
+    <span>One screen: detours with step-free evidence for each transfer, the status in 8 languages next to the original, and a card for staff.</span></div>
   <div class="foot"><span>Detour Tokyo</span><span>2 / 8</span></div>
 </section>
 
@@ -106,8 +109,8 @@
   <h2>使い方は 3 操作</h2>
   <p class="en">Three steps on the live site, real ODPT data</p>
   <div class="shots">
-    <div class="shot"><img src="deck/now.png" alt=""><p class="n">① いま</p><p class="d">止まった路線・遅れている路線が先頭に。AI の説明と事業者の原文を並べて表示。</p></div>
-    <div class="shot"><img src="deck/wheelchair.png" alt=""><p class="n">② 旅程</p><p class="d">出発・到着（ローマ字・かな・漢字・駅番号）と「車いす」を選ぶと、止まった区間を避け、乗換えごとに段差なしの根拠を付けた経路を最大3本。</p></div>
+    <div class="shot"><img src="deck/now.png" alt=""><p class="n">① 運行状況</p><p class="d">止まった路線・遅れている路線が先頭に。AI の説明と事業者の原文を並べて表示。</p></div>
+    <div class="shot"><img src="deck/wheelchair.png" alt=""><p class="n">② ルート検索</p><p class="d">出発・到着と「車いす」を選ぶと、止まった・遅れた路線を避ける経路を先に、乗換えごとの根拠つきで最大3本。</p></div>
     <div class="shot"><img src="deck/staff.png" alt=""><p class="n">③ 駅員に見せる</p><p class="d">行き先・止まっている路線・予定の経路を、利用者の言語と日本語で 1 枚に。</p></div>
   </div>
   <div class="foot"><span>Detour Tokyo</span><span>3 / 8</span></div>
@@ -115,25 +118,25 @@
 
 <section class="slide">
   <h2>実データで確かめた結果</h2>
-  <p class="en">Google Maps and Detour Tokyo measured on the same trips at the same time</p>
-  <table class="compact">
-    <tr><th>区間（測った日時・運行情報）</th><th>案内</th><th>① 出た経路</th><th>② 止まった・遅れた区間を通らない</th><th>③ 段差なしと案内</th><th>④ 乗換えごとの根拠が出る</th></tr>
-    <tr><td rowspan="2">新宿 → 和光市<br><span class="small">副都心線・有楽町線 遅れ</span></td><td>Detour Tokyo</td><td class="num">3</td><td class="num">3</td><td class="num">3</td><td class="num good">3</td></tr>
-    <tr><td>Google マップ</td><td class="num">6</td><td class="num">3</td><td class="num">6</td><td class="num">0</td></tr>
-    <tr><td rowspan="2">東京 → 武蔵小杉<br><span class="small">横須賀線 遅れ</span></td><td>Detour Tokyo</td><td class="num">3</td><td class="num">2</td><td class="num">3</td><td class="num good">2（残る1本は乗換えなし）</td></tr>
-    <tr><td>Google マップ</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">乗換えなし</td></tr>
-    <tr><td rowspan="2">船堀 → 新宿<br><span class="small">都営新宿線 ダイヤ乱れ</span></td><td>Detour Tokyo</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">乗換えなし</td></tr>
-    <tr><td>Google マップ</td><td class="num">6</td><td class="num good">5</td><td class="num">6</td><td class="num">0</td></tr>
+  <p class="en" style="margin-bottom:10px">Google Maps and Detour Tokyo on the same three trips, 11 Dec 2026, 06:49–06:50 JST</p>
+  <table class="compact tight">
+    <tr><th>区間・運行情報</th><th>案内</th><th>①表示<br>経路</th><th>②運休・遅延<br>区間を回避</th><th>③a Googleマップ<br>車椅子対応で表示</th><th>③b Detour Tokyo<br>全乗換えの段差なしを確認</th><th>④全乗換えの<br>根拠を表示</th></tr>
+    <tr><td rowspan="2">池袋 → 東新宿<br><span class="small">副都心線 遅れ</span></td><td>Detour Tokyo</td><td class="num">3</td><td class="num">3</td><td class="num">—</td><td class="num">3</td><td class="num">3</td></tr>
+    <tr><td>Googleマップ</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">—</td><td class="num">0</td></tr>
+    <tr><td rowspan="2">和光市 → 新宿三丁目<br><span class="small">副都心線 遅れ</span></td><td>Detour Tokyo</td><td class="num">3</td><td class="num">2</td><td class="num">—</td><td class="num">0</td><td class="num">2</td></tr>
+    <tr><td>Googleマップ</td><td class="num">6</td><td class="num">3</td><td class="num">6</td><td class="num">—</td><td class="num">0</td></tr>
+    <tr><td rowspan="2">豊洲 → 市ケ谷<br><span class="small">有楽町線 遅れ</span></td><td>Detour Tokyo</td><td class="num">3</td><td class="num">0</td><td class="num">—</td><td class="num">0</td><td class="num">2</td></tr>
+    <tr><td>Googleマップ</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">—</td><td class="num">0</td></tr>
   </table>
-  <p class="small" style="margin:4px 0 0">Google マップはログインなし・出発は今・経路オプションの車椅子対応を入れた状態、Detour Tokyo は車いすの設定。Detour Tokyo の車いすの設定は確かめられない経路を出さないので、乗換えのある経路で③と④が同じになります。乗換えのない経路は④に数えません。測ったのは 2026年12月10日 17:10〜13分（見合わせなし、遅れの路線を通る3区間）。</p>
-  <h3 class="sub">見合わせのときの例（2026年12月10日 10時ごろ、東武東上線 見合わせ）</h3>
-  <table class="compact">
-    <tr><th>区間</th><th>いつもの経路</th><th>指定なしの上位3本</th><th>車いすの設定</th></tr>
-    <tr><td>新宿 → 和光市</td><td class="num">埼京線→東上線 25分</td><td>3本（42〜43分）。どれも乗換えの段差を確かめられない経路</td><td class="good">上位3本が、段差なしを確かめた3本に入れ替わる（46〜47分）</td></tr>
-    <tr><td>池袋 → 和光市</td><td class="num">東上線 13分</td><td>3本（30・35・51分）。うち段差なし2本</td><td class="good">段差なしの2本（30・35分）</td></tr>
-    <tr><td>自由が丘 → 池袋</td><td class="num">東横線→埼京線 31分</td><td>3本（すべて46分）。うち段差なし2本</td><td class="good">段差なしの3本。渋谷の乗換えに約191mの段差なしの道</td></tr>
+  <p class="small" style="margin:5px 0 0">③aはGoogleマップの車椅子対応で表示された全経路。ログインせず、出発時刻は「今」。③bはDetour Tokyoの車いす設定で、乗換えがあり、すべての乗換えで段差なしを確かめた経路。④は乗換えがあり、すべての乗換えで道などの根拠が表示された経路。片側の出口が未確認でも根拠が表示された乗換えは④に含みます。<br>和光市発・豊洲発のDetour Tokyoは、ほかに遅れている路線の直通1本と、片側の出口が未確認の経路2本ずつ。直通の乗降駅の段差は未確認です。</p>
+  <h3 class="sub">見合わせのときの例（2026年12月10日 10時ごろの運行情報を、判定を直した後のデータで引き直し）</h3>
+  <table class="compact tight">
+    <tr><th style="min-width:150px">区間</th><th>いつもの経路</th><th>指定なしの上位3本</th><th>車いすの設定</th></tr>
+    <tr><td>自由が丘 → 池袋<br><span class="small">東横線 遅れ15分</span></td><td class="num">東横線→埼京線 31分</td><td>3本（43〜44分）。大井町線→目黒線→山手線、乗換えの段差はどれも分からない</td><td class="good">3本（46〜50分）に入れ替わる。渋谷で約191mの段差なしの道、JR側の出入口はデータで確認・東急側は駅員カードで尋ねる</td></tr>
+    <tr><td>新宿 → 和光市<br><span class="small">東上線 見合わせ</span></td><td class="num">埼京線→東上線 25分</td><td>3本（32〜34分）。池袋で有楽町線へ段差なしの道、東京メトロ側の出口は未確認</td><td>同じ3本</td></tr>
+    <tr><td>池袋 → 和光市<br><span class="small">東上線 見合わせ</span></td><td class="num">東上線 13分</td><td>3本（20・30・36分）。36分の1本は乗換えの段差が分からない</td><td class="good">乗換えのない2本（20・30分）</td></tr>
   </table>
-  <p class="small" style="margin-top:10px">所要は21〜22分延びますが、階段に行き当たって引き返すより、何分長くても通れると確かめた経路を先に出します。所要時間は時刻表の駅間の標準所要分に、遅れと乗換えの見込みを足した目安です。</p>
+  <p class="small" style="margin-top:10px">自由が丘→池袋は3〜6分延びても、乗換えの道が段差なしと分かっている経路を先に出します。所要は時刻表の標準所要分に遅れと乗換えの見込みを足した目安です。</p>
   <div class="foot"><span>Detour Tokyo</span><span>4 / 8</span></div>
 </section>
 
@@ -142,24 +145,24 @@
   <p class="en">ほこナビ first: the walking-space network turns a transfer into a checked, step-free walk</p>
   <div class="two">
     <ul class="data">
-      <li><b>ほこナビ 歩行空間ネットワークデータ</b>（国土交通省）：駅周辺の道で、別の建物にある駅どうしの段差なしの道のり。大江戸線12駅の駅構内で、エレベーターの階・稼働時間・ホームまで段差なしか</li>
+      <li><b>ほこナビ 歩行空間ネットワークデータ</b>（国土交通省）：駅周辺の道で、違う事業者の駅どうしの段差なしの道のり。大江戸線12駅の駅構内で、エレベーターの階・稼働時間・ホームまで段差なしか</li>
+      <li><b>GTFS-Pathway</b>（都営地下鉄、JR東日本）：駅ごと・路線ごとに、どの出入口からホームまで段差なしか。道の両端の駅に段差なしの出入口があるときだけ「段差なし」。JRどうしの乗換えは駅の中のホームどうしの経路で確かめる</li>
       <li><b>歩行空間ネットワークデータ（JR東日本 各駅）</b>（JR東日本コンサルタンツ整備、チャレンジ限定）：新宿・渋谷・池袋・東京・品川の5駅で、エレベーターがどの階を結ぶか13組</li>
       <li><b>ODPT 列車運行情報</b>（10事業者。チャレンジ限定の JR東日本・東急・京王・西武・東武・京急を含む）：見合わせ区間を経路から外し、遅れを所要時間に足す</li>
       <li><b>ODPT 駅・路線・時刻表・事業者</b>：12事業者の駅914・路線63の鉄道網（小田急・ゆりかもめを含む）、多言語の駅名と駅番号</li>
-      <li><b>GTFS-Pathway</b>（都営地下鉄、JR東日本）：ホームと出入口をエレベーターで結べるか</li>
       <li><b>都営バス GTFS</b>：止まった区間の近くで駅と駅をつなぐ270系統</li>
       <li><b>Project LINKS 鉄道輸送実績・財務関連データ（2025年度）</b>：路線の輸送密度で「データの空白」の表を並べる。迂回の順位には使わない</li>
     </ul>
     <div>
-      <img src="deck/evidence.png" alt="">
-      <p class="small">乗換えの根拠の例：東京 → 武蔵小杉の迂回で、新宿の乗換え（中央線快速 → 湘南新宿ライン）に段差なしの道 約216 m。ほこナビの道で、階段・エスカレーター・5cm を超える段差・急な坂を避けた道のりを出します。</p>
+      <img src="deck/evidence.png" alt="" style="max-height:262px;object-fit:cover;object-position:top">
+      <p class="small">乗換えの根拠の例：副都心線が遅れた朝、池袋→東新宿の迂回で新宿の埼京線 → 大江戸線。ほこナビの段差なしの道 約211 m（階段・エスカレーター・5cm を超える段差・急な坂を避けた道のり）と両端の出入口。JR側は GTFS-Pathway（JR東日本）の段差なしの改札、大江戸線側はほこナビの駅構内ネットワーク。</p>
     </div>
   </div>
   <div class="stat tight">
-    <div><span class="big">578</span><br>ほこナビで道のりの根拠を付けた乗換え</div>
-    <div><span class="big">436</span><br>両端の出口まで段差なしを確かめた乗換え</div>
-    <div><span class="big">13</span><br>JR東日本 5駅のエレベーターの階の組</div>
-    <div><span class="big">8</span><br>説明の言語（やさしい日本語を含む）</div>
+    <div><span class="big">456</span><br>ほこナビで段差なしの道が見つかった乗換え</div>
+    <div><span class="big">20</span><br>両端の出入口まで確かめた乗換え。新宿のJR5路線と大江戸線の新宿駅・新宿西口駅</div>
+    <div><span class="big">60</span><br>JRどうしの乗換えを駅の中の経路で確認（6駅）</div>
+    <div><span class="big">194</span><br>道は段差なし・片側の出口は未確認</div>
   </div>
   <div class="foot"><span>Detour Tokyo</span><span>5 / 8</span></div>
 </section>
@@ -170,19 +173,20 @@
   <div class="uses">
     <div class="card"><h3>① 駅・鉄道事業者</h3><p>振替輸送の案内で、段差なしと確かめた振替の経路と駅員カードを窓口で見せる・掲示する。どのエレベーター・出口かも画面に出る。</p></div>
     <div class="card"><h3>② 自治体の福祉・観光の窓口</h3><p>車いす・ベビーカーの人に、止まっている今どの経路なら通れるかを根拠つき・8言語で答える。</p></div>
-    <div class="card"><h3>③ データを整える側</h3><p>次に歩行空間ネットワークデータを整えると多くの人の迂回に効く乗換えの一覧。JR東日本の駅構内データも、車いす対応の欄が埋まればそのまま判定に入る。</p></div>
+    <div class="card"><h3>③ データを整える側</h3><p>次にデータを整えると多くの人の迂回に効く乗換えの一覧。東京メトロの駅の出入口のデータが開けば86本、京王で28本、都営の新宿駅・大手町駅と西武で各20本が、両端まで確かめられるようになる。</p></div>
   </div>
-  <h3 class="sub">データの空白：段差なしを確かめられない乗換え 508組を、輸送密度の大きい順に（上位10組）</h3>
+  <h3 class="sub">データの空白：両端まで段差なしと確かめられない乗換え666組を、輸送密度の大きい順に（上位22組）</h3>
   <table class="compact">
     <tr><th>駅</th><th>乗り換える路線</th><th>輸送密度（人/日・km）</th><th>不明の理由</th></tr>
-    <tr><td>武蔵小杉</td><td>東横線 ⇔ JR 南武線・湘南新宿ライン・相鉄直通線・横須賀線（4組）</td><td class="num">400,609</td><td>道は段差なし、駅の出口のデータなし</td></tr>
+    <tr><td>渋谷</td><td>東横線 ⇔ JR 埼京線・湘南新宿ライン・山手線（3組）</td><td class="num">400,609</td><td>道は段差なし、東急の出口のデータなし</td></tr>
+    <tr><td>武蔵小杉</td><td>東横線 ⇔ JR 南武線・湘南新宿ライン・相鉄直通線・横須賀線（4組）</td><td class="num">400,609</td><td>道は段差なし、東急の出口のデータなし</td></tr>
     <tr><td>菊名</td><td>東横線 ⇔ JR 横浜線</td><td class="num">400,609</td><td>駅周辺の道のデータなし</td></tr>
+    <tr><td>東京・大手町</td><td>東西線 ⇔ JR 中央線快速・山手線・京葉線ほか（10組）</td><td class="num">332,062</td><td>道は段差なし、東京メトロの出口のデータなし</td></tr>
     <tr><td>飯田橋</td><td>東西線 ⇔ JR 中央・総武各駅停車</td><td class="num">332,062</td><td>駅周辺の道のデータなし</td></tr>
     <tr><td>中野</td><td>東西線 ⇔ JR 中央線快速・中央・総武各駅停車（2組）</td><td class="num">332,062</td><td>駅の中のデータなし</td></tr>
     <tr><td>高田馬場</td><td>東西線 ⇔ JR 山手線</td><td class="num">332,062</td><td>駅周辺の道のデータなし</td></tr>
-    <tr><td>渋谷</td><td>田園都市線 ⇔ 東横線</td><td class="num">331,640</td><td>駅の中のデータなし</td></tr>
   </table>
-  <p class="credit">出典：国土交通省 Project LINKS 鉄道輸送実績・財務関連データ（2025年度）を加工して作成。輸送密度は乗り換える2路線のうち小さいほう（2022年度、1日1kmあたりの平均通過人員）。JR東日本は路線別の値が無いため、相手の路線の値を使います。本数だけで並べると上位10組はすべて新橋で、渋谷の田園都市線⇔東横線は235位から10位に上がります（2026年12月10日 17:05 のデータ）。</p>
+  <p class="credit">出典：国土交通省 Project LINKS 鉄道輸送実績・財務関連データ（2025年度）を加工して作成。輸送密度は乗り換える2路線のうち小さいほう（2022年度、1日1kmあたりの平均通過人員）。JR東日本は路線別の値が無いため、相手の路線の値を使います。本数だけで並べると上位10組はすべて東京・大手町で、渋谷の田園都市線⇔東横線は182位から26位に上がります（2026年12月11日 02:34 のデータ）。</p>
   <div class="foot"><span>Detour Tokyo</span><span>6 / 8</span></div>
 </section>
 
@@ -193,8 +197,8 @@
     <div>
       <p><b>駅の中から、路線と路線の間へ。</b>駅の中で階段を避ける案内はすでにあります（2025年の EkiLink など）。Detour Tokyo は路線が止まったその時に、複数の事業者の運行情報と駅の外の道までつなぎ、別の路線へ段差なしで移る道を出します。</p>
       <ul>
-        <li><b>根拠のない判定はしない</b>：段差なしにはどのエレベーター・出口・何mの道かを添え、データが無ければ「不明」</li>
-        <li><b>AI に数字を作らせない</b>：Workers AI（Llama 3.3 70B）の説明に入力に無い数字が出たら作り直し、だめなら定型文。AI の文には印を付け、原文を必ず並べる</li>
+        <li><b>根拠のない判定はしない</b>：「段差なし」は道と両端の駅の出入口をデータで確かめたものか、同じ駅の中の経路をデータで確かめたものだけ。片側の出口が無いものは「道は段差なし・東武鉄道 東上線の池袋駅の出口は未確認」のように事業者と路線つきの別の印で、駅員カードに質問の一文。改札の中の乗換えやバス停への道は、データが無ければ「不明」。判定は乗換えが対象で、乗換えのない経路には印を付けない</li>
+        <li><b>AI に数字と段差を作らせない</b>：Workers AI（Llama 3.3 70B）の説明に入力に無い数字や、確かめていない段差なし・エレベーターの話が出たら作り直し、だめなら定型文。AI の文には印を付け、原文を必ず並べる</li>
         <li><b>運行情報の文はデータとして渡す</b>：プロンプトインジェクションに備える</li>
       </ul>
     </div>
@@ -202,7 +206,7 @@
       <li><b>出典・データの時点・問い合わせ先・免責</b>をどの画面でも下に表示し、事業者に問い合わせが行かないように案内</li>
       <li><b>経路探索</b>：Yen の k 最短経路（k=3）。見合わせ区間を除き、遅れをペナルティに、利用者の設定で乗換えのコストを変える</li>
       <li><b>構成</b>：Cloudflare Workers と KV（運行情報60秒・静的データ24時間・翻訳）。キーはブラウザに出さない</li>
-      <li><b>テスト</b>：vitest 126 件、型検査、Playwright の画面テスト（PC とスマートフォン幅。375px の4画面でフッターの4点も確認）</li>
+      <li><b>テスト</b>：vitest 160 件、型検査、Playwright の画面テスト（PC とスマートフォン幅。375px の4画面でフッターの4点も確認）</li>
       <li><b>誰でも使える</b>：キーボード操作、読み上げ、色＋アイコン＋文字、文字拡大、ダークモード、やさしい日本語</li>
     </ul>
   </div>

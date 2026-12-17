@@ -2,7 +2,7 @@
   "name": "detour-tokyo",
   "version": "0.1.0",
   "private": true,
-  "description": "Multilingual, step-free help when your Tokyo train stops (ODPT Challenge 2026)",
+  "description": "Step-free detours when your Tokyo train stops, explained in 8 languages (ODPT Challenge 2026)",
   "license": "MIT",
   "type": "module",
   "scripts": {

@@ -4,10 +4,12 @@
 import type { Meta } from "../meta";
 import type { Multi } from "../odpt-parse";
 import type { Disruption, Leg, Profile, Route } from "../route";
+import type { StepFree } from "../network";
 import { JA_STAFF, fill, t, type Key, type Lang } from "./i18n";
 
 const NAME_KEYS: Record<Lang, string[]> = {
   en: ["en"],
+  ja: ["ja"],
   "zh-Hans": ["zh-Hans", "en"],
   "zh-Hant": ["zh-Hant", "en"],
   ko: ["ko", "en"],
@@ -84,6 +86,16 @@ export class Names {
     return this.meta.stations[id]?.code;
   }
 
+  /** The railway of a station id (undefined for interchange groups). */
+  railwayOf(id: string): string | undefined {
+    return this.meta.stations[id]?.railway;
+  }
+
+  /** Operator id of a railway. */
+  operatorOf(railwayId: string): string | undefined {
+    return this.railway(railwayId)?.operator;
+  }
+
   operator(id: string, lang: Lang): string {
     return pickName(this.meta.operators.find((o) => o.id === id)?.name, lang) || lastSegment(id);
   }
@@ -92,6 +104,25 @@ export class Names {
 export function lastSegment(id: string): string {
   const s = id.split(/[:.]/).pop() ?? id;
   return s.replace(/([a-z])([A-Z])/g, "$1 $2");
+}
+
+/**
+ * A station named with its operator and line ("東武鉄道 東上線の池袋駅"), so stations that share a name
+ * (池袋 of JR and of 東武) are told apart. Interchange groups and unknown ids get the plain name.
+ */
+export function stationOnLine(id: string, names: Names, lang: Lang): string {
+  const station = names.station(id, lang);
+  const railway = names.railwayOf(id);
+  const op = railway ? names.operatorOf(railway) : undefined;
+  if (!railway || !op) return t(lang, "stationName", { station });
+  return t(lang, "stationOnLine", { station, operator: names.operator(op, lang), line: names.line(railway, lang) });
+}
+
+/** Up to three line names, then "and N more". */
+export function linesList(lines: readonly string[], lang: Lang, max = 3): string {
+  const sep = lang === "ja" || lang === "ja-easy" || lang === "zh-Hans" || lang === "zh-Hant" ? "・" : ", ";
+  const shown = lines.slice(0, max).join(sep);
+  return lines.length > max ? `${shown}${t(lang, "moreLines", { n: lines.length - max })}` : shown;
 }
 
 export function transfersLabel(n: number, lang: Lang): string {
@@ -115,7 +146,27 @@ export function avoidLabels(route: Route, names: Names, lang: Lang): string[] {
   return out;
 }
 
-function legText(leg: Leg, names: Names, lang: Lang | "ja"): string {
+/**
+ * The badge a route card shows. Only transfers are checked, so a through ride (no transfer) gets no
+ * step-free verdict, and an all-proven route says "乗換えは段差なし" rather than a bare "段差なし".
+ */
+export function routeVerdict(route: Pick<Route, "stepFree" | "transfers">): { stepFree: StepFree; key?: Key } | null {
+  if (route.stepFree === "no-transfer" || route.transfers.length === 0) return null;
+  return route.stepFree === "step-free" ? { stepFree: "step-free", key: "routeStepFree" } : { stepFree: route.stepFree };
+}
+
+/** Station ids whose exit is not confirmed on "one-side" transfers (written against the route's optional field). */
+export function unconfirmedStations(transfers: readonly unknown[]): string[] {
+  const out: string[] = [];
+  for (const tr of transfers) {
+    const t = tr as { stepFree?: string; unconfirmed?: unknown };
+    if (t.stepFree !== "one-side" || !Array.isArray(t.unconfirmed)) continue;
+    for (const id of t.unconfirmed) if (typeof id === "string" && !out.includes(id)) out.push(id);
+  }
+  return out;
+}
+
+function legText(leg: Leg, names: Names, lang: Lang): string {
   if (lang === "ja") {
     if (leg.kind === "bus") return `都営バス ${leg.name}：${names.stationJa(leg.fromGroup)} → ${names.stationJa(leg.toGroup)}`;
     return `${names.lineJa(leg.railway)}：${names.stationJa(leg.from)} → ${names.stationJa(leg.to)}`;
@@ -155,11 +206,17 @@ export function staffCard(
       user.push(`・${legText(leg, names, lang)}`);
       ja.push(`・${legText(leg, names, "ja")}`);
     }
+    // One line per station whose step-free exit the data could not confirm: staff can answer it.
+    for (const id of unconfirmedStations(input.route.transfers)) {
+      user.push(t(lang, "staffAskExit", { station: stationOnLine(id, names, lang) }));
+      ja.push(fill(JA_STAFF.staffAskExit, { station: stationOnLine(id, names, "ja") }));
+    }
   }
-  return { user, ja };
+  // Standard Japanese users read the staff half directly: no duplicate block.
+  return { user: lang === "ja" ? [] : user, ja };
 }
 
 /** Plain text of the card for the clipboard. */
 export function staffCardText(card: StaffCard): string {
-  return [...card.user, "", ...card.ja].join("\n");
+  return (card.user.length > 0 ? [...card.user, "", ...card.ja] : card.ja).join("\n");
 }

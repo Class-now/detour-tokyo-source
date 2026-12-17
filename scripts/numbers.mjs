@@ -79,9 +79,13 @@ const transfers = graph.edges.filter(
 );
 const isHokonavi = (ev) => ev.source === "ほこナビ";
 const withHokonavi = transfers.filter((e) => e.evidence.some(isHokonavi));
+const streetStepFree = transfers.filter((e) => e.evidence.some((ev) => isHokonavi(ev) && ev.kind === "link"));
 const evidenced = transfers.filter((e) => e.evidence.length > 0);
 const stepFree = transfers.filter((e) => e.stepFree === "step-free");
-const stepFreeHokonavi = withHokonavi.filter((e) => e.stepFree === "step-free");
+const bothEnds = stepFree.filter((e) => e.basis === "both-ends");
+const inStation = stepFree.filter((e) => e.basis !== "both-ends");
+const oneSide = transfers.filter((e) => e.stepFree === "one-side");
+const stairsOnly = transfers.filter((e) => e.stepFree === "stairs");
 const unknown = transfers.filter((e) => e.stepFree === "unknown");
 const pairKey = (e) => {
   const a = stationById.get(e.from);
@@ -89,6 +93,31 @@ const pairKey = (e) => {
   return `${a?.group}|${[a?.railway, b?.railway].sort().join("|")}`;
 };
 const unknownPairs = new Set(unknown.map(pairKey)).size;
+const groupName = (id) => ja(facilities.stations[id]?.name) || ja(stations.stations.find((x) => x.group === id)?.name) || id;
+const opOf = (id) => stationById.get(id)?.operator;
+/** Directional count, line pairs, interchange groups (count by group, largest first). */
+function scope(edges) {
+  const pairs = new Set(edges.map(pairKey)).size;
+  const byGroup = new Map();
+  for (const e of edges) {
+    const gid = stationById.get(e.from)?.group;
+    byGroup.set(gid, (byGroup.get(gid) ?? 0) + 1);
+  }
+  const groups = [...byGroup.entries()].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
+  return { n: edges.length, pairs, groups, text: `${fmt(edges.length)} 本（路線の組 ${fmt(pairs)}、駅のまとまり ${groups.length}: ${groups.map(([gid, n]) => `${groupName(gid)} ${n}`).join("・") || "なし"}）` };
+}
+/** Same-operator vs different-operator split, with operator names. */
+function operatorSplit(edges) {
+  const same = edges.filter((e) => opOf(e.from) === opOf(e.to));
+  const pairs = new Map();
+  for (const e of edges) {
+    const k = [opOf(e.from), opOf(e.to)].map((o) => opName.get(o) ?? o).sort().join("⇔");
+    pairs.set(k, (pairs.get(k) ?? 0) + 1);
+  }
+  return `違う事業者どうし ${edges.length - same.length}・同じ事業者どうし ${same.length}。${[...pairs.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join("・")}`;
+}
+const unconfirmedOps = new Map();
+for (const e of oneSide) for (const id of e.unconfirmed ?? []) unconfirmedOps.set(opOf(id), (unconfirmedOps.get(opOf(id)) ?? 0) + 1);
 
 // Shibuya street walks.
 const shibuyaWalks = [
@@ -165,19 +194,33 @@ L.push(
     : `| いま画面に運行情報の出る事業者 | （取得できず: ${status?.error ?? "offline"}） | 公開版 /api/status |`,
 );
 L.push(`| 乗換え（向きごと、路線の組） | ${fmt(transfers.length)} | graph.json の transfer edge |`);
-L.push(`| ほこナビの道のりの根拠が付いた乗換え | ${fmt(withHokonavi.length)} | transfer edge のうち evidence の source が「ほこナビ」 |`);
-L.push(`| うち両端の出口まで段差なし | ${fmt(stepFreeHokonavi.length)} | 上のうち stepFree が step-free |`);
-L.push(`| 根拠の付いた乗換え（どの出どころでも） | ${fmt(evidenced.length)}（段差なし ${fmt(stepFree.length)}） | evidence が 1 件以上の transfer edge |`);
-L.push(`| 段差の判定が不明の乗換え | ${fmt(unknown.length)}（駅＋路線の組で ${fmt(unknownPairs)}） | stepFree が unknown の transfer edge |`);
+L.push(`| ほこナビの道のりの根拠が付いた乗換え（段差ありの道も含む） | ${fmt(withHokonavi.length)} | transfer edge のうち evidence の source が「ほこナビ」 |`);
+L.push(`| 道のりの根拠: ほこナビの段差なしの道がある乗換え | ${scope(streetStepFree).text} | 上のうち evidence に「段差なしの道」（kind link） |`);
+L.push(`| 両端確認（段差なし）: 道が段差なし＋乗り換える2つの駅それぞれに、データで段差なしの出入口（JR東日本・都営のGTFS-Pathway、大江戸線はほこナビの駅構内ネットワーク） | ${scope(bothEnds).text}。${operatorSplit(bothEnds)} | stepFree が step-free で basis が both-ends。出入口は facilities.json の exits（駅の id ごと） |`);
+L.push(`| 片側確認: 道は段差なし・片方の駅の出口は未確認 | ${scope(oneSide).text}。未確認の側の事業者: ${[...unconfirmedOps.entries()].sort((a, b) => b[1] - a[1]).map(([o, n]) => `${opName.get(o) ?? o} ${n}`).join("・") || "なし"} | stepFree が one-side（unconfirmed が未確認の駅） |`);
+L.push(`| 駅の中で確認（段差なし）: 同じ駅のデータの中で2つのホームが段差なしでつながる | ${scope(inStation).text}。${operatorSplit(inStation)} | stepFree が step-free で basis が in-station |`);
+L.push(`| 段差なし（両端確認＋駅の中で確認） | ${scope(stepFree).text} | stepFree が step-free |`);
+L.push(`| 段差あり（データで段差なしの出入口が無いと分かる） | ${fmt(stairsOnly.length)} | stepFree が stairs |`);
+L.push(`| 根拠の付いた乗換え（どの出どころでも） | ${fmt(evidenced.length)} | evidence が 1 件以上の transfer edge |`);
+L.push(`| 不明 | ${fmt(unknown.length)}（駅＋路線の組で ${fmt(unknownPairs)}） | stepFree が unknown の transfer edge |`);
 L.push(`| 渋谷の段差なしの道（乗換えごと） | ${shibuyaWalks.map((p) => p.replace(/^段差なしの道 約/, "").replace(/ m.*$/, "")).map(Number).sort((a, b) => a - b).map((m) => `${m}`).join("・") + " m" || "なし"} | 渋谷のまとまりの transfer edge の evidence |`);
 L.push(`| JR東日本の駅でエレベーターの階を出す駅 | ${jrRows.length} 駅 ${sum(jrRows)} 組: ${jrRows.map((r) => `${r.name} ${r.n}`).join("・") || "なし"}（うち「記載なし」${jrRows.reduce((a, r) => a + r.unlisted, 0)}） | facilities.json の elevators で source に JR を含む |`);
 if (mixedRows.length)
   L.push(`| 要確認: JR東日本の駅構内データもあるまとまりで source が「ほこナビ」のエレベーター | ${mixedRows.map((r) => `${r.name} ${r.n}`).join("・")} | 大江戸線と JR が同じまとまり。JR の分の出どころ名を分けるまで、JR の駅数・組数はこの行も足して確かめる |`);
 L.push(`| ほこナビ（大江戸線ほか）でエレベーターの階を出す駅 | ${oedoRows.length} 駅 ${sum(oedoRows)} 組: ${oedoRows.map((r) => `${r.name} ${r.n}`).join("・")}（うち「記載なし」${oedoRows.reduce((a, r) => a + r.unlisted, 0)}） | facilities.json の elevators で source が「ほこナビ」 |`);
-L.push(`| 画面の言語 | ${langs.length + 1}（日本語＋${langs.length}: ${langs.join("・")}） | src/client/i18n.ts の LANGS ＋日本語 |`);
+{
+  const jaLangs = langs.filter((l) => l.startsWith("ja"));
+  const others = langs.filter((l) => !l.startsWith("ja"));
+  L.push(`| 画面の言語 | ${langs.length}: 日本語 ${jaLangs.length}（${jaLangs.join("・")}。ja がふつうの日本語で日本語のブラウザの既定、ja-easy がやさしい日本語）＋ほかの ${others.length} 言語（${others.join("・")}） | src/client/i18n.ts の LANGS |`);
+  L.push(`| 運行情報の説明の言語（「8言語で説明」） | 日本語の原文のほかに ${langs.length - 1}（${langs.filter((l) => l !== "ja").join("・")}）。応募文の「8言語」は英・やさしい日本語・簡体・繁体・韓・越・泰・西 | src/client/i18n.ts の LANGS から ja を除く |`);
+}
 if (g) {
   const c = g.counts ?? {};
-  L.push(`| データの空白: 不明の組 | ${fmt(c.unknownPairs ?? (g.items ?? []).length)}（うち LINKS の重みあり ${fmt(c.weightedPairs ?? 0)}） | ${gapsSource} |`);
+  L.push(`| データの空白: 段差なしを確かめられない組（不明＋片側確認） | ${fmt(c.unknownPairs ?? (g.items ?? []).length)}（うち LINKS の重みあり ${fmt(c.weightedPairs ?? 0)}） | ${gapsSource} |`);
+  if (Array.isArray(g.exitGaps))
+    L.push(
+      `| 出入口のデータが開けば両端確認になる本数（事業者ごと） | ${g.exitGaps.map((x) => `${opName.get(x.operator) ?? x.operator} ${fmt(x.unlock)}（関わる乗換え ${fmt(x.involved)}）`).join("・") || "なし"} | ${gapsSource} の exitGaps（その事業者の駅だけが未確認の乗換え） |`,
+    );
   L.push(`| LINKS | ${g.links?.used ? `使用（${g.links.dataset}、${g.links.year} 年度、値のある路線 ${g.links.matched}）` : `不使用（${g.links?.error ?? "—"}）`} | ${gapsSource} の links |`);
   const gName = (id) => ja(meta?.stations?.[id]?.name) || ja(facilities.stations[id]?.name) || ja(stations.stations.find((x) => x.group === id)?.name) || id;
   const top = (g.items ?? []).slice(0, 3).map((i) => `${gName(i.group)}（${i.railways.map((r) => ja(railwayById.get(r)?.name) || r).join("⇔")}、重み ${i.weight ?? "なし"}）`);

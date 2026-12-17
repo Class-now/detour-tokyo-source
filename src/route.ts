@@ -4,12 +4,18 @@
 // accessibility profile. Minutes are estimates from the data; ranking penalties never change them.
 
 import type { BusFile, Evidence, FacilitiesFile, GraphFile, StationsFile, StepFree } from "./network";
+import type { GapReason } from "./gaps";
 import type { TrainStatus } from "./odpt-parse";
 
 export type Profile = "none" | "stroller" | "wheelchair";
 
+/** Why a transfer is not proven step-free: a data gap, or a bus stop whose walk from the station is not in the data. */
+export type TransferReason = GapReason | "no-bus-street";
+
 export const DEFAULT_DELAY_MIN = 15;
 export const STAIRS_PENALTY_MIN = 10;
+/** Wheelchair ranking: a transfer with one exit unconfirmed is shown, after every fully proven route. */
+export const ONE_SIDE_PENALTY_MIN = 500;
 export const BUS_WAIT_MIN = 5;
 const MAX_CANDIDATES = 12;
 
@@ -70,15 +76,26 @@ export interface TransferStep {
   evidence: Evidence[];
   /** Station to street (or street to station) for a bus leg rather than platform to platform. */
   street?: boolean;
+  /** Station ids whose step-free exit the data does not show (one-side transfers). */
+  unconfirmed?: string[];
+  /** Why the transfer is not proven step-free. */
+  reason?: TransferReason;
 }
+
+/**
+ * A route's step-free verdict: the worst over its transfers, or "no-transfer" when it has none.
+ * The app only checks transfers; the stations where the traveller boards and leaves are not judged,
+ * so a through ride gets no step-free verdict at all.
+ */
+export type RouteAccess = StepFree | "no-transfer";
 
 export interface Route {
   legs: Leg[];
   transfers: TransferStep[];
   totalMinutes: number;
   transferCount: number;
-  /** Worst accessibility verdict over all transfers. */
-  stepFree: StepFree;
+  /** Worst accessibility verdict over all transfers; "no-transfer" when there is none to judge. */
+  stepFree: RouteAccess;
   /** Disrupted lines on the normal route that this route does not ride. */
   avoids: string[];
   /** Disrupted lines this route still rides (delayed ones). */
@@ -108,9 +125,9 @@ export interface RouteResult {
 type EdgeInfo =
   | { kind: "origin" | "dest" }
   | { kind: "ride"; railway: string; from: string; to: string }
-  | { kind: "transfer"; at: string; minutes: number; estimated: boolean; stepFree: StepFree; evidence: Evidence[] }
-  | { kind: "board" | "alight"; group: string; stepFree: StepFree; evidence: Evidence[] }
-  | { kind: "bus"; route: string; name: string; headsign: string; fromGroup: string; toGroup: string; fromStop: string; toStop: string };
+  | { kind: "transfer"; at: string; minutes: number; estimated: boolean; stepFree: StepFree; evidence: Evidence[]; unconfirmed?: string[]; reason?: TransferReason }
+  | { kind: "board" | "alight"; group: string; stepFree: StepFree; evidence: Evidence[]; reason?: TransferReason }
+  | { kind: "bus"; route: string; name: string; headsign: string; fromGroup: string; toGroup: string; fromStop: string; toStop: string; walkFrom: number; walkTo: number };
 
 interface Edge {
   id: number;
@@ -133,9 +150,11 @@ const DEST = "@dest";
 const changed = (station: string) => `changed:${station}`;
 const real = (node: string) => (node.startsWith("changed:") ? node.slice("changed:".length) : node);
 
-const rank: Record<StepFree, number> = { "step-free": 0, unknown: 1, stairs: 2 };
+const rank: Record<StepFree, number> = { "step-free": 0, "one-side": 1, unknown: 2, stairs: 3 };
 
-function worst(values: StepFree[]): StepFree {
+/** Worst verdict over the transfers. With no transfer there is nothing checked, so no verdict. */
+function worst(values: StepFree[]): RouteAccess {
+  if (values.length === 0) return "no-transfer";
   return values.reduce<StepFree>((w, v) => (rank[v] > rank[w] ? v : w), "step-free");
 }
 
@@ -156,6 +175,7 @@ export function disruptionsFrom(statuses: TrainStatus[], stations: StationsFile)
 }
 
 function transferCost(stepFree: StepFree, minutes: number, profile: Profile, showAll: boolean): number {
+  if (profile === "wheelchair" && stepFree === "one-side") return minutes + ONE_SIDE_PENALTY_MIN;
   if (profile === "wheelchair" && stepFree !== "step-free") return showAll ? minutes + 1000 : Number.POSITIVE_INFINITY;
   if (profile === "stroller" && stepFree === "stairs") return minutes + STAIRS_PENALTY_MIN;
   return minutes;
@@ -253,16 +273,26 @@ function buildGraph(data: RouteData, o: BuildOptions): Graph {
         estimated: e.estimated,
         stepFree: e.stepFree,
         evidence: e.evidence,
+        ...(e.unconfirmed ? { unconfirmed: e.unconfirmed } : {}),
+        ...(e.reason ? { reason: e.reason } : {}),
       });
     }
   }
 
   if (o.bus && data.bus) {
-    const street = (group: string): { stepFree: StepFree; evidence: Evidence[] } => {
-      const f = data.facilities?.stations[group];
-      const stepFree: StepFree = f?.stepFreeExit === true ? "step-free" : f?.stepFreeExit === false ? "stairs" : "unknown";
-      return { stepFree, evidence: f?.elevators ?? [] };
+    // No data covers the walk between a station exit and a bus stop, so boarding or leaving a bus is never
+    // proven step-free (the station's own exit, when known, is shown as evidence but does not decide).
+    const street = (stationId: string): { stepFree: StepFree; evidence: Evidence[]; reason: TransferReason } => {
+      const exit = data.facilities?.exits?.[stationId];
+      const evidence: Evidence[] = exit?.stepFree ? [{ kind: "elevator", place: `段差なしの出入口 ${exit.entrances.slice(0, 3).join("・")}`, source: exit.source }] : [];
+      return { stepFree: "unknown", evidence, reason: "no-bus-street" };
     };
+    // Groups one running ride apart: a bus between them only repeats the train (高輪ゲートウェイ → 品川).
+    const byRail = new Set<string>();
+    for (const e of data.graph.edges) {
+      if (e.kind !== "ride" || suspended(e.railway, e.from, e.to)) continue;
+      byRail.add(`${groupOf.get(e.from)}|${groupOf.get(e.to)}`);
+    }
     const best = new Map<string, { minutes: number; info: Extract<EdgeInfo, { kind: "bus" }> }>();
     for (const r of data.bus.routes) {
       for (let i = 0; i < r.stops.length; i++) {
@@ -270,11 +300,15 @@ function buildGraph(data: RouteData, o: BuildOptions): Graph {
           const a = r.stops[i]!;
           const b = r.stops[j]!;
           if (a.group === b.group) continue;
-          const minutes = b.atMinute - a.atMinute + a.walkMinutes + b.walkMinutes + BUS_WAIT_MIN;
           const key = `${a.group}|${b.group}`;
+          if (byRail.has(key)) continue;
+          const minutes = b.atMinute - a.atMinute + a.walkMinutes + b.walkMinutes + BUS_WAIT_MIN;
           const cur = best.get(key);
           if (!cur || minutes < cur.minutes || (minutes === cur.minutes && r.id < cur.info.route)) {
-            best.set(key, { minutes, info: { kind: "bus", route: r.id, name: r.name, headsign: r.headsign, fromGroup: a.group, toGroup: b.group, fromStop: a.name, toStop: b.name } });
+            best.set(key, {
+              minutes,
+              info: { kind: "bus", route: r.id, name: r.name, headsign: r.headsign, fromGroup: a.group, toGroup: b.group, fromStop: a.name, toStop: b.name, walkFrom: a.walkMinutes, walkTo: b.walkMinutes },
+            });
           }
         }
       }
@@ -287,7 +321,7 @@ function buildGraph(data: RouteData, o: BuildOptions): Graph {
     // Board and alight edges are one-way so the street never becomes a free transfer within a group.
     for (const s of data.stations.stations) {
       if (!groups.has(s.group)) continue;
-      const st = street(s.group);
+      const st = street(s.id);
       const cost = transferCost(st.stepFree, 0, o.profile, o.showAll);
       g.add(s.id, `bus:${s.group}`, 0, cost, { kind: "board", group: s.group, ...st });
       const extra = boardDelay(s.id);
@@ -408,7 +442,7 @@ function toRoute(path: Path, delays: Map<string, number>): Route {
     if (ride) legs.push(ride);
     ride = undefined;
   };
-  for (const e of path.edges) {
+  path.edges.forEach((e, idx) => {
     const info = e.info;
     if (info.kind === "ride") {
       if (ride && ride.railway === info.railway) {
@@ -422,15 +456,38 @@ function toRoute(path: Path, delays: Map<string, number>): Route {
       }
     } else if (info.kind === "transfer") {
       close();
-      transfers.push({ at: info.at, from: e.from, to: e.to.slice(changed("").length), minutes: info.minutes, estimated: info.estimated, stepFree: info.stepFree, evidence: info.evidence });
+      transfers.push({
+        at: info.at,
+        from: e.from,
+        to: e.to.slice(changed("").length),
+        minutes: info.minutes,
+        estimated: info.estimated,
+        stepFree: info.stepFree,
+        evidence: info.evidence,
+        ...(info.unconfirmed ? { unconfirmed: info.unconfirmed } : {}),
+        ...(info.reason ? { reason: info.reason } : {}),
+      });
     } else if (info.kind === "board" || info.kind === "alight") {
       close();
-      transfers.push({ at: info.group, from: e.from, to: e.to, minutes: 0, estimated: true, stepFree: info.stepFree, evidence: info.evidence, street: true });
+      // The walk between the station and the stop is part of the bus edge's minutes; show it on this step instead of 0.
+      const bus = (info.kind === "board" ? path.edges[idx + 1] : path.edges[idx - 1])?.info;
+      const walk = bus?.kind === "bus" ? (info.kind === "board" ? bus.walkFrom : bus.walkTo) : 0;
+      transfers.push({ at: info.group, from: e.from, to: e.to, minutes: walk, estimated: true, stepFree: info.stepFree, evidence: info.evidence, street: true, ...(info.reason ? { reason: info.reason } : {}) });
     } else if (info.kind === "bus") {
       close();
-      legs.push({ kind: "bus", route: info.route, name: info.name, headsign: info.headsign, fromGroup: info.fromGroup, toGroup: info.toGroup, fromStop: info.fromStop, toStop: info.toStop, minutes: e.minutes });
+      legs.push({
+        kind: "bus",
+        route: info.route,
+        name: info.name,
+        headsign: info.headsign,
+        fromGroup: info.fromGroup,
+        toGroup: info.toGroup,
+        fromStop: info.fromStop,
+        toStop: info.toStop,
+        minutes: e.minutes - info.walkFrom - info.walkTo,
+      });
     }
-  }
+  });
   close();
   const minutes = legs.reduce((s, l) => s + l.minutes, 0) + transfers.reduce((s, t) => s + t.minutes, 0);
   return {

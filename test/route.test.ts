@@ -75,7 +75,8 @@ describe("routing on a synthetic network", () => {
   it("rides the direct line when nothing is disrupted", () => {
     const res = findRoutes(data, { from: "A1", to: "D" });
     expect(res.affected).toBe(false);
-    expect(res.routes[0]).toMatchObject({ totalMinutes: 6, transferCount: 0, avoids: [], stepFree: "step-free" });
+    // A through ride has no transfer to check, and the boarding and alighting stations are not judged: no verdict.
+    expect(res.routes[0]).toMatchObject({ totalMinutes: 6, transferCount: 0, avoids: [], stepFree: "no-transfer" });
     expect(lines(res.routes[0]!)).toEqual(["A"]);
     expect((res.routes[0]!.legs[0] as RideLeg).stations).toEqual(["A1", "A2", "A3", "A4"]);
     expect(res.routes.length).toBeLessThanOrEqual(3);
@@ -204,18 +205,50 @@ describe("routing on a synthetic network", () => {
     const res = findRoutes({ ...data, bus }, { from: "O", to: "D", statuses });
     expect(res.routes).toHaveLength(1);
     const r = res.routes[0]!;
-    expect(r.legs[0]).toMatchObject({ kind: "bus", name: "都01", fromStop: "O bus stop", toStop: "D bus stop", minutes: 20 });
+    // The walks to and from the stops show on the street steps, not as 0 minutes; the total is unchanged.
+    expect(r.legs[0]).toMatchObject({ kind: "bus", name: "都01", fromStop: "O bus stop", toStop: "D bus stop", minutes: 15 });
+    expect(r.transfers.map((t) => t.minutes)).toEqual([2, 3]);
     expect(r.totalMinutes).toBe(20);
     expect(r.transfers.every((t) => t.street)).toBe(true);
     expect(findRoutes({ ...data, bus }, { from: "O", to: "D", statuses, bus: false }).routes).toEqual([]);
 
-    // Wheelchair: needs a known step-free street exit at both ends.
+    // Wheelchair: no data covers the walk from a station exit to a bus stop, so the bus is never step-free,
+    // even when both stations have a proven step-free exit of their own.
     expect(findRoutes({ ...data, bus }, { from: "O", to: "D", statuses, profile: "wheelchair" }).routes).toEqual([]);
     const fac = (group: string, stepFreeExit: boolean) => ({ group, name: { en: group }, elevators: [{ kind: "elevator" as const, place: `${group} exit`, source: "test" }], escalators: [], accessibleToilets: [], stairs: [], stepFreeExit, stepFreeEntrances: [], sources: ["test"] });
-    const facilities: FacilitiesFile = { source: "fixtures", builtAt: "t", stations: { O: fac("O", true), D: fac("D", true) } };
-    const ok = findRoutes({ ...data, bus, facilities }, { from: "O", to: "D", statuses, profile: "wheelchair" });
-    expect(ok.routes[0]!.stepFree).toBe("step-free");
-    expect(ok.routes[0]!.transfers[0]!.evidence[0]!.place).toBe("O exit");
+    const exit = { stepFree: true, entrances: ["E1"], source: "test" };
+    const facilities: FacilitiesFile = { source: "fixtures", builtAt: "t", stations: { O: fac("O", true), D: fac("D", true) }, exits: { A1: exit, A4: exit } };
+    expect(findRoutes({ ...data, bus, facilities }, { from: "O", to: "D", statuses, profile: "wheelchair" }).routes).toEqual([]);
+    const all = findRoutes({ ...data, bus, facilities }, { from: "O", to: "D", statuses, profile: "wheelchair", showAll: true });
+    expect(all.routes[0]!.stepFree).toBe("unknown");
+    expect(all.routes[0]!.transfers[0]).toMatchObject({ stepFree: "unknown", reason: "no-bus-street", street: true });
+    expect(all.routes[0]!.transfers[0]!.evidence[0]!.place).toContain("E1");
+  });
+
+  it("drops a bus between two stations one running train ride apart", () => {
+    // R and D are one ride apart on line C; a bus between them only repeats the train.
+    const bus: BusFile = {
+      source: "fixtures",
+      builtAt: "t",
+      routes: [{ id: "反96|0", name: "反96", headsign: "D", stops: [
+        { stopId: "r", name: "R bus stop", group: "R", walkMinutes: 1, atMinute: 0 },
+        { stopId: "d", name: "D bus stop", group: "D", walkMinutes: 1, atMinute: 1 },
+      ] }],
+    };
+    const res = findRoutes({ ...data, bus }, { from: "R", to: "D", statuses: [status("C", "delayed", { delayMinutes: 30 })], k: 5 });
+    expect(res.routes.some((r) => r.legs.some((l) => l.kind === "bus"))).toBe(false);
+    // When that ride is suspended, the bus is a real detour again.
+    const cut = findRoutes({ ...data, bus }, { from: "R", to: "D", statuses: [status("C", "suspended"), status("A", "suspended")] });
+    expect(cut.routes[0]!.legs.map((l) => l.kind)).toEqual(["bus"]);
+  });
+
+  it("wheelchair shows one-side transfers after proven ones, with the unconfirmed station", () => {
+    const oneSide: TransferEdge[] = transfer("A2", "B1", 2, "one-side").map((e) => ({ ...e, evidence: [{ kind: "link" as const, place: "段差なしの道 約150 m", source: "ほこナビ" }], unconfirmed: ["B1"], reason: "no-exit-data" as const }));
+    const g: RouteData = { stations, graph: { ...graph, edges: [...graph.edges.filter((e) => !(e.kind === "transfer" && [e.from, e.to].includes("A2"))), ...oneSide] } };
+    const res = findRoutes(g, { from: "O", to: "D", profile: "wheelchair", statuses: [suspendA34] });
+    expect(res.routes.map(lines)).toEqual([["A", "C"], ["A", "B"]]);
+    expect(res.routes.map((r) => r.stepFree)).toEqual(["step-free", "one-side"]);
+    expect(res.routes[1]!.transfers[0]).toMatchObject({ stepFree: "one-side", unconfirmed: ["B1"], reason: "no-exit-data" });
   });
 
   it("rejects unknown stations and returns nothing for the same interchange", () => {

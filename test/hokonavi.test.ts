@@ -164,14 +164,21 @@ describe("ほこナビ in the built network", () => {
     expect(g.elevators.map((e) => e.place)).toEqual(["新宿 地上⇔B1 05:30–24:00", "新宿 B1⇔B2"]);
   });
 
-  it("marks a street transfer step-free only when the station exit is step-free too", () => {
+  it("marks a street transfer step-free only when both stations' own exits are step-free too", () => {
     const onlyStreet = transfer(buildNetwork({ ...base, walkNetworks: streets }));
     expect(onlyStreet.stepFree).toBe("unknown");
     expect(onlyStreet.evidence).toEqual([{ kind: "link", place: "段差なしの道 約680 m", source: "ほこナビ" }]);
     expect(onlyStreet.minutes).toBe(12); // 680 m at 70 m/min + 2, more than the 6-minute default
 
+    // The Oedo station's own network proves its exit; Keio publishes none, so only one side is confirmed.
     const hs = { ...analyseStation(["新宿"], parseWalkNetwork("s", stationNodes, withElevators)), operator: "odpt.Operator:Toei" };
-    expect(transfer(buildNetwork({ ...base, walkNetworks: streets, hokonaviStations: [hs] })).stepFree).toBe("step-free");
+    const oneSide = transfer(buildNetwork({ ...base, walkNetworks: streets, hokonaviStations: [hs] }));
+    expect(oneSide).toMatchObject({ stepFree: "one-side", unconfirmed: [other.id], reason: "no-exit-data" });
+    // A Toei station network belongs to the Oedo Line only: another Toei line's 新宿 does not get its exit.
+    const shinjukuLine = station("odpt.Station:Toei.Shinjuku.Shinjuku", "odpt.Operator:Toei", "odpt.Railway:Toei.Shinjuku", "新宿", 35.6901, 139.7);
+    const n = buildNetwork({ ...base, stations: [...base.stations, shinjukuLine], walkNetworks: streets, hokonaviStations: [hs] });
+    expect(n.facilities.exits[oedo.id]?.stepFree).toBe(true);
+    expect(n.facilities.exits[shinjukuLine.id]).toBeUndefined();
   });
 
   it("says the street has steps when no step-free walk exists", () => {

@@ -126,6 +126,7 @@ button.big { width: 100%; margin-top: 1rem; font-size: 1.05rem; }
 .badge.access-step-free { color: var(--normal); }
 .badge.access-stairs { color: var(--suspended); }
 .badge.access-unknown { color: var(--unknown); }
+.badge.access-one-side { color: var(--delayed); }
 
 .line-chip {
   display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
@@ -161,6 +162,8 @@ label.radio input, label.check input { width: 1.25rem; height: 1.25rem; }
 .route-card { border: 1px solid var(--border); border-radius: 0.75rem; padding: 0.75rem 1rem; margin-bottom: 1rem; }
 .route-card[data-stepfree="step-free"] { border-left: 6px solid var(--normal); }
 .route-card[data-stepfree="stairs"] { border-left: 6px solid var(--suspended); }
+.route-card[data-stepfree="one-side"] { border-left: 6px dashed var(--delayed); }
+.access-reason { font-size: 0.9rem; color: var(--unknown); }
 .route-head h4 { margin: 0; font-size: 1.1rem; }
 .route-head p { margin: 0.3rem 0; }
 .avoids { color: var(--normal); font-weight: 600; }

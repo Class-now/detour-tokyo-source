@@ -89,7 +89,7 @@ export default {
         !PROFILES.includes(profile as Profile)
       ) {
         return json(
-          { error: "lineIds (string array), language (en, zh-Hans, zh-Hant, ko, vi, th, es, ja-easy) and profile are required" },
+          { error: "lineIds (string array), language (en, ja, ja-easy, zh-Hans, zh-Hant, ko, vi, th, es) and profile are required" },
           { status: 400 },
         );
       }

@@ -10,14 +10,15 @@ import type { Evidence, FacilitiesFile, StationsFile, StepFree } from "./network
 import type { Multi, TrainStatus } from "./odpt-parse";
 import type { Profile } from "./route";
 
-export const LANGUAGES = ["en", "zh-Hans", "zh-Hant", "ko", "vi", "th", "es", "ja-easy"] as const;
+export const LANGUAGES = ["en", "ja", "zh-Hans", "zh-Hant", "ko", "vi", "th", "es", "ja-easy"] as const;
 export type Language = (typeof LANGUAGES)[number];
 
 /** Languages with a hand-written template; the others fall back to English. */
-export type TemplateLanguage = "en" | "ja-easy";
+export type TemplateLanguage = "en" | "ja" | "ja-easy";
 
 const LANGUAGE_NAMES: Record<Language, string> = {
   en: "English",
+  ja: "standard Japanese (日本語: natural, concise sentences for adults, polite です/ます form, no spaces between words)",
   "zh-Hans": "Simplified Chinese (简体中文)",
   "zh-Hant": "Traditional Chinese (繁體中文)",
   ko: "Korean (한국어)",
@@ -28,8 +29,12 @@ const LANGUAGE_NAMES: Record<Language, string> = {
     "Easy Japanese (やさしい日本語: short sentences, everyday words, few kanji, spaces between phrases, polite です/ます form)",
 };
 
+/** Languages whose text may contain kanji: in the others, Japanese script means an untranslated name leaked in. */
+const CJK_LANGUAGES = new Set<Language>(["ja", "ja-easy", "zh-Hans", "zh-Hant"]);
+
 /** Languages written without spaces between words: limited by characters instead of words. */
-const CHARACTER_LANGUAGES = new Set<Language>(["zh-Hans", "zh-Hant", "th", "ja-easy"]);
+const CHARACTER_LANGUAGES = new Set<Language>(["ja", "zh-Hans", "zh-Hant", "th", "ja-easy"]);
+const JAPANESE = new Set<Language>(["ja", "ja-easy"]);
 export const MAX_WORDS = 80;
 /** Tolerance over the requested limit before an output is rejected. */
 const MAX_WORDS_ACCEPTED = 100;
@@ -105,6 +110,9 @@ interface SituationTransfer {
   minutes?: number;
   stepFree: StepFree;
   evidence: { kind: string; place?: string }[];
+  /** "one-side" transfers: stations whose step-free exit is not in the data. */
+  unconfirmed?: string[];
+  unconfirmedJa?: string[];
 }
 
 interface SituationRoute {
@@ -160,6 +168,10 @@ export class Names {
     return this.railways.has(id);
   }
 
+  hasStation(id: string): boolean {
+    return this.stations.has(id) || this.groups.has(id);
+  }
+
   railway(id: string): Multi {
     return this.railways.get(id) ?? { en: lastSegment(id) };
   }
@@ -205,7 +217,7 @@ const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "obj
 const asString = (v: unknown, max = 120): string | undefined => (typeof v === "string" ? cleanText(v, max) : undefined);
 const asMinutes = (v: unknown): number | undefined =>
   typeof v === "number" && Number.isFinite(v) && v >= 0 && v < 1000 ? Math.round(v) : undefined;
-const STEP_FREE: StepFree[] = ["step-free", "stairs", "unknown"];
+const STEP_FREE: StepFree[] = ["step-free", "one-side", "stairs", "unknown"];
 
 /** The client sends back a route from /api/route; keep only known fields, names resolved from our data. */
 export function sanitizeRoute(input: unknown, names: Names): SituationRoute | undefined {
@@ -235,12 +247,23 @@ export function sanitizeRoute(input: unknown, names: Names): SituationRoute | un
       .filter(isRecord)
       .slice(0, 3)
       .map((e: Record<string, unknown>) => ({ kind: asString(e.kind, 20) ?? "other", place: asString(e.place, 80) }));
+    const stepFree: StepFree = STEP_FREE.includes(t.stepFree as StepFree) ? (t.stepFree as StepFree) : "unknown";
+    const unconfirmedIds =
+      stepFree === "one-side" && Array.isArray(t.unconfirmed)
+        ? t.unconfirmed.filter((id): id is string => typeof id === "string" && names.hasStation(id)).slice(0, 4)
+        : [];
     transfers.push({
       at: en(at),
       atJa: ja(at),
       minutes: asMinutes(t.minutes),
-      stepFree: STEP_FREE.includes(t.stepFree as StepFree) ? (t.stepFree as StepFree) : "unknown",
+      stepFree,
       evidence,
+      ...(unconfirmedIds.length > 0
+        ? {
+            unconfirmed: unconfirmedIds.map((id) => en(names.station(id))),
+            unconfirmedJa: unconfirmedIds.map((id) => ja(names.station(id)) ?? en(names.station(id))),
+          }
+        : {}),
     });
   }
   const avoidIds = (Array.isArray(input.avoids) ? input.avoids : []).filter((a): a is string => typeof a === "string" && names.hasRailway(a));
@@ -316,17 +339,59 @@ const DATA_RULES =
   "Use only facts present in the data. Never invent or compute times, numbers, durations, stations, lines, exits or routes. " +
   "Write every number and time exactly as it appears in the data. No links, no markdown, no lists.";
 
+/** True when no line is suspended and no route was asked about: trains still run, so no detour advice. */
+export function onlyDelays(situation: Situation): boolean {
+  return !situation.route && !situation.lines.some((l) => l.status === "suspended");
+}
+
+const JAPANESE_STYLE =
+  "Japanese style: end each sentence exactly once with です or ます; never write です or ます after a sentence that already ends in a polite form " +
+  "(wrong: 遅れています です). State each fact once: do not restate the same delay or stop in a second clause " +
+  "(wrong: 遅れが出ていますので、遅れることがあります). ";
+
+/** True when the route the explanation is about has at least one transfer proven step-free. */
+function hasStepFreeTransfer(situation: Situation): boolean {
+  return (situation.route?.transfers ?? []).some((t) => t.stepFree === "step-free");
+}
+
+/** What the model may say about step-free access, from what the data actually checked. */
+function accessRule(situation: Situation): string {
+  const r = situation.route;
+  if (!r) return "There is no route in the data: do not mention elevators, step-free paths, stairs or barrier-free access at all. ";
+  if (r.transfers.length === 0)
+    return "The route has no transfer, and the stations where the traveller boards and gets off are not checked: do not say it is step-free or has elevators. ";
+  if (situation.profile === "wheelchair")
+    return "The traveller uses a wheelchair: state for each transfer whether a step-free path is known, citing the elevator or exit from the data. Only transfers marked step-free may be called step-free. ";
+  if (situation.profile === "stroller") return "The traveller has a stroller or heavy luggage: mention transfers that are stairs only. ";
+  return "";
+}
+
+/** For languages without kanji: the data with only the English names, so no Japanese script reaches the model. */
+export function situationFor(situation: Situation, language: Language): Situation {
+  if (CJK_LANGUAGES.has(language)) return situation;
+  const lines = situation.lines.map(({ lineJa: _l, operatorTextJa, ...rest }) => ({ ...rest, ...(rest.operatorTextEn ? {} : operatorTextJa ? { operatorTextJa } : {}) }));
+  const route = situation.route && {
+    ...situation.route,
+    legs: situation.route.legs.map(({ lineJa: _l, fromJa: _f, toJa: _t, ...rest }) => rest),
+    transfers: situation.route.transfers.map(({ atJa: _a, unconfirmedJa: _u, ...rest }) => rest),
+    avoidsJa: [],
+  };
+  return { ...situation, lines, ...(route ? { route } : {}) };
+}
+
 export function explainMessages(situation: Situation, language: Language, retryNote?: string) {
   const system =
     `You explain Tokyo train disruptions to travellers in plain language. ${DATA_RULES} ` +
     `Answer in ${LANGUAGE_NAMES[language]} only, in at most ${MAX_WORDS} words${CHARACTER_LANGUAGES.has(language) ? " (about 200 characters)" : ""}. ` +
+    (JAPANESE.has(language) ? JAPANESE_STYLE : "") +
     "Say which lines are affected and what that means for the trip, and if a route is given, how to travel instead. " +
-    (situation.profile === "wheelchair"
-      ? "The traveller uses a wheelchair: state for each transfer whether a step-free path is known, citing the elevator or exit from the data. "
-      : situation.profile === "stroller"
-        ? "The traveller has a stroller or heavy luggage: mention transfers that are stairs only. "
-        : "") +
-    "Line and station names may stay in English or Japanese." +
+    (onlyDelays(situation)
+      ? "No line is suspended: trains are still running, only late. Do not tell the traveller to take another line, another route or a detour; say they can still ride and should allow extra time. "
+      : "") +
+    accessRule(situation) +
+    (CJK_LANGUAGES.has(language)
+      ? "Line and station names may stay in English or Japanese."
+      : "Write line and station names with the English names in the data; never use Japanese or Chinese characters.") +
     (retryNote ? ` Your previous answer was rejected (${retryNote}). Write it again following the rules.` : "");
   return [
     { role: "system" as const, content: system },
@@ -351,9 +416,104 @@ function responseText(out: unknown): string {
   return "";
 }
 
-/** Drops a doubled polite ending the model sometimes writes in easy Japanese (「遅れていますです」→「遅れています」). */
+const POLITE_END = "(?:ます|ました|ません|ましょう|です|でした|でしょう|ください)";
+/** A polite ending followed by another です/ます, with or without the spaces of easy Japanese. */
+const DOUBLE_POLITE = new RegExp(`(${POLITE_END})[\\s\\u3000]*(?:です|ます)(?=[。．！!？?、,\\s\\u3000]|$)`, "g");
+/** A sentence that is only です/ます after the previous one ended. */
+const STRAY_POLITE = /([。！？!?])[\s　]*(?:です|ます)(?:[。．]|$)/g;
+/** Words for the same fact: a sentence that says it on both sides of ので/から/ため repeats itself. */
+const FACT_WORDS = [/遅れ|遅延|おくれ|遅く|おそく/, /止ま|とま|見合わせ|みあわせ|運休|うんきゅう|運転中止/];
+const CAUSE_SPLIT = /^(.*?(?:ます|です|る|た|い))(?:ので|から|ため)[、,\s　]*(.+)$/;
+
+function sentences(text: string): string[] {
+  return text.match(/[^。！？!?]+[。！？!?]?/g) ?? [];
+}
+
+const squash = (s: string) => s.replace(/[\s　。．、,！!？?]/g, "");
+
+function repeatsFact(first: string, second: string): boolean {
+  return FACT_WORDS.some((w) => w.test(first) && w.test(second));
+}
+
+/**
+ * Cleans Japanese model output: drops a doubled polite ending (「遅れています です」→「遅れています」),
+ * a stray です/ます sentence, repeated sentences, and a second clause that restates the first
+ * (「遅れが出ていますので、遅れることがあります」→「遅れが出ています。」).
+ */
 export function tidyJapanese(text: string): string {
-  return text.replace(/(ます|ました|ません|です|でした)です/g, "$1");
+  const cleaned = text.replace(DOUBLE_POLITE, "$1").replace(STRAY_POLITE, "$1");
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const raw of sentences(cleaned)) {
+    let s = raw;
+    const m = CAUSE_SPLIT.exec(s.trim());
+    // Only when the first clause already ends politely, so the shortened sentence is still correct.
+    if (m && /(?:ます|です)$/.test(m[1]!) && repeatsFact(m[1]!, m[2]!)) s = `${s.slice(0, s.indexOf(m[1]!) + m[1]!.length)}。`;
+    const key = squash(s);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push(s);
+  }
+  return out.join("").trim();
+}
+
+/** Why Japanese output is still broken after tidyJapanese, or undefined. */
+export function japaneseProblem(text: string): string | undefined {
+  if (new RegExp(DOUBLE_POLITE.source).test(text)) return "doubled です/ます ending";
+  const seen = new Set<string>();
+  for (const s of sentences(text)) {
+    const key = squash(s);
+    if (key && seen.has(key)) return "repeated sentence";
+    seen.add(key);
+    const m = CAUSE_SPLIT.exec(s.trim());
+    if (m && repeatsFact(m[1]!, m[2]!)) return "the same fact stated twice in one sentence";
+  }
+  return undefined;
+}
+
+/** Advice to take another line or route, in any of the app's languages. */
+const DETOUR_ADVICE = [
+  /\b(?:another|other|different|alternative)\s+(?:route|line|train|way)s?\b|\bdetour|\binstead\b/i,
+  /別の(?:路線|ルート|経路|線|電車|行き方|道)|他の(?:路線|ルート|経路|線|電車)|ほかの[\s　]*(?:路線|ルート|線|電車|行き方|みち|道|せん|でんしゃ)|ちがう[\s　]*(?:みち|せん|でんしゃ|線|電車|路線)|迂回|う回|回り道|まわりみち/,
+  /其他(?:路线|路線|线路|線路|线|線)|别的(?:路线|线)|別的(?:路線|線)|绕行|繞行|改乘|替代路线|替代路線/,
+  /다른\s*(?:노선|경로|길|열차)|우회|대체\s*경로/,
+  /\botra\s+(?:ruta|línea)|\bruta\s+alternativa|\bdesv[ií]o/i,
+  /tuyến khác|đường khác|lộ trình khác|tuyến thay thế|đi vòng/i,
+  /เส้นทางอื่น|สายอื่น|เส้นทางอ้อม/,
+];
+
+export function suggestsDetour(text: string): boolean {
+  return DETOUR_ADVICE.some((re) => re.test(text));
+}
+
+/** Words for elevators, step-free or barrier-free access, in any of the app's languages. */
+const ACCESS_CLAIM = [
+  /elevator|\blifts?\b|step[-\s]?free|barrier[-\s]?free|wheelchair[-\s]accessible|\b(?:no|without)\s+(?:steps|stairs)\b/i,
+  /エレベーター|えれべーたー|段差な|段差の?ない|段差が?ありません|バリアフリー|ばりあふりー|階段を使わ|階段のない|かいだんを[\s　]*つかわ|かいだんが?[\s　]*(?:ない|なし|ありません)|だんさ/,
+  /电梯|電梯|无台阶|無台階|無階梯|无障碍|無障礙|免台阶/,
+  /엘리베이터|에레베이터|엘레베이터|계단\s*없|단차\s*없|무장애|배리어\s*프리/,
+  /thang máy|không (?:có )?bậc|không cần (?:đi )?bậc/i,
+  /ลิฟต์|ลิฟท์|ไม่มีขั้นบันได|ไม่ต้องใช้บันได|ไร้สิ่งกีดขวาง/,
+  /ascensor|elevador|sin escalones|sin barreras/i,
+];
+
+export function claimsAccess(text: string): boolean {
+  return ACCESS_CLAIM.some((re) => re.test(text));
+}
+
+const JAPANESE_SCRIPT = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/;
+
+/**
+ * Why an explanation must be thrown away although its numbers check out: it gives detour advice while
+ * trains still run, speaks of elevators or step-free paths that the data did not check, or carries
+ * Japanese script into a language that has none.
+ */
+export function explanationProblem(text: string, situation: Situation, language: Language): string | undefined {
+  if (onlyDelays(situation) && suggestsDetour(text)) return "suggested another route although no line is suspended";
+  if (!hasStepFreeTransfer(situation) && claimsAccess(text))
+    return situation.route ? "spoke of step-free access although no transfer of the route is proven step-free" : "spoke of elevators or step-free access without a route";
+  if (!CJK_LANGUAGES.has(language) && JAPANESE_SCRIPT.test(text)) return "Japanese characters in the answer; use the English names";
+  return undefined;
 }
 
 /** Ask the model, check the answer, ask once more with the reason; undefined when both fail. */
@@ -362,6 +522,7 @@ async function generate(
   messages: (note?: string) => ReturnType<typeof explainMessages>,
   source: string,
   language: Language,
+  check?: (text: string) => string | undefined,
 ): Promise<string | undefined> {
   let note: string | undefined;
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -371,8 +532,9 @@ async function generate(
     } catch {
       return undefined;
     }
-    note = rejectReason(text, source, language);
-    if (!note) return language === "ja-easy" ? tidyJapanese(text) : text;
+    if (JAPANESE.has(language)) text = tidyJapanese(text);
+    note = rejectReason(text, source, language) ?? (JAPANESE.has(language) ? japaneseProblem(text) : undefined) ?? check?.(text);
+    if (!note) return text;
   }
   return undefined;
 }
@@ -402,6 +564,8 @@ export async function translateNotice(text: string, language: Language, ai: AiRu
 function verdictEn(t: SituationTransfer): string {
   const place = t.evidence.find((e) => e.place)?.place;
   if (t.stepFree === "step-free") return `step-free path${place ? ` (${place})` : ""}`;
+  if (t.stepFree === "one-side")
+    return `the walk is step-free, but the exit at ${t.unconfirmed?.length ? t.unconfirmed.join(" and ") : "one station"} is not confirmed`;
   if (t.stepFree === "stairs") return "stairs only — avoid with a wheelchair";
   return "no step-free information";
 }
@@ -409,17 +573,82 @@ function verdictEn(t: SituationTransfer): string {
 function verdictJa(t: SituationTransfer): string {
   const place = t.evidence.find((e) => e.place)?.place;
   if (t.stepFree === "step-free") return `エレベーターなどで 段差なしで 行けます${place ? `（${place}）` : ""}`;
+  if (t.stepFree === "one-side")
+    return `みちは 段差なしです。${t.unconfirmedJa?.length ? `${t.unconfirmedJa.join("と ")}の ` : "片方の 駅の "}出口は まだ わかりません`;
   if (t.stepFree === "stairs") return "階段だけ です。車いすでは 通れません";
   return "段差の じょうほうが ありません";
 }
 
+function verdictJaStd(t: SituationTransfer): string {
+  const place = t.evidence.find((e) => e.place)?.place;
+  if (t.stepFree === "step-free") return `段差なしで移動できます${place ? `。根拠は${place}です` : ""}`;
+  if (t.stepFree === "one-side")
+    return `道は段差なしですが、${t.unconfirmedJa?.length ? `${t.unconfirmedJa.join("・")}側` : "片方の駅"}の出口は未確認です`;
+  if (t.stepFree === "stairs") return "階段のみのため、車いすでは通れません";
+  return "段差の有無を示すデータがありません";
+}
+
+/** Delayed lines with no delay figure, said together in one sentence instead of one sentence each. */
+function plainDelays(s: Situation): SituationLine[] {
+  return s.lines.filter((l) => l.status === "delayed" && l.delayMinutes === undefined);
+}
+
 export function templateExplanation(situation: Situation, language: TemplateLanguage): string {
-  return language === "ja-easy" ? templateJa(situation) : templateEn(situation);
+  if (language === "ja-easy") return templateJa(situation);
+  if (language === "ja") return templateJaStd(situation);
+  return templateEn(situation);
+}
+
+/** Standard Japanese template (the default for Japanese users). */
+function templateJaStd(s: Situation): string {
+  const parts: string[] = [];
+  const grouped = plainDelays(s);
+  for (const l of s.lines) {
+    const name = l.lineJa ?? l.line;
+    if (grouped.length > 1 && grouped.includes(l)) {
+      if (l === grouped[0]) parts.push(`${grouped.map((g) => g.lineJa ?? g.line).join("・")}に遅れが出ています。`);
+      continue;
+    }
+    if (l.status === "suspended") {
+      const section = l.section && /[぀-ヿ一-鿿]/.test(l.section) ? `${l.section}で` : "";
+      let p = `${name}は${section}運転を見合わせています。`;
+      if (l.expectedResumption) {
+        const [h, m] = l.expectedResumption.split(":");
+        p += `${Number(h)}時${m === "00" ? "" : `${Number(m)}分`}ごろに運転再開の見込みです。`;
+      }
+      parts.push(p);
+    } else if (l.status === "delayed") {
+      parts.push(l.delayMinutes !== undefined ? `${name}は最大${l.delayMinutes}分遅れています。` : `${name}に遅れが出ています。`);
+    } else if (l.status === "normal") {
+      parts.push(`${name}は平常どおり運転しています。`);
+    } else {
+      parts.push(`${name}の運行状況は不明です。鉄道会社の案内をご確認ください。`);
+    }
+  }
+  if (s.lines.length === 0) parts.push("これらの路線に運行の乱れは出ていません。");
+  if (onlyDelays(s) && s.lines.some((l) => l.status === "delayed")) parts.push("電車は動いているので、時間に余裕を持ってご利用ください。");
+  const r = s.route;
+  if (r) {
+    const legs = r.legs.map((l) => `${l.fromJa ?? l.from}から${l.toJa ?? l.to}まで${l.lineJa ?? l.line}`).join("、");
+    const facts: string[] = [];
+    if (r.totalMinutes !== undefined) facts.push(`所要約${r.totalMinutes}分`);
+    if (r.transferCount !== undefined) facts.push(`乗換え${r.transferCount}回`);
+    parts.push(`迂回ルートは、${legs}です。${facts.length > 0 ? `${facts.join("、")}です。` : ""}`);
+    if (r.avoidsJa.length > 0) parts.push(`${r.avoidsJa.join("と")}を使いません。`);
+    if (s.profile !== "none") for (const t of r.transfers) parts.push(`${t.atJa ?? t.at}では、${verdictJaStd(t)}。`);
+    if (s.profile !== "none" && r.transfers.length === 0) parts.push("乗換えはありません。乗る駅・降りる駅の段差は確かめていません。");
+  }
+  return parts.join("");
 }
 
 function templateEn(s: Situation): string {
   const parts: string[] = [];
+  const grouped = plainDelays(s);
   for (const l of s.lines) {
+    if (grouped.length > 1 && grouped.includes(l)) {
+      if (l === grouped[0]) parts.push(`Trains are delayed on the ${grouped.map((g) => g.line).join(", ")}.`);
+      continue;
+    }
     if (l.status === "suspended") {
       let p = `${l.line}: service is suspended${l.section ? ` (${l.section})` : ""}${l.cause ? `, cause: ${l.cause}` : ""}.`;
       if (l.expectedResumption) p += ` Expected to resume at around ${l.expectedResumption}.`;
@@ -442,14 +671,20 @@ function templateEn(s: Situation): string {
     parts.push(`${p}.`);
     if (r.avoids.length > 0) parts.push(`It avoids the ${r.avoids.join(" and ")}.`);
     if (s.profile !== "none") for (const t of r.transfers) parts.push(`At ${t.at}: ${verdictEn(t)}.`);
+    if (s.profile !== "none" && r.transfers.length === 0) parts.push("No transfer on this route; the stations where you board and get off are not checked for step-free access.");
   }
   return parts.join(" ");
 }
 
 function templateJa(s: Situation): string {
   const parts: string[] = [];
+  const grouped = plainDelays(s);
   for (const l of s.lines) {
     const name = l.lineJa ?? l.line;
+    if (grouped.length > 1 && grouped.includes(l)) {
+      if (l === grouped[0]) parts.push(`${grouped.map((g) => g.lineJa ?? g.line).join("・")}は 遅れています。`);
+      continue;
+    }
     if (l.status === "suspended") {
       let p = `${name}は ${l.section && /[぀-ヿ一-鿿]/.test(l.section) ? `${l.section} ` : ""}止まっています。`;
       if (l.expectedResumption) {
@@ -466,6 +701,7 @@ function templateJa(s: Situation): string {
     }
   }
   if (s.lines.length === 0) parts.push("この 線に トラブルは ありません。");
+  if (onlyDelays(s) && s.lines.some((l) => l.status === "delayed")) parts.push("でんしゃは うごいて います。じかんに よゆうを もって のって ください。");
   const r = s.route;
   if (r) {
     const legs = r.legs.map((l) => `${l.fromJa ?? l.from}から ${l.toJa ?? l.to}まで ${l.lineJa ?? l.line}`).join("、");
@@ -476,6 +712,7 @@ function templateJa(s: Situation): string {
     parts.push(p);
     if (r.avoidsJa.length > 0) parts.push(`${r.avoidsJa.join("と ")}を 使いません。`);
     if (s.profile !== "none") for (const t of r.transfers) parts.push(`${t.atJa ?? t.at}: ${verdictJa(t)}。`);
+    if (s.profile !== "none" && r.transfers.length === 0) parts.push("のりかえは ありません。のる えきと おりる えきに かいだんが あるかは しらべて いません。");
   }
   return parts.join(" ");
 }
@@ -490,15 +727,20 @@ export async function explain(req: ExplainRequest, deps: ExplainDeps): Promise<E
   const names = new Names(deps.stations, deps.facilities);
   const selected = selectStatuses(deps.statuses, req.lineIds, req.route);
   const situation = buildSituation(selected, req.route, req.profile, names);
-  const source = JSON.stringify(situation);
+  const forModel = situationFor(situation, req.language);
+  const source = JSON.stringify(forModel);
 
   let explanation: ExplainResult["explanation"] | undefined;
-  if (deps.ai) {
-    const text = await generate(deps.ai, (note) => explainMessages(situation, req.language, note), source, req.language);
+  // Easy Japanese with only delays: the model kept restating the delay, so the hand-written template is used.
+  const templateOnly = req.language === "ja-easy" && onlyDelays(situation);
+  if (deps.ai && !templateOnly) {
+    // Rejected: detour advice while trains run, unchecked step-free claims, Japanese script in other languages.
+    const check = (text: string) => explanationProblem(text, situation, req.language);
+    const text = await generate(deps.ai, (note) => explainMessages(forModel, req.language, note), source, req.language, check);
     if (text !== undefined) explanation = { text, by: "ai", language: req.language, model: EXPLAIN_MODEL };
   }
   if (!explanation) {
-    const lang: TemplateLanguage = req.language === "ja-easy" ? "ja-easy" : "en";
+    const lang: TemplateLanguage = req.language === "ja-easy" || req.language === "ja" ? req.language : "en";
     explanation = { text: templateExplanation(situation, lang), by: "template", language: lang };
   }
 
@@ -514,11 +756,12 @@ export async function explain(req: ExplainRequest, deps: ExplainDeps): Promise<E
     };
     if (req.language === "en" && original.en) {
       item.translated = { text: original.en, language: "en", by: "operator" };
-    } else if (original.ja) {
+    } else if (original.ja && req.language !== "ja") {
+      // Standard Japanese readers get the operator's own text; no translation.
       const text = await translateNotice(original.ja, req.language, deps.ai, deps.cache);
       if (text !== undefined) item.translated = { text, language: req.language, by: "ai" };
     }
-    if (!item.translated && original.en && req.language !== "ja-easy") {
+    if (!item.translated && original.en && !JAPANESE.has(req.language)) {
       item.translated = { text: original.en, language: "en", by: "operator" };
     }
     statuses.push(item);

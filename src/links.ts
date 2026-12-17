@@ -3,7 +3,7 @@
 // and by tests on fixtures/links.
 
 import type { GraphFile, StationsFile, TransferEdge } from "./network.ts";
-import { orderByWeight, type GapItem, type GapReason, type GapsFile, type LinksInfo, LINKS_DATASET, LINKS_PACKAGE_URL } from "./gaps.ts";
+import { orderByWeight, type ExitGap, type GapItem, type GapReason, type GapsFile, type LinksInfo, LINKS_DATASET, LINKS_PACKAGE_URL } from "./gaps.ts";
 
 /**
  * LINKS line names ("会社名_路線名") for the app's railway ids. JR East has only a company total in the
@@ -133,14 +133,24 @@ export function buildGaps(input: GapsInput): GapsFile {
     (e): e is TransferEdge => e.kind === "transfer" && served.has(byId.get(e.from)?.railway ?? "") && served.has(byId.get(e.to)?.railway ?? ""),
   );
   const pairs = new Map<string, GapItem>();
+  const exitGaps = new Map<string, ExitGap>();
   for (const e of transfers) {
-    if (e.stepFree !== "unknown") continue;
+    if (e.stepFree !== "unknown" && e.stepFree !== "one-side") continue;
     const a = byId.get(e.from);
     const b = byId.get(e.to);
     if (!a || !b) continue;
+    if (e.unconfirmed && e.unconfirmed.length > 0) {
+      const ops = new Set(e.unconfirmed.map((id) => byId.get(id)?.operator ?? ""));
+      for (const op of ops) {
+        const g = exitGaps.get(op) ?? { operator: op, unlock: 0, involved: 0 };
+        g.involved++;
+        if (ops.size === 1) g.unlock++;
+        exitGaps.set(op, g);
+      }
+    }
     const railways = [a.railway, b.railway].sort() as [string, string];
     const k = `${a.group}|${railways.join("|")}`;
-    const reason = input.reasons.get(`${e.from}|${e.to}`) ?? "no-station-data";
+    const reason = e.reason ?? input.reasons.get(`${e.from}|${e.to}`) ?? "no-station-data";
     const cur = pairs.get(k);
     if (cur) {
       cur.edges++;
@@ -173,11 +183,16 @@ export function buildGaps(input: GapsInput): GapsFile {
     counts: {
       transfers: transfers.length,
       evidenced: transfers.filter((e) => e.evidence.length > 0).length,
+      streetStepFree: transfers.filter((e) => e.evidence.some((x) => x.kind === "link" && x.source === "ほこナビ")).length,
       stepFree: transfers.filter((e) => e.stepFree === "step-free").length,
+      bothEnds: transfers.filter((e) => e.stepFree === "step-free" && e.basis === "both-ends").length,
+      inStation: transfers.filter((e) => e.stepFree === "step-free" && e.basis !== "both-ends").length,
+      oneSide: transfers.filter((e) => e.stepFree === "one-side").length,
       unknown: transfers.filter((e) => e.stepFree === "unknown").length,
       unknownPairs: items.length,
       weightedPairs: items.filter((g) => g.weight !== undefined).length,
     },
+    exitGaps: [...exitGaps.values()].sort((x, y) => y.unlock - x.unlock || y.involved - x.involved || x.operator.localeCompare(y.operator)),
     items: orderByWeight(items),
   };
 }

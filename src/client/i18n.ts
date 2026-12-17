@@ -1,23 +1,25 @@
 // Interface strings. Every language has every key (Strings is a full record; test/client.test.ts checks it).
 // Operator notices and explanations are translated by the Worker (/api/explain), not here.
 
-export const LANGS = ["en", "zh-Hans", "zh-Hant", "ko", "vi", "th", "es", "ja-easy"] as const;
+export const LANGS = ["en", "ja", "ja-easy", "zh-Hans", "zh-Hant", "ko", "vi", "th", "es"] as const;
 export type Lang = (typeof LANGS)[number];
 
 export const LANG_NAMES: Record<Lang, string> = {
   en: "English",
+  ja: "日本語",
+  "ja-easy": "やさしい日本語",
   "zh-Hans": "简体中文",
   "zh-Hant": "繁體中文",
   ko: "한국어",
   vi: "Tiếng Việt",
   th: "ไทย",
   es: "Español",
-  "ja-easy": "やさしい にほんご",
 };
 
 /** BCP 47 tag for the lang attribute. */
 export const LANG_TAGS: Record<Lang, string> = {
   en: "en",
+  ja: "ja",
   "zh-Hans": "zh-Hans",
   "zh-Hant": "zh-Hant",
   ko: "ko",
@@ -29,7 +31,7 @@ export const LANG_TAGS: Record<Lang, string> = {
 
 const en = {
   tagline: "When your Tokyo train stops: detours with step-free transfers, each backed by open data",
-  nowCta: "A line stopped? Find a detour you can take step-free, with the elevator or street walk for each transfer.",
+  nowCta: "Find a detour with step-free transfers, with the elevator or street walk for each transfer.",
   nowCtaButton: "Find a step-free detour →",
   navNow: "Now",
   navTrip: "My trip",
@@ -92,6 +94,7 @@ const en = {
   escalator: "Escalator",
   toilet: "Accessible toilet",
   stairsEv: "Stairs",
+  exitEv: "Step-free entrance",
   link: "Passage",
   other: "Facility",
   stopsN: "{n} stops",
@@ -132,8 +135,7 @@ const en = {
   footDisclaimer:
     "Not an official service of any railway operator or of the ODPT Center. Accuracy and completeness are not guaranteed. Please do not contact railway operators about what this app shows.",
   gapsTitle: "Data gaps",
-  gapsIntro:
-    "Transfers with evidence in the data (elevator, exit or walking route): {evidenced}, of which {stepFree} are confirmed step-free. Transfers whose step-free access is still unknown: {pairs} (pairs of a station and two lines).",
+  gapsIntro: "Transfers with evidence in the data (elevator, exit or walking route): {evidenced}. Confirmed step-free: {stepFree} ({bothEnds} to the exits at both ends, {inStation} by a path inside one station). Transfers not yet verified at both ends, including those verified at one end: {pairs} (pairs of a station and two lines).",
   gapsOrderLinks:
     "Ordered by Project LINKS transport density (riders per day per km, the smaller of the two lines). Walking-space network data for the top rows would help the most travellers.",
   gapsOrderCount: "Ordered by the number of unknown transfers at each station.",
@@ -144,18 +146,170 @@ const en = {
   gapsNoLineValue: "{operator}: no per-line value",
   gapsNoWeight: "{n} more pairs have no LINKS value for either line.",
   gapsFull: "Top {top} of {n}. Full list (JSON):",
+  gapsExits: "If each operator published step-free exit data for these stations, this many transfers with a step-free walk would be verified at both ends:",
   gapNoStationData: "No station-internal data for this transfer",
   gapNoStreetNetwork: "No walking-space network around these stations",
   gapNoExitData: "A step-free street walk exists, but no data shows a step-free exit at both stations",
   gapStreetSteps: "The street walk in the data has steps",
+  oneSideBadge: "The walk is step-free; the exit of {station} is not confirmed",
+  staffAskExit: "Please tell me whether the exit of {station} has an elevator.",
+  reasonNoStationData: "No in-station data",
+  reasonNoBusStreet: "No data on the walk between the station and the bus stop",
+  nowCtaSuspended: "{lines}: service suspended. Find a detour with step-free transfers.",
+  nowCtaDelayed: "No line is suspended now. {lines}: delayed. Find a route that avoids the delay, with step-free transfers.",
+  nowCtaNone: "No line is suspended now. Find a route with step-free transfers.",
+  moreLines: " and {n} more lines",
+  routesHeading: "Routes",
+  routeStepFree: "Transfers step-free",
+  stepFreeScope: "Step-free checks cover transfers only. The entrances of the stations where you board and get off are not included.",
+  stationOnLine: "{station} Station ({operator} {line})",
+  stationName: "{station} Station",
 };
 
 export type Key = keyof typeof en;
 type Strings = Record<Key, string>;
 
+/** Standard Japanese: the default for Japanese browsers. */
+const ja: Strings = {
+  tagline: "東京の電車が止まったとき、段差なしで乗り換えられる迂回ルートを、オープンデータの根拠つきで案内します",
+  nowCta: "段差なしで乗り換えられる迂回ルートを探せます。乗換えごとに、使うエレベーターや歩く道の根拠を示します。",
+  nowCtaButton: "段差なしの迂回ルートを探す →",
+  navNow: "運行状況",
+  navTrip: "ルート検索",
+  navSettings: "設定",
+  navAbout: "このアプリについて",
+  sample: "サンプルデータです。テスト用に作った運行情報なので、実際の移動には使わないでください。",
+  updated: "{time}更新",
+  refresh: "更新",
+  operator: "鉄道会社",
+  allOperators: "すべての鉄道会社",
+  normal: "平常運転",
+  delayed: "遅延",
+  suspended: "運転見合わせ",
+  unknown: "状況不明",
+  delayUpTo: "最大{n}分の遅れ",
+  resumeAround: "{time}ごろ運転再開の見込み",
+  original: "鉄道会社の原文",
+  operatorEn: "鉄道会社による英語の案内",
+  aiLabel: "AIが作成した文章です。誤りを含む場合があるので、原文もご確認ください。",
+  templateLabel: "鉄道会社のデータから作成した文章です",
+  situation: "現在の状況",
+  allNormal: "一覧の路線はすべて平常どおり運転しています。",
+  loading: "読み込み中…",
+  error: "読み込めませんでした。接続を確認して、もう一度お試しください。",
+  from: "出発駅",
+  to: "到着駅",
+  swap: "出発駅と到着駅を入れ替える",
+  stationHint: "駅名を入力します。どの言語でも、M17などの駅ナンバーでも探せます",
+  noMatch: "駅が見つかりません",
+  profile: "移動の条件",
+  profileNone: "特になし",
+  profileStroller: "ベビーカー・大きな荷物",
+  profileWheelchair: "車いす",
+  showAll: "段差なしの乗換えを確認できていないルートも表示する",
+  search: "ルートを探す",
+  pickStations: "一覧から出発駅と到着駅を選んでください。",
+  usual: "いつものルート",
+  usualAffected: "いつものルートで運行が乱れている路線があります：{lines}",
+  usualFine: "いつものルートは平常どおり運転しています。",
+  alternatives: "迂回ルート",
+  routeN: "ルート{n}",
+  noRoutes: "データの範囲では迂回ルートが見つかりませんでした。",
+  noStepFree: "段差なしの乗換えを確認できたルートは見つかりませんでした。",
+  showAllRoutes: "すべてのルートを表示",
+  min: "{n}分",
+  estimate: "目安",
+  transfersN: "乗換え{n}回",
+  transfers1: "乗換え1回",
+  transfers0: "乗換えなし",
+  stepFree: "段差なし",
+  stairs: "階段のみ",
+  unknownAccess: "段差の有無は不明",
+  changeAt: "{station}で乗換え",
+  streetAt: "{station}で駅から地上へ",
+  avoids: "{lines}を使いません",
+  avoidsSection: "{lines}の運行が乱れている区間を避けます",
+  delayedLeg: "{n}分の遅れを含む",
+  bus: "バス{name}",
+  elevator: "エレベーター",
+  escalator: "エスカレーター",
+  toilet: "多機能トイレ",
+  stairsEv: "階段",
+  exitEv: "段差なしの出入口",
+  link: "通路",
+  other: "設備",
+  stopsN: "{n}駅",
+  stops1: "1駅",
+  staff: "駅員に見せる",
+  staffTitle: "駅員に見せるカード",
+  copy: "文章をコピー",
+  copied: "コピーしました",
+  close: "閉じる",
+  explain: "このルートを説明",
+  language: "言語",
+  largeText: "文字を大きくする",
+  saved: "設定はこの端末にだけ保存されます。",
+  statusChanged: "{line}：{state}",
+  wantGo: "{from}から{to}まで行きたいです。",
+  needWheelchair: "車いすを使っています。エレベーターで行けるルートを教えてください。",
+  needStroller: "ベビーカーや大きな荷物があります。エレベーターで行けるルートを教えてください。",
+  planned: "予定しているルート：",
+  lineDisrupted: "{line}は{state}です。",
+  aboutTitle: "Detour Tokyoについて",
+  aboutWhat:
+    "Detour Tokyoは、東京の鉄道路線の運行状況を表示し、運転見合わせのときは迂回ルートを、乗換えごとの段差の有無とあわせて示します。公共交通オープンデータチャレンジ2026の応募作品です。",
+  aboutNotOfficial:
+    "鉄道事業者や公共交通オープンデータセンターの公式サービスではありません。所要時間はデータから求めた目安です。駅の案内放送と駅員の指示に従ってください。",
+  aboutAi:
+    "「AIが作成」と表示した説明と翻訳は、言語モデルのCloudflare Workers AIが鉄道会社のデータから作成したものです。誤りを含む場合があります。鉄道会社の日本語の原文も必ずあわせて表示します。",
+  aboutData: "出典",
+  aboutContact: "問い合わせ先",
+  aboutContactNote: "このアプリについて、鉄道事業者や公共交通オープンデータセンターには問い合わせないでください。問い合わせは開発者へお願いします：",
+  aboutBuilt: "駅・路線データの取得日時：{time}",
+  aboutSampleBuilt: "駅・路線データ：テスト用に合成したサンプルです。作成日時：{time}",
+  aboutSource: "ソースコード：MITライセンス",
+  aboutOperators: "データに含まれる鉄道会社",
+  footSources: "出典",
+  footBuilt: "駅データの作成日時：{time}",
+  footFetched: "運行情報の取得日時：{time}",
+  footContact: "このアプリへの問い合わせ先：",
+  footDisclaimer:
+    "鉄道事業者や公共交通オープンデータセンターの公式の案内ではありません。データの正確さ・完全さは保証しません。このアプリの表示内容について、鉄道事業者に問い合わせないでください。",
+  gapsTitle: "データの空白",
+  gapsIntro: "エレベーター・出口・歩行経路の根拠がデータにある乗換えは{evidenced}件です。段差なしと確かめたのは{stepFree}件で、両端の出入口まで確かめたものが{bothEnds}件、駅の中の経路で確かめたものが{inStation}件です。両端まで確かめられていない乗換えは、片側だけ確かめたものを含めて{pairs}組です。組は駅と2路線の組み合わせで数えています。",
+  gapsOrderLinks:
+    "Project LINKSの輸送密度の順に並べています。輸送密度は1日・1kmあたりの利用者数で、2路線のうち小さいほうの値です。上位の乗換えの歩行空間ネットワークデータが整うほど、多くの利用者の役に立ちます。",
+  gapsOrderCount: "駅ごとの、段差の有無が分からない乗換えの数の順に並べています。",
+  gapsStation: "駅",
+  gapsLines: "路線",
+  gapsDensity: "1日1kmあたりの利用者数",
+  gapsReason: "不明の理由",
+  gapsNoLineValue: "{operator}は路線別の値なし",
+  gapsNoWeight: "ほかの{n}組は、どちらの路線にもLINKSの値がありません。",
+  gapsFull: "{n}組のうち上位{top}組を表示しています。全件のJSON：",
+  gapsExits: "各事業者の駅の出入口のデータが開けば、段差なしの道がある乗換えのうち両端まで確かめられる本数：",
+  gapNoStationData: "この乗換えの駅構内データなし",
+  gapNoStreetNetwork: "駅周辺の歩行空間ネットワークデータなし",
+  gapNoExitData: "段差のない地上の経路はあるが、両方の駅に段差のない出口があることを示すデータがない",
+  gapStreetSteps: "データ上の地上の経路に段差がある",
+  oneSideBadge: "道は段差なし・{station}の出口は未確認",
+  staffAskExit: "{station}の出口にエレベーターがあるか教えてください。",
+  reasonNoStationData: "駅の中のデータなし",
+  reasonNoBusStreet: "駅からバス停までの道のデータなし",
+  nowCtaSuspended: "{lines}が運転を見合わせています。段差なしで乗り換えられる迂回ルートを探せます。",
+  nowCtaDelayed: "いま運転を見合わせている路線はありません。{lines}に遅れが出ています。遅れを避けて段差なしで乗り換えられるルートを探せます。",
+  nowCtaNone: "いま運転を見合わせている路線はありません。段差なしで乗り換えられるルートを探せます。",
+  moreLines: "ほか{n}路線",
+  routesHeading: "ルート",
+  routeStepFree: "乗換えは段差なし",
+  stepFreeScope: "段差の判定は乗換えが対象です。乗る駅・降りる駅の出入口は含みません。",
+  stationOnLine: "{operator} {line}の{station}駅",
+  stationName: "{station}駅",
+};
+
 const jaEasy: Strings = {
   tagline: "でんしゃが とまった とき、かいだんを つかわずに のりかえられる みちを、データで たしかめて おしえます",
-  nowCta: "でんしゃが とまって いますか？ かいだんを つかわない ちがう みちを さがせます。のりかえごとに エレベーターや みちの こんきょも でます。",
+  nowCta: "かいだんを つかわずに のりかえられる ちがう みちを さがせます。のりかえごとに エレベーターや みちの こんきょも でます。",
   nowCtaButton: "かいだんの ない みちを さがす →",
   navNow: "いま",
   navTrip: "みち",
@@ -217,6 +371,7 @@ const jaEasy: Strings = {
   escalator: "エスカレーター",
   toilet: "だれでも トイレ",
   stairsEv: "かいだん",
+  exitEv: "だんさの ない でいりぐち",
   link: "つうろ",
   other: "せつび",
   stopsN: "{n}えき",
@@ -258,8 +413,7 @@ const jaEasy: Strings = {
   footDisclaimer:
     "でんしゃの かいしゃや ODPT センターの こうしきの アプリでは ありません。ただしい ことや ぜんぶ ある ことは やくそく できません。この アプリに でて いる ことを、でんしゃの かいしゃに きかないで ください。",
   gapsTitle: "データが たりない のりかえ",
-  gapsIntro:
-    "データで しらべられた のりかえ（エレベーター・でぐち・みち）：{evidenced}。そのうち かいだんが ない のりかえ：{stepFree}。かいだんが あるか まだ わからない のりかえ：{pairs}（えきと 2つの せんの くみ）。",
+  gapsIntro: "データで しらべられた のりかえ（エレベーター・でぐち・みち）：{evidenced}。そのうち かいだんが ないと たしかめた のりかえ：{stepFree}（りょうほうの えきの でいりぐちまで {bothEnds}・えきの なかの みち {inStation}）。かいだんが あるか まだ わからない のりかえ：{pairs}（えきと 2つの せんの くみ）。",
   gapsOrderLinks:
     "Project LINKS の ゆそう みつど（1にち 1km あたりの ひとの かず。2つの せんの ちいさい ほう）の じゅんばんです。うえの のりかえの データが ふえると、たくさんの ひとが たすかります。",
   gapsOrderCount: "えきごとの わからない のりかえの かずの じゅんばんです。",
@@ -270,15 +424,29 @@ const jaEasy: Strings = {
   gapsNoLineValue: "{operator} は せんごとの かずが ありません",
   gapsNoWeight: "ほかに {n} くみは、どちらの せんにも LINKS の かずが ありません。",
   gapsFull: "{n} くみの うち うえから {top}。ぜんぶ（JSON）：",
+  gapsExits: "てつどうの かいしゃが えきの でぐちの データを だすと、りょうほうの でぐちまで たしかめられる のりかえの かず：",
   gapNoStationData: "えきの なかの データが ありません",
   gapNoStreetNetwork: "えきの まわりの みちの データが ありません",
   gapNoExitData: "かいだんの ない みちは あるが、りょうほうの えきの でぐちの データが ありません",
   gapStreetSteps: "データの みちに かいだんが あります",
+  oneSideBadge: "みちは かいだん なし。{station}の でぐちは まだ わかりません",
+  staffAskExit: "{station}の でぐちに エレベーターが あるか おしえて ください。",
+  reasonNoStationData: "えきの なかの データが ありません",
+  reasonNoBusStreet: "えきから バスていまでの みちの データが ありません",
+  nowCtaSuspended: "{lines}が とまって います。かいだんを つかわずに のりかえられる ちがう みちを さがせます。",
+  nowCtaDelayed: "いま とまって いる せんは ありません。{lines}が おくれて います。おくれを さけて、かいだんを つかわずに のりかえられる みちを さがせます。",
+  nowCtaNone: "いま とまって いる せんは ありません。かいだんを つかわずに のりかえられる みちを さがせます。",
+  moreLines: " ほか {n}の せん",
+  routesHeading: "みち",
+  routeStepFree: "のりかえは かいだん なし",
+  stepFreeScope: "かいだんが ないかは、のりかえの ところだけ しらべて います。のる えきと おりる えきの でいりぐちは しらべて いません。",
+  stationOnLine: "{operator} {line}の {station}えき",
+  stationName: "{station}えき",
 };
 
 const zhHans: Strings = {
   tagline: "东京电车停运时，用开放数据确认无台阶换乘的绕行路线",
-  nowCta: "线路停运了吗？查找可无台阶通行的绕行路线，每次换乘都附有电梯或步行道路的依据。",
+  nowCta: "查找可无台阶换乘的绕行路线，每次换乘都附有电梯或步行道路的依据。",
   nowCtaButton: "查找无台阶绕行路线 →",
   navNow: "现在",
   navTrip: "我的行程",
@@ -337,6 +505,7 @@ const zhHans: Strings = {
   escalator: "自动扶梯",
   toilet: "无障碍厕所",
   stairsEv: "楼梯",
+  exitEv: "无障碍出入口",
   staff: "出示给站务员",
   staffTitle: "请出示给车站工作人员",
   copy: "复制文字",
@@ -379,8 +548,7 @@ const zhHans: Strings = {
   footContact: "关于本应用的咨询：",
   footDisclaimer: "本应用不是任何铁路公司或 ODPT 中心的官方服务，不保证数据准确、完整。请不要就本应用显示的内容联系铁路公司。",
   gapsTitle: "数据空白",
-  gapsIntro:
-    "数据中有依据（电梯、出入口或步行路线）的换乘：{evidenced}，其中确认无台阶：{stepFree}。无台阶情况仍不明的换乘：{pairs}（车站与两条线路的组合）。",
+  gapsIntro: "数据中有依据（电梯、出入口或步行路线）的换乘：{evidenced}。确认无台阶：{stepFree}（两端出入口均已确认 {bothEnds}，经站内路线确认 {inStation}）。两端尚未都确认的换乘（含仅一端确认的）：{pairs}（车站与两条线路的组合）。",
   gapsOrderLinks:
     "按 Project LINKS 的运输密度（每天每公里乘客数，取两条线路中较小者）排序。为排在前面的换乘补充步行空间网络数据，受益的乘客最多。",
   gapsOrderCount: "按各车站不明换乘的数量排序。",
@@ -391,15 +559,29 @@ const zhHans: Strings = {
   gapsNoLineValue: "{operator}：无分线路数值",
   gapsNoWeight: "另有 {n} 组的两条线路都没有 LINKS 数值。",
   gapsFull: "共 {n} 组，显示前 {top} 组。完整列表（JSON）：",
+  gapsExits: "若各运营商公开车站出入口数据，有无台阶步行路的换乘中可确认两端的数量：",
   gapNoStationData: "没有覆盖此换乘的站内数据",
   gapNoStreetNetwork: "这些车站周边没有步行空间网络数据",
   gapNoExitData: "有无台阶的地面步行路线，但没有数据表明两站都有无台阶出入口",
   gapStreetSteps: "数据中的地面步行路线有台阶",
+  oneSideBadge: "步行路线无台阶；{station}的出入口未确认",
+  staffAskExit: "请告诉我{station}的出口有没有电梯。",
+  reasonNoStationData: "没有站内数据",
+  reasonNoBusStreet: "没有车站到公交站之间步行路线的数据",
+  nowCtaSuspended: "{lines}已停运。可以查找能无台阶换乘的绕行路线。",
+  nowCtaDelayed: "目前没有停运的线路。{lines}出现延误。可以查找避开延误、能无台阶换乘的路线。",
+  nowCtaNone: "目前没有停运的线路。可以查找能无台阶换乘的路线。",
+  moreLines: "以及另外{n}条线路",
+  routesHeading: "路线",
+  routeStepFree: "换乘无台阶",
+  stepFreeScope: "无台阶判断只针对换乘，不包括上车站和下车站的出入口。",
+  stationOnLine: "{operator}{line}的{station}站",
+  stationName: "{station}站",
 };
 
 const zhHant: Strings = {
   tagline: "東京電車停駛時，以開放資料確認無階梯轉乘的繞行路線",
-  nowCta: "路線停駛了嗎？查詢可無階梯通行的繞行路線，每次轉乘都附有電梯或步行道路的依據。",
+  nowCta: "查詢可無階梯轉乘的繞行路線，每次轉乘都附有電梯或步行道路的依據。",
   nowCtaButton: "查詢無階梯繞行路線 →",
   navNow: "現在",
   navTrip: "我的行程",
@@ -458,6 +640,7 @@ const zhHant: Strings = {
   escalator: "電扶梯",
   toilet: "無障礙廁所",
   stairsEv: "樓梯",
+  exitEv: "無障礙出入口",
   staff: "出示給站務員",
   staffTitle: "請出示給車站人員",
   copy: "複製文字",
@@ -500,8 +683,7 @@ const zhHant: Strings = {
   footContact: "關於本應用的詢問：",
   footDisclaimer: "本應用不是任何鐵路公司或 ODPT 中心的官方服務，不保證資料正確、完整。請不要就本應用顯示的內容聯絡鐵路公司。",
   gapsTitle: "資料空白",
-  gapsIntro:
-    "資料中有依據（電梯、出入口或步行路線）的轉乘：{evidenced}，其中確認無階梯：{stepFree}。無階梯情況仍不明的轉乘：{pairs}（車站與兩條路線的組合）。",
+  gapsIntro: "資料中有依據（電梯、出入口或步行路線）的轉乘：{evidenced}。確認無階梯：{stepFree}（兩端出入口皆已確認 {bothEnds}，經站內路線確認 {inStation}）。兩端尚未皆確認的轉乘（含僅一端確認者）：{pairs}（車站與兩條路線的組合）。",
   gapsOrderLinks:
     "依 Project LINKS 的運輸密度（每天每公里乘客數，取兩條路線中較小者）排序。為排在前面的轉乘補充步行空間網路資料，受益的乘客最多。",
   gapsOrderCount: "依各車站不明轉乘的數量排序。",
@@ -512,15 +694,29 @@ const zhHant: Strings = {
   gapsNoLineValue: "{operator}：無分路線數值",
   gapsNoWeight: "另有 {n} 組的兩條路線都沒有 LINKS 數值。",
   gapsFull: "共 {n} 組，顯示前 {top} 組。完整清單（JSON）：",
+  gapsExits: "若各業者公開車站出入口資料，有無階梯步行路的轉乘中可確認兩端的數量：",
   gapNoStationData: "沒有涵蓋此轉乘的站內資料",
   gapNoStreetNetwork: "這些車站周邊沒有步行空間網路資料",
   gapNoExitData: "有無階梯的地面步行路線，但沒有資料顯示兩站都有無階梯出入口",
   gapStreetSteps: "資料中的地面步行路線有階梯",
+  oneSideBadge: "步行路線無階梯；{station}的出入口未確認",
+  staffAskExit: "請告訴我{station}的出口有沒有電梯。",
+  reasonNoStationData: "沒有站內資料",
+  reasonNoBusStreet: "沒有車站到公車站之間步行路線的資料",
+  nowCtaSuspended: "{lines}已停駛。可以查詢能無階梯轉乘的繞行路線。",
+  nowCtaDelayed: "目前沒有停駛的路線。{lines}發生延誤。可以查詢避開延誤、能無階梯轉乘的路線。",
+  nowCtaNone: "目前沒有停駛的路線。可以查詢能無階梯轉乘的路線。",
+  moreLines: "以及另外{n}條路線",
+  routesHeading: "路線",
+  routeStepFree: "轉乘無階梯",
+  stepFreeScope: "無階梯判斷只針對轉乘，不包括上車站和下車站的出入口。",
+  stationOnLine: "{operator}{line}的{station}站",
+  stationName: "{station}站",
 };
 
 const ko: Strings = {
   tagline: "도쿄 전철이 멈췄을 때, 오픈 데이터로 확인한 계단 없는 환승 우회 경로",
-  nowCta: "노선이 멈췄나요? 환승마다 엘리베이터나 보행로 근거가 붙은, 계단 없이 갈 수 있는 우회 경로를 찾으세요.",
+  nowCta: "계단 없이 환승할 수 있는 우회 경로를 찾을 수 있습니다. 환승마다 엘리베이터나 보행로 근거를 보여 줍니다.",
   nowCtaButton: "계단 없는 우회 경로 찾기 →",
   navNow: "지금",
   navTrip: "내 경로",
@@ -579,6 +775,7 @@ const ko: Strings = {
   escalator: "에스컬레이터",
   toilet: "장애인 화장실",
   stairsEv: "계단",
+  exitEv: "단차 없는 출입구",
   staff: "역무원에게 보여주기",
   staffTitle: "역무원에게 보여주세요",
   copy: "텍스트 복사",
@@ -621,8 +818,7 @@ const ko: Strings = {
   footContact: "이 앱에 대한 문의:",
   footDisclaimer: "철도 회사나 ODPT 센터의 공식 서비스가 아닙니다. 정확성과 완전성을 보장하지 않습니다. 이 앱에 표시된 내용을 철도 회사에 문의하지 마세요.",
   gapsTitle: "데이터 공백",
-  gapsIntro:
-    "데이터에 근거(엘리베이터, 출입구, 보행 경로)가 있는 환승: {evidenced}, 그중 계단 없음 확인: {stepFree}. 계단 여부가 아직 불명인 환승: {pairs}(역과 두 노선의 조합).",
+  gapsIntro: "데이터에 근거(엘리베이터, 출입구, 보행 경로)가 있는 환승: {evidenced}. 단차 없음 확인: {stepFree}(양쪽 역 출입구까지 {bothEnds}, 역 안 경로 {inStation}). 양쪽 모두 확인되지 않은 환승(한쪽만 확인된 것 포함): {pairs}(역과 두 노선의 조합).",
   gapsOrderLinks:
     "Project LINKS의 수송 밀도(하루 1km당 승객 수, 두 노선 중 작은 값) 순입니다. 위쪽 환승의 보행 공간 네트워크 데이터가 정비되면 가장 많은 승객에게 도움이 됩니다.",
   gapsOrderCount: "역마다 불명인 환승의 수 순입니다.",
@@ -633,15 +829,29 @@ const ko: Strings = {
   gapsNoLineValue: "{operator}: 노선별 값 없음",
   gapsNoWeight: "그 밖에 {n}개 조합은 두 노선 모두 LINKS 값이 없습니다.",
   gapsFull: "{n}개 중 상위 {top}개. 전체 목록(JSON):",
+  gapsExits: "각 사업자가 역 출입구 데이터를 공개하면 양쪽 끝까지 확인되는 환승 수:",
   gapNoStationData: "이 환승을 다루는 역 구내 데이터가 없음",
   gapNoStreetNetwork: "이 역 주변의 보행 공간 네트워크 데이터가 없음",
   gapNoExitData: "계단 없는 지상 보행 경로는 있으나, 두 역 모두 계단 없는 출입구가 있다는 데이터가 없음",
   gapStreetSteps: "데이터의 지상 보행 경로에 계단이 있음",
+  oneSideBadge: "보행로는 계단 없음, {station} 출입구는 미확인",
+  staffAskExit: "{station} 출구에 엘리베이터가 있는지 알려 주세요.",
+  reasonNoStationData: "역 구내 데이터 없음",
+  reasonNoBusStreet: "역과 버스 정류장 사이 보행로 데이터 없음",
+  nowCtaSuspended: "{lines} 운행이 중단되었습니다. 계단 없이 환승할 수 있는 우회 경로를 찾을 수 있습니다.",
+  nowCtaDelayed: "지금 운행이 중단된 노선은 없습니다. {lines}에 지연이 있습니다. 지연을 피해 계단 없이 환승할 수 있는 경로를 찾을 수 있습니다.",
+  nowCtaNone: "지금 운행이 중단된 노선은 없습니다. 계단 없이 환승할 수 있는 경로를 찾을 수 있습니다.",
+  moreLines: " 외 {n}개 노선",
+  routesHeading: "경로",
+  routeStepFree: "환승은 단차 없음",
+  stepFreeScope: "단차 판정은 환승만 대상입니다. 타는 역과 내리는 역의 출입구는 포함하지 않습니다.",
+  stationOnLine: "{operator} {line} {station}역",
+  stationName: "{station}역",
 };
 
 const vi: Strings = {
   tagline: "Khi tàu ở Tokyo ngừng chạy: lộ trình vòng với chỗ chuyển tàu không bậc thang, được kiểm chứng bằng dữ liệu mở",
-  nowCta: "Tuyến tàu bị dừng? Tìm lộ trình vòng đi được mà không cần bậc thang, kèm căn cứ thang máy hoặc đường đi bộ cho mỗi lần chuyển tàu.",
+  nowCta: "Tìm lộ trình vòng có chỗ đổi tàu không bậc thang, kèm căn cứ thang máy hoặc đường đi bộ cho mỗi lần đổi tàu.",
   nowCtaButton: "Tìm lộ trình không bậc thang →",
   navNow: "Hiện tại",
   navTrip: "Chuyến đi",
@@ -713,6 +923,7 @@ const vi: Strings = {
   escalator: "Thang cuốn",
   toilet: "Nhà vệ sinh cho người khuyết tật",
   stairsEv: "Cầu thang",
+  exitEv: "Lối vào không bậc",
   link: "Lối đi",
   other: "Tiện ích",
   stopsN: "{n} ga",
@@ -744,8 +955,7 @@ const vi: Strings = {
   footDisclaimer:
     "Không phải dịch vụ chính thức của công ty đường sắt nào hay của ODPT Center. Không bảo đảm dữ liệu chính xác và đầy đủ. Xin đừng liên hệ công ty đường sắt về nội dung ứng dụng này hiển thị.",
   gapsTitle: "Khoảng trống dữ liệu",
-  gapsIntro:
-    "Số lần đổi tàu có căn cứ trong dữ liệu (thang máy, lối ra hoặc đường đi bộ): {evidenced}, trong đó {stepFree} đã xác nhận không bậc thang. Số lần đổi tàu chưa rõ có bậc thang hay không: {pairs} (cặp gồm một ga và hai tuyến).",
+  gapsIntro: "Số lần đổi tàu có căn cứ trong dữ liệu (thang máy, lối ra hoặc đường đi bộ): {evidenced}. Đã xác nhận không bậc thang: {stepFree} ({bothEnds} đến lối ra ở cả hai ga, {inStation} bằng lối đi trong một ga). Số lần đổi tàu chưa xác nhận ở cả hai đầu, kể cả chỉ xác nhận một đầu: {pairs} (cặp gồm một ga và hai tuyến).",
   gapsOrderLinks:
     "Sắp xếp theo mật độ vận chuyển của Project LINKS (số hành khách mỗi ngày trên mỗi km, lấy giá trị nhỏ hơn của hai tuyến). Bổ sung dữ liệu mạng lưới đi bộ cho các hàng đầu sẽ giúp được nhiều hành khách nhất.",
   gapsOrderCount: "Sắp xếp theo số lần đổi tàu chưa rõ tại mỗi ga.",
@@ -756,15 +966,29 @@ const vi: Strings = {
   gapsNoLineValue: "{operator}: không có giá trị theo từng tuyến",
   gapsNoWeight: "Còn {n} cặp mà cả hai tuyến đều không có giá trị LINKS.",
   gapsFull: "{top} hàng đầu trong {n}. Danh sách đầy đủ (JSON):",
+  gapsExits: "Nếu từng nhà khai thác công bố dữ liệu lối ra của ga, số lần đổi tàu sẽ được xác nhận ở cả hai đầu:",
   gapNoStationData: "Không có dữ liệu bên trong ga cho lần đổi tàu này",
   gapNoStreetNetwork: "Không có dữ liệu mạng lưới đi bộ quanh các ga này",
   gapNoExitData: "Có đường đi bộ không bậc thang, nhưng không có dữ liệu về lối ra không bậc thang ở cả hai ga",
   gapStreetSteps: "Đường đi bộ trong dữ liệu có bậc thang",
+  oneSideBadge: "Đường đi bộ không bậc thang; lối ra của {station} chưa được xác nhận",
+  staffAskExit: "Xin cho tôi biết lối ra của {station} có thang máy không.",
+  reasonNoStationData: "Không có dữ liệu bên trong ga",
+  reasonNoBusStreet: "Không có dữ liệu đường đi bộ giữa ga và trạm xe buýt",
+  nowCtaSuspended: "{lines}: đang tạm ngừng chạy. Bạn có thể tìm lộ trình vòng có chỗ đổi tàu không bậc thang.",
+  nowCtaDelayed: "Hiện không có tuyến nào tạm ngừng chạy. {lines}: đang bị chậm. Bạn có thể tìm lộ trình tránh chỗ chậm, đổi tàu không bậc thang.",
+  nowCtaNone: "Hiện không có tuyến nào tạm ngừng chạy. Bạn có thể tìm lộ trình có chỗ đổi tàu không bậc thang.",
+  moreLines: " và {n} tuyến nữa",
+  routesHeading: "Lộ trình",
+  routeStepFree: "Đổi tàu không bậc thang",
+  stepFreeScope: "Việc kiểm tra không bậc thang chỉ áp dụng cho chỗ đổi tàu, không bao gồm lối vào của ga lên tàu và ga xuống tàu.",
+  stationOnLine: "ga {station} ({operator} {line})",
+  stationName: "ga {station}",
 };
 
 const th: Strings = {
   tagline: "เมื่อรถไฟในโตเกียวหยุดวิ่ง: เส้นทางอ้อมที่เปลี่ยนสายได้โดยไม่ต้องใช้บันได ตรวจสอบด้วยข้อมูลเปิด",
-  nowCta: "รถไฟหยุดวิ่งหรือไม่? ค้นหาเส้นทางอ้อมที่ไปได้โดยไม่ต้องใช้บันได พร้อมหลักฐานลิฟต์หรือทางเดินในทุกจุดเปลี่ยนสาย",
+  nowCta: "ค้นหาเส้นทางอ้อมที่เปลี่ยนสายได้โดยไม่ต้องใช้บันได พร้อมหลักฐานลิฟต์หรือทางเดินในทุกจุดเปลี่ยนสาย",
   nowCtaButton: "ค้นหาเส้นทางไร้บันได →",
   navNow: "ตอนนี้",
   navTrip: "การเดินทาง",
@@ -836,6 +1060,7 @@ const th: Strings = {
   escalator: "บันไดเลื่อน",
   toilet: "ห้องน้ำสำหรับผู้พิการ",
   stairsEv: "บันได",
+  exitEv: "ทางเข้าไม่มีขั้น",
   link: "ทางเดิน",
   other: "สิ่งอำนวยความสะดวก",
   stopsN: "{n} สถานี",
@@ -867,8 +1092,7 @@ const th: Strings = {
   footDisclaimer:
     "ไม่ใช่บริการทางการของบริษัทรถไฟใดหรือของ ODPT Center ไม่รับประกันความถูกต้องและครบถ้วนของข้อมูล โปรดอย่าติดต่อบริษัทรถไฟเกี่ยวกับสิ่งที่แอปนี้แสดง",
   gapsTitle: "ช่องว่างของข้อมูล",
-  gapsIntro:
-    "การเปลี่ยนสายที่มีหลักฐานในข้อมูล (ลิฟต์ ทางออก หรือทางเดิน): {evidenced} ในจำนวนนี้ยืนยันว่าไม่มีขั้นบันได {stepFree} การเปลี่ยนสายที่ยังไม่ทราบว่ามีขั้นบันไดหรือไม่: {pairs} (คู่ของสถานีกับสองสาย)",
+  gapsIntro: "การเปลี่ยนสายที่มีหลักฐานในข้อมูล (ลิฟต์ ทางออก หรือทางเดิน): {evidenced} ยืนยันว่าไม่มีขั้นบันได {stepFree} (ถึงทางออกของทั้งสองสถานี {bothEnds} ทางเดินภายในสถานี {inStation}) การเปลี่ยนสายที่ยังไม่ยืนยันทั้งสองฝั่ง รวมที่ยืนยันฝั่งเดียว: {pairs} (คู่ของสถานีกับสองสาย)",
   gapsOrderLinks:
     "เรียงตามความหนาแน่นการขนส่งของ Project LINKS (ผู้โดยสารต่อวันต่อกิโลเมตร ใช้ค่าที่น้อยกว่าของสองสาย) ข้อมูลเครือข่ายทางเดินสำหรับแถวบนสุดจะช่วยผู้เดินทางได้มากที่สุด",
   gapsOrderCount: "เรียงตามจำนวนการเปลี่ยนสายที่ไม่ทราบข้อมูลในแต่ละสถานี",
@@ -879,15 +1103,29 @@ const th: Strings = {
   gapsNoLineValue: "{operator}: ไม่มีค่ารายสาย",
   gapsNoWeight: "อีก {n} คู่ไม่มีค่า LINKS ทั้งสองสาย",
   gapsFull: "{top} อันดับแรกจาก {n} รายการทั้งหมด (JSON):",
+  gapsExits: "หากผู้ให้บริการแต่ละรายเปิดข้อมูลทางออกของสถานี จำนวนการเปลี่ยนสายที่จะยืนยันได้ทั้งสองฝั่ง:",
   gapNoStationData: "ไม่มีข้อมูลภายในสถานีสำหรับการเปลี่ยนสายนี้",
   gapNoStreetNetwork: "ไม่มีข้อมูลเครือข่ายทางเดินรอบสถานีเหล่านี้",
   gapNoExitData: "มีทางเดินบนถนนที่ไม่มีขั้นบันได แต่ไม่มีข้อมูลว่าทั้งสองสถานีมีทางออกที่ไม่มีขั้นบันได",
   gapStreetSteps: "ทางเดินบนถนนในข้อมูลมีขั้นบันได",
+  oneSideBadge: "ทางเดินไม่มีขั้นบันได แต่ยังไม่ยืนยันทางออกของ{station}",
+  staffAskExit: "กรุณาบอกว่าทางออกของ{station}มีลิฟต์หรือไม่",
+  reasonNoStationData: "ไม่มีข้อมูลภายในสถานี",
+  reasonNoBusStreet: "ไม่มีข้อมูลทางเดินระหว่างสถานีกับป้ายรถบัส",
+  nowCtaSuspended: "{lines} หยุดเดินรถ ค้นหาเส้นทางอ้อมที่เปลี่ยนสายได้โดยไม่ต้องใช้บันได",
+  nowCtaDelayed: "ขณะนี้ไม่มีสายที่หยุดเดินรถ {lines} ล่าช้า ค้นหาเส้นทางที่หลีกเลี่ยงความล่าช้าและเปลี่ยนสายได้โดยไม่ต้องใช้บันได",
+  nowCtaNone: "ขณะนี้ไม่มีสายที่หยุดเดินรถ ค้นหาเส้นทางที่เปลี่ยนสายได้โดยไม่ต้องใช้บันได",
+  moreLines: " และอีก {n} สาย",
+  routesHeading: "เส้นทาง",
+  routeStepFree: "เปลี่ยนสายไม่มีขั้นบันได",
+  stepFreeScope: "การตรวจว่าไม่มีขั้นบันไดครอบคลุมเฉพาะจุดเปลี่ยนสาย ไม่รวมทางเข้าออกของสถานีที่ขึ้นและลงรถ",
+  stationOnLine: "สถานี {station} ({operator} {line})",
+  stationName: "สถานี {station}",
 };
 
 const es: Strings = {
   tagline: "Cuando tu tren de Tokio se detiene: desvíos con transbordos sin escalones, verificados con datos abiertos",
-  nowCta: "¿Se detuvo una línea? Busca un desvío que puedas hacer sin escalones, con el ascensor o el camino a pie de cada transbordo.",
+  nowCta: "Busca un desvío con transbordos sin escalones, con el ascensor o el camino a pie de cada transbordo.",
   nowCtaButton: "Buscar un desvío sin escalones →",
   navNow: "Ahora",
   navTrip: "Mi viaje",
@@ -946,6 +1184,7 @@ const es: Strings = {
   escalator: "Escalera mecánica",
   toilet: "Baño accesible",
   stairsEv: "Escaleras",
+  exitEv: "Entrada sin escalones",
   staff: "Mostrar al personal",
   staffTitle: "Muestra esto al personal de la estación",
   copy: "Copiar texto",
@@ -990,8 +1229,7 @@ const es: Strings = {
   footDisclaimer:
     "No es un servicio oficial de ningún operador ferroviario ni del ODPT Center. No se garantiza que los datos sean exactos ni completos. No contacte a los operadores ferroviarios por lo que muestra esta aplicación.",
   gapsTitle: "Vacíos de datos",
-  gapsIntro:
-    "Transbordos con evidencia en los datos (ascensor, salida o ruta a pie): {evidenced}; de ellos, {stepFree} confirmados sin escalones. Transbordos cuyo acceso sin escalones aún se desconoce: {pairs} (pares de una estación y dos líneas).",
+  gapsIntro: "Transbordos con evidencia en los datos (ascensor, salida o ruta a pie): {evidenced}. Confirmados sin escalones: {stepFree} ({bothEnds} hasta las salidas de ambas estaciones, {inStation} por un camino dentro de una estación). Transbordos aún no verificados en ambos extremos, incluidos los verificados en uno: {pairs} (pares de una estación y dos líneas).",
   gapsOrderLinks:
     "Ordenados por la densidad de transporte de Project LINKS (pasajeros por día y km, la menor de las dos líneas). Los datos de red peatonal para las primeras filas ayudarían a más viajeros.",
   gapsOrderCount: "Ordenados por el número de transbordos desconocidos en cada estación.",
@@ -1002,10 +1240,24 @@ const es: Strings = {
   gapsNoLineValue: "{operator}: sin valor por línea",
   gapsNoWeight: "Otros {n} pares no tienen valor de LINKS para ninguna de las dos líneas.",
   gapsFull: "Primeros {top} de {n}. Lista completa (JSON):",
+  gapsExits: "Si cada operador publicara los datos de salidas de sus estaciones, transbordos que quedarían verificados en ambos extremos:",
   gapNoStationData: "No hay datos del interior de la estación para este transbordo",
   gapNoStreetNetwork: "No hay red peatonal alrededor de estas estaciones",
   gapNoExitData: "Hay un camino por la calle sin escalones, pero ningún dato muestra una salida sin escalones en ambas estaciones",
   gapStreetSteps: "El camino por la calle en los datos tiene escalones",
+  oneSideBadge: "El camino es sin escalones; la salida de {station} no está confirmada",
+  staffAskExit: "Por favor, dígame si la salida de {station} tiene ascensor.",
+  reasonNoStationData: "Sin datos del interior de la estación",
+  reasonNoBusStreet: "Sin datos del camino entre la estación y la parada de autobús",
+  nowCtaSuspended: "{lines}: servicio suspendido. Busca un desvío con transbordos sin escalones.",
+  nowCtaDelayed: "Ahora no hay ninguna línea suspendida. {lines}: con retraso. Busca una ruta que evite el retraso, con transbordos sin escalones.",
+  nowCtaNone: "Ahora no hay ninguna línea suspendida. Busca una ruta con transbordos sin escalones.",
+  moreLines: " y {n} líneas más",
+  routesHeading: "Rutas",
+  routeStepFree: "Transbordos sin escalones",
+  stepFreeScope: "La comprobación sin escalones solo abarca los transbordos; no incluye las entradas de las estaciones donde subes y bajas.",
+  stationOnLine: "estación {station} ({operator}, {line})",
+  stationName: "estación {station}",
 };
 
 /** Japanese for the staff card (standard Japanese, read by station staff). */
@@ -1019,10 +1271,12 @@ export const JA_STAFF = {
   delayed: "遅延",
   min: "{n}分",
   changeAt: "{station}で乗り換え",
+  staffAskExit: "{station}の出口にエレベーターがあるか教えてください。",
 };
 
 export const TABLES: Record<Lang, Strings> = {
   en,
+  ja,
   "zh-Hans": zhHans,
   "zh-Hant": zhHant,
   ko,
@@ -1044,12 +1298,20 @@ export function isLang(v: unknown): v is Lang {
   return typeof v === "string" && (LANGS as readonly string[]).includes(v);
 }
 
-/** First supported language from the browser's preferences. */
+/** Station names joined for the one-side badge ("大手町・後楽園"). */
+export function joinStations(names: readonly string[]): string {
+  return names.join("・");
+}
+
+/**
+ * First supported language from the browser's preferences. Japanese browsers get standard
+ * Japanese; やさしい日本語 is chosen in Settings, never by default.
+ */
 export function detectLang(preferred: readonly string[]): Lang {
   for (const p of preferred) {
     const l = p.toLowerCase();
     if (l.startsWith("zh")) return /hant|tw|hk|mo/.test(l) ? "zh-Hant" : "zh-Hans";
-    if (l.startsWith("ja")) return "ja-easy";
+    if (l.startsWith("ja")) return "ja";
     for (const code of ["ko", "vi", "th", "es", "en"] as const) if (l.startsWith(code)) return code;
   }
   return "en";

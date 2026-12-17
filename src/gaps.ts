@@ -10,7 +10,7 @@ export type GapReason =
   | "no-station-data"
   /** The stations are apart but no ほこナビ street network covers the walk between them. */
   | "no-street-network"
-  /** A step-free street walk exists, but no data shows a step-free exit at both stations. */
+  /** A step-free street walk exists, but one or both stations' own operators publish no step-free exit. */
   | "no-exit-data"
   /** The ほこナビ street network has a walk, but only with steps. */
   | "street-steps";
@@ -49,14 +49,31 @@ export interface GapCounts {
   transfers: number;
   /** Transfers with ほこナビ or station evidence attached. */
   evidenced: number;
-  /** Transfers proven step-free. */
+  /** Transfers with a step-free ほこナビ street walk (whatever the exits). */
+  streetStepFree: number;
+  /** Transfers proven step-free (bothEnds + inStation). */
   stepFree: number;
+  /** Step-free street walk and a step-free exit of each station's own operator at both ends. */
+  bothEnds: number;
+  /** Step-free path inside one station's data (GTFS-Pathways, or published transfer facilities). */
+  inStation: number;
+  /** Step-free street walk, exit proven at one end only. */
+  oneSide: number;
   /** Directional transfers whose step-free verdict is unknown. */
   unknown: number;
-  /** The same, as station + railway pairs (rows of the table). */
+  /** Station + railway pairs not proven step-free, unknown or one-side (rows of the table). */
   unknownPairs: number;
   /** Rows with a LINKS weight. */
   weightedPairs: number;
+}
+
+/** Transfers held back only by one operator's missing exit data. */
+export interface ExitGap {
+  operator: string;
+  /** Transfers that would become step-free at both ends if this operator's exit data showed a step-free exit. */
+  unlock: number;
+  /** Transfers with a step-free street walk where this operator's station exit is not in the data. */
+  involved: number;
 }
 
 export interface GapsFile {
@@ -64,6 +81,8 @@ export interface GapsFile {
   builtAt: string;
   links: LinksInfo;
   counts: GapCounts;
+  /** By operator, most transfers unlocked first. */
+  exitGaps: ExitGap[];
   /** Ordered by weight (desc), rows without weight last; ties by groupGaps, then id. */
   items: GapItem[];
 }

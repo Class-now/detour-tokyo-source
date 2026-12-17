@@ -7,8 +7,8 @@ import type { ExplainResult, StatusTranslation } from "../explain";
 import type { Profile, Route, RouteResult, TransferStep, Leg } from "../route";
 import type { StationMatch } from "../search";
 import type { Evidence, StepFree } from "../network";
-import { LANGS, LANG_NAMES, LANG_TAGS, detectLang, isLang, t, type Key, type Lang } from "./i18n";
-import { Names, STATE_ICONS, avoidLabels, pickName, stopsLabel, staffCard, staffCardText, tokyoDateTime, tokyoTime, transfersLabel, type State } from "./format";
+import { LANGS, LANG_NAMES, LANG_TAGS, detectLang, isLang, joinStations, t, type Key, type Lang } from "./i18n";
+import { Names, STATE_ICONS, avoidLabels, linesList, pickName, routeVerdict, stationOnLine, stopsLabel, staffCard, staffCardText, tokyoDateTime, tokyoTime, transfersLabel, unconfirmedStations, type State } from "./format";
 import { LINKS_CREDIT, LINKS_PACKAGE_URL, orderByCount, orderByWeight, type GapItem, type GapReason, type GapsFile } from "../gaps";
 
 // ---------- state ----------
@@ -127,11 +127,45 @@ function stateBadge(state: State): HTMLElement {
   return h("span", { class: `badge state-${state}` }, h("span", { "aria-hidden": "true", class: "icon" }, STATE_ICONS[state]), " ", L(state));
 }
 
-const ACCESS_ICONS: Record<StepFree, string> = { "step-free": "♿", stairs: "⚠", unknown: "?" };
-const ACCESS_KEYS: Record<StepFree, Key> = { "step-free": "stepFree", stairs: "stairs", unknown: "unknownAccess" };
+const ACCESS_ICONS: Record<StepFree, string> = { "step-free": "♿", "one-side": "◐", stairs: "⚠", unknown: "?" };
+const ACCESS_KEYS: Record<StepFree, Key> = { "step-free": "stepFree", "one-side": "oneSideBadge", stairs: "stairs", unknown: "unknownAccess" };
 
-function accessBadge(v: StepFree): HTMLElement {
-  return h("span", { class: `badge access-${v}` }, h("span", { "aria-hidden": "true", class: "icon" }, ACCESS_ICONS[v]), " ", L(ACCESS_KEYS[v]));
+/** Verdict badge. "one-side" names the stations whose exit is unconfirmed, with operator and line (池袋 of JR or of 東武). */
+function accessBadge(v: StepFree, unconfirmed: readonly string[] = [], key?: Key): HTMLElement {
+  const known = (ACCESS_KEYS as Record<string, Key | undefined>)[v] ? v : "unknown";
+  let label: string;
+  if (known === "one-side") {
+    const stations = unconfirmed.map((id) => (names ? stationOnLine(id, names, settings.lang) : id));
+    label = stations.length > 0 ? L("oneSideBadge", { station: joinStations(stations) }) : L("unknownAccess");
+  } else {
+    label = L(key ?? ACCESS_KEYS[known]);
+  }
+  return h("span", { class: `badge access-${known}` }, h("span", { "aria-hidden": "true", class: "icon" }, ACCESS_ICONS[known]), " ", label);
+}
+
+/**
+ * A route's verdict covers its transfers only: "乗換えは段差なし" when every transfer is proven, and no
+ * verdict at all for a through ride (the boarding and alighting stations are not checked).
+ */
+function routeBadge(route: Route): HTMLElement | null {
+  const v = routeVerdict(route);
+  return v ? accessBadge(v.stepFree, unconfirmedStations(route.transfers), v.key) : null;
+}
+
+/** Why a transfer is not confirmed step-free, when the route says so. */
+const ACCESS_REASON_KEYS: Record<string, Key> = {
+  "no-station-data": "reasonNoStationData",
+  "no-bus-street": "reasonNoBusStreet",
+  "no-street-network": "gapNoStreetNetwork",
+  "no-exit-data": "gapNoExitData",
+  "street-steps": "gapStreetSteps",
+};
+
+function accessReason(tr: TransferStep): HTMLElement | null {
+  const reason = (tr as { reason?: unknown }).reason;
+  if (tr.stepFree === "step-free" || typeof reason !== "string") return null;
+  const key = ACCESS_REASON_KEYS[reason];
+  return key ? h("p", { class: "access-reason" }, L(key)) : null;
 }
 
 function lineChip(railwayId: string): HTMLElement {
@@ -222,10 +256,31 @@ function statusCard(s: TrainStatus, tr: StatusTranslation | undefined): HTMLElem
   );
 }
 
+/** Lines in a state, by name (operator-wide notices by operator), without repeats. */
+function linesIn(state: State): string[] {
+  const out: string[] = [];
+  for (const s of status?.items ?? []) {
+    if (s.state !== state) continue;
+    const name = s.railway ? (names?.line(s.railway, settings.lang) ?? s.railway) : (names?.operator(s.operator, settings.lang) ?? s.operator);
+    if (!out.includes(name)) out.push(name);
+  }
+  return out;
+}
+
+/** The invitation above the board: which lines are suspended (or only delayed), stated from the status. */
+function nowCtaText(): string {
+  if (!status || statusError) return L("nowCta");
+  const suspended = linesIn("suspended");
+  if (suspended.length > 0) return L("nowCtaSuspended", { lines: linesList(suspended, settings.lang) });
+  const delayed = linesIn("delayed");
+  if (delayed.length > 0) return L("nowCtaDelayed", { lines: linesList(delayed, settings.lang) });
+  return L("nowCtaNone");
+}
+
 function renderNow(root: HTMLElement): void {
   add(root, h("h2", { tabindex: "-1" }, L("navNow")));
-  // The first action, before the board: find a step-free detour (the trip view).
-  add(root, h("div", { class: "now-cta" }, h("p", {}, L("nowCta")), h("a", { class: "cta", href: "#trip" }, L("nowCtaButton"))));
+  // The first action, before the board: find a step-free detour (the trip view), said from the live status.
+  add(root, h("div", { class: "now-cta" }, h("p", {}, nowCtaText()), h("a", { class: "cta", href: "#trip" }, L("nowCtaButton"))));
   if (!status) {
     add(root, h("p", { role: "status" }, statusError ? L("error") : L("loading")));
     return;
@@ -435,8 +490,17 @@ async function searchRoutes(): Promise<void> {
   document.getElementById("results-h")?.focus();
 }
 
-function evidenceText(e: Evidence): string {
+function evidenceText(e: Evidence, owner?: string): string {
   const kind: Record<Evidence["kind"], Key> = { elevator: "elevator", escalator: "escalator", toilet: "toilet", stairs: "stairsEv", link: "link", other: "other" };
+  // A station's own data on a step-free entrance (written as "<station> 段差なしの出入口 <entrances>").
+  // The operator goes first so 池袋 of JR and 池袋 of 東武 are not confused.
+  const exit = e.place?.match(/^(.*?) 段差なしの出入口 (.*)$/);
+  if (exit) {
+    const railway = owner ? names?.railwayOf(owner) : undefined;
+    const op = railway ? names?.operatorOf(railway) : undefined;
+    const opName = op ? `${names!.operator(op, settings.lang)} ` : "";
+    return `${L("exitEv")}: ${opName}${exit[1]} ${exit[2]}`;
+  }
   return `${L(kind[e.kind] ?? "other")}${e.place ? `: ${e.place}` : ""}`;
 }
 
@@ -465,8 +529,22 @@ function legItem(leg: Leg): HTMLElement {
   );
 }
 
+/**
+ * Which station each step-free-entrance evidence belongs to. The data lists them in transfer order
+ * (from, then to) and only for stations whose exit is proven, i.e. not the unconfirmed one.
+ */
+function exitOwners(tr: TransferStep): (string | undefined)[] {
+  const isExit = (e: Evidence) => / 段差なしの出入口 /.test(e.place ?? "");
+  if (tr.street) return tr.evidence.map(() => undefined);
+  const proven = [tr.from, tr.to].filter((id) => !(tr.unconfirmed ?? []).includes(id));
+  const exits = tr.evidence.filter(isExit).length;
+  let i = 0;
+  return tr.evidence.map((e) => (isExit(e) && exits === proven.length ? proven[i++] : undefined));
+}
+
 function transferItem(tr: TransferStep): HTMLElement {
   const at = names?.station(tr.at, settings.lang) ?? tr.at;
+  const owners = exitOwners(tr);
   return h(
     "li",
     { class: `transfer access-${tr.stepFree}` },
@@ -475,8 +553,9 @@ function transferItem(tr: TransferStep): HTMLElement {
       "div",
       {},
       h("p", {}, L(tr.street ? "streetAt" : "changeAt", { station: at }), ` · ${L("min", { n: tr.minutes })}`, tr.estimated ? ` (${L("estimate")})` : ""),
-      accessBadge(tr.stepFree),
-      tr.evidence.length > 0 ? h("ul", { class: "evidence" }, ...tr.evidence.map((e) => h("li", { lang: /[぀-ヿ一-鿿]/.test(e.place ?? "") ? "ja" : undefined }, evidenceText(e)))) : null,
+      accessBadge(tr.stepFree, unconfirmedStations([tr])),
+      accessReason(tr),
+      tr.evidence.length > 0 ? h("ul", { class: "evidence" }, ...tr.evidence.map((e, k) => h("li", { lang: /[぀-ヿ一-鿿]/.test(e.place ?? "") ? "ja" : undefined }, evidenceText(e, owners[k])))) : null,
     ),
   );
 }
@@ -495,6 +574,7 @@ function routeSteps(route: Route): HTMLElement {
 function routeCard(route: Route, i: number, result: RouteResult): HTMLElement {
   const exp = routeExplanations.get(i);
   const avoid = names ? avoidLabels(route, names, settings.lang) : [];
+  const badge = routeBadge(route);
   return h(
     "li",
     { class: "route-card", "data-stepfree": route.stepFree },
@@ -502,7 +582,7 @@ function routeCard(route: Route, i: number, result: RouteResult): HTMLElement {
       "div",
       { class: "route-head" },
       h("h4", {}, L("routeN", { n: i + 1 }), " · ", L("min", { n: route.totalMinutes }), h("span", { class: "muted" }, ` (${L("estimate")})`)),
-      h("p", {}, transfersLabel(route.transferCount, settings.lang), " · ", accessBadge(route.stepFree)),
+      h("p", {}, transfersLabel(route.transferCount, settings.lang), badge ? " · " : null, badge),
       ...avoid.map((text) => h("p", { class: "avoids" }, h("span", { "aria-hidden": "true" }, "✓ "), text)),
     ),
     routeSteps(route),
@@ -551,8 +631,8 @@ function openStaff(route: Route | undefined, result: RouteResult): void {
   const dialog = h(
     "dialog",
     { class: "staff", "aria-labelledby": "staff-h" },
-    h("h2", { id: "staff-h" }, L("staffTitle"), h("span", { lang: "ja" }, " / 駅係員の方へ")),
-    h("div", { class: "card-user", lang: LANG_TAGS[settings.lang] }, ...card.user.map((l) => h("p", {}, l))),
+    h("h2", { id: "staff-h" }, L("staffTitle"), settings.lang === "ja" ? null : h("span", { lang: "ja" }, " / 駅係員の方へ")),
+    card.user.length > 0 ? h("div", { class: "card-user", lang: LANG_TAGS[settings.lang] }, ...card.user.map((l) => h("p", {}, l))) : null,
     h("div", { class: "card-ja", lang: "ja" }, ...card.ja.map((l) => h("p", {}, l))),
     h("div", { class: "actions" }, copyBtn, h("button", { type: "button", class: "primary", onclick: () => dialog.close() }, L("close"))),
   );
@@ -587,7 +667,8 @@ function renderResults(): HTMLElement | null {
       ),
     );
   }
-  add(section, h("h3", {}, L("alternatives")));
+  // "迂回ルート" only when the usual route is hit; otherwise these are just routes.
+  add(section, h("h3", {}, L(r.affected ? "alternatives" : "routesHeading")));
   if (r.routes.length === 0) {
     const wheelchairHidden = r.profile === "wheelchair" && !trip.showAll;
     add(section, h("p", { class: "no-routes" }, wheelchairHidden ? L("noStepFree") : L("noRoutes")));
@@ -610,6 +691,7 @@ function renderResults(): HTMLElement | null {
   } else {
     add(section, h("ol", { class: "route-list" }, ...r.routes.map((route, i) => routeCard(route, i, r))));
   }
+  add(section, h("p", { class: "hint scope" }, L("stepFreeScope")));
   return section;
 }
 
@@ -750,6 +832,7 @@ function renderAbout(root: HTMLElement): void {
   add(root,
     h("h2", { tabindex: "-1" }, L("aboutTitle")),
     h("p", {}, L("aboutWhat")),
+    h("p", {}, L("stepFreeScope")),
     h("p", { class: "notice" }, L("aboutNotOfficial")),
     h("p", {}, L("aboutAi")),
     h("h3", {}, L("aboutContact")),
@@ -767,7 +850,7 @@ function renderAbout(root: HTMLElement): void {
       "ul",
       { class: "credits" },
       h("li", {}, "Data: 公共交通オープンデータセンター / ODPT (", h("a", { href: "https://www.odpt.org/" }, "odpt.org"), ") — train information, stations, railways, timetables."),
-      h("li", { lang: "ja" }, "このアプリは、以下の著作物を改変して利用しています。東京都交通局、東京都交通局 運行情報・駅情報・時刻表・バス関連情報、クリエイティブ・コモンズ・ライセンス 表示4.0国際（", h("a", { href: "https://creativecommons.org/licenses/by/4.0/deed.ja" }, "https://creativecommons.org/licenses/by/4.0/deed.ja"), "）"),
+      h("li", { lang: "ja" }, "このアプリは、以下の著作物を改変して利用しています。東京都交通局、運行情報・駅情報・時刻表・バス関連情報、クリエイティブ・コモンズ・ライセンス 表示4.0国際（", h("a", { href: "https://creativecommons.org/licenses/by/4.0/deed.ja" }, "https://creativecommons.org/licenses/by/4.0/deed.ja"), "）"),
       h("li", {}, "東京地下鉄株式会社（東京メトロ） — 公共交通オープンデータ基本ライセンス"),
       h("li", { lang: "ja" }, "出典：歩行空間ナビゲーションデータプラットフォームオープンデータサイト（", h("a", { href: "https://ckan.hokonavi.go.jp/" }, "https://ckan.hokonavi.go.jp/"), "）を Detour Tokyo が加工して作成（都営大江戸線の駅と駅周辺の歩行空間ネットワークデータ）"),
       h("li", { lang: "ja" }, "JR東日本 駅構内ネットワークデータ（歩行空間ネットワークデータの仕様、公共交通オープンデータチャレンジ限定ライセンス）を Detour Tokyo が加工して作成（駅のエレベーターが結ぶ階）"),
@@ -841,7 +924,13 @@ function renderGaps(): HTMLElement {
   const rows = ordered.slice(0, GAPS_TOP);
   add(
     section,
-    h("p", {}, L("gapsIntro", { evidenced: fmt.format(g.counts.evidenced), stepFree: fmt.format(g.counts.stepFree), pairs: fmt.format(g.counts.unknownPairs) })),
+    h("p", {}, L("gapsIntro", {
+        evidenced: fmt.format(g.counts.evidenced),
+        stepFree: fmt.format(g.counts.stepFree),
+        bothEnds: fmt.format(g.counts.bothEnds),
+        inStation: fmt.format(g.counts.inStation),
+        pairs: fmt.format(g.counts.unknownPairs),
+      })),
     h("p", { class: "hint" }, L(weighted ? "gapsOrderLinks" : "gapsOrderCount")),
     h(
       "div",
@@ -881,6 +970,14 @@ function renderGaps(): HTMLElement {
     ),
     weighted && g.counts.unknownPairs > g.counts.weightedPairs
       ? h("p", { class: "hint" }, L("gapsNoWeight", { n: fmt.format(g.counts.unknownPairs - g.counts.weightedPairs) }))
+      : null,
+    (g.exitGaps ?? []).some((x) => x.unlock > 0)
+      ? h(
+          "div",
+          { class: "gaps-exits" },
+          h("p", {}, L("gapsExits")),
+          h("ul", {}, ...(g.exitGaps ?? []).filter((x) => x.unlock > 0).map((x) => h("li", {}, `${names?.operator(x.operator, settings.lang) ?? x.operator}: ${fmt.format(x.unlock)}`))),
+        )
       : null,
     h("p", { class: "hint" }, L("gapsFull", { top: rows.length, n: fmt.format(g.items.length) }), " ", h("a", { href: "/api/gaps" }, "/api/gaps")),
     weighted ? h("p", { class: "hint", lang: "ja" }, LINKS_CREDIT) : null,

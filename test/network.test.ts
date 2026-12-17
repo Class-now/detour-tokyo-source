@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fixtureNetwork } from "../src/fixtures";
-import { analysePathways, buildBus, type TransferEdge, type RideEdge } from "../src/network";
+import { analysePathways, buildBus, buildNetwork, type TransferEdge, type RideEdge } from "../src/network";
+import type { WalkNetwork } from "../src/hokonavi";
 import { gtfsMinutes, parseCsv, readGtfs, unzip } from "../src/gtfs";
 import { stationsData, graphData } from "../src/data";
 
@@ -113,13 +114,117 @@ describe("GTFS-Pathways", () => {
 
   it("find entrances with a step-free path to the platform", () => {
     expect(analysePathways(stops, pathways)).toEqual([
-      { name: "新宿西口", codes: ["E-01"], elevators: 1, stepFreeEntrances: ["D1"], entrances: 2 },
+      { name: "新宿西口", codes: ["E-01"], elevators: 1, stepFreeEntrances: ["D1"], entrances: 2, exitsByCode: { "E-01": ["D1"] }, stepFreePairs: [] },
     ]);
   });
 
   it("respect one-way pathways", () => {
     const oneWay = pathways.map((p) => (p.pathway_id === "L1" ? { ...p, is_bidirectional: "0" } : p));
     expect(analysePathways(stops, oneWay)[0]!.stepFreeEntrances).toEqual([]);
+    expect(analysePathways(stops, oneWay)[0]!.exitsByCode).toEqual({});
+  });
+
+  it("give step-free exits per platform code and step-free platform pairs", () => {
+    // A second line's platform SP2 (E-02) joins the concourse only by stairs; SP3 (E-03) by a walkway.
+    const more = parseCsv(
+      ["stop_id,stop_code,stop_name,location_type,parent_station", "SP2,E-02,新宿西口,0,S", "SP3,E-03,新宿西口,0,S"].join("\n"),
+    );
+    const extra = parseCsv(["pathway_id,from_stop_id,to_stop_id,pathway_mode,is_bidirectional", "L4,N1,SP2,2,1", "L5,N1,SP3,1,1"].join("\n"));
+    const [st] = analysePathways([...stops, ...more], [...pathways, ...extra], "都営");
+    expect(st!.publisher).toBe("都営");
+    expect(st!.exitsByCode).toEqual({ "E-01": ["D1"], "E-03": ["D1"] });
+    expect(st!.stepFreePairs).toEqual([["E-01", "E-03"]]);
+  });
+
+  it("reach platforms through the boarding areas under them (JR East links only those)", () => {
+    const more = parseCsv(["stop_id,stop_code,stop_name,location_type,parent_station", "SP4,E-04,新宿西口,0,S", "SB4,,,4,SP4"].join("\n"));
+    const extra = parseCsv(["pathway_id,from_stop_id,to_stop_id,pathway_mode,is_bidirectional", "L6,N1,SB4,1,1"].join("\n"));
+    const [st] = analysePathways([...stops, ...more], [...pathways, ...extra]);
+    expect(st!.exitsByCode).toEqual({ "E-01": ["D1"], "E-04": ["D1"] });
+    expect(st!.stepFreePairs).toEqual([["E-01", "E-04"]]);
+  });
+});
+
+describe("transfer verdicts by what each station's own data proves", () => {
+  // Group "Foo": operator X has lines X1 (code X01) and X2 (code X02, 100 m north); operator Y has line Y1 (code Y01, 150 m east).
+  const op = (id: string) => ({ id, title: { en: id } });
+  const rw = (id: string, operator: string, station: string) => ({ id, operator, title: { en: id }, stationOrder: [{ station, index: 1 }] });
+  const st = (id: string, operator: string, railway: string, code: string, lat: number, lon: number) => ({
+    id,
+    operator,
+    railway,
+    code,
+    title: { ja: "Foo", en: "Foo" },
+    lat,
+    lon,
+    connectingRailways: [],
+    connectingStations: [],
+  });
+  const x1 = st("X.X1.Foo", "X", "X1", "X01", 35, 139);
+  const x2 = st("X.X2.Foo", "X", "X2", "X02", 35.0009, 139);
+  const y1 = st("Y.Y1.Foo", "Y", "Y1", "Y01", 35, 139.00165);
+  // A street network with step-free walks between all three points.
+  const node = (id: string, lat: number, lon: number) => [id, { id, lat, lon, floor: 0, inOut: 1 }] as const;
+  const walk: WalkNetwork = {
+    name: "test streets",
+    nodes: new Map([node("nx1", 35, 139), node("nx2", 35.0009, 139), node("ny1", 35, 139.00165)]),
+    links: [
+      { id: "l1", from: "nx1", to: "ny1", meters: 150, oneWay: false, routeType: 1 },
+      { id: "l2", from: "nx1", to: "nx2", meters: 100, oneWay: false, routeType: 1 },
+    ],
+  };
+  const pathway = (codes: string[], exits: Record<string, string[]>, pairs: [string, string][] = []) => ({
+    name: "Foo",
+    codes,
+    elevators: 1,
+    stepFreeEntrances: Object.values(exits).flat(),
+    entrances: 2,
+    publisher: "test",
+    exitsByCode: exits,
+    stepFreePairs: pairs,
+  });
+  const build = (pathways: ReturnType<typeof pathway>[]) =>
+    buildNetwork({
+      source: "fixtures",
+      builtAt: "t",
+      operators: [op("X"), op("Y")],
+      railways: [rw("X1", "X", x1.id), rw("X2", "X", x2.id), rw("Y1", "Y", y1.id)],
+      stations: [x1, x2, y1],
+      pathways,
+      walkNetworks: [walk],
+    });
+  const edge = (n: ReturnType<typeof build>, from: string, to: string) => n.graph.edges.find((e): e is TransferEdge => e.kind === "transfer" && e.from === from && e.to === to)!;
+
+  it("one exit proven: one-side, naming the station whose exit is not in the data", () => {
+    const n = build([pathway(["X01", "X02"], { X01: ["A1"] })]);
+    const t = edge(n, x1.id, y1.id);
+    expect(t).toMatchObject({ stepFree: "one-side", unconfirmed: [y1.id], reason: "no-exit-data" });
+    expect(t.evidence[0]).toMatchObject({ kind: "link", source: "ほこナビ" });
+    expect(t.evidence.some((e) => e.place?.includes("A1"))).toBe(true);
+    expect(n.facilities.exits[x1.id]).toEqual({ stepFree: true, entrances: ["A1"], source: "GTFS-Pathways（test）" });
+    expect(n.facilities.exits[y1.id]).toBeUndefined();
+  });
+
+  it("both exits proven: step-free at both ends", () => {
+    const n = build([pathway(["X01", "X02"], { X01: ["A1"] }), { ...pathway(["Y01"], { Y01: ["B2"] }), name: "Foo Y" }]);
+    expect(edge(n, y1.id, x1.id)).toMatchObject({ stepFree: "step-free", basis: "both-ends" });
+    expect(edge(n, y1.id, x1.id).unconfirmed).toBeUndefined();
+  });
+
+  it("no exit proven: unknown even with a step-free street walk", () => {
+    const n = build([]);
+    expect(edge(n, x1.id, y1.id)).toMatchObject({ stepFree: "unknown", unconfirmed: [x1.id, y1.id], reason: "no-exit-data" });
+  });
+
+  it("never uses the street for a change between two lines of one operator", () => {
+    const n = build([pathway(["X01", "X02"], { X01: ["A1"], X02: ["A2"] })]);
+    const t = edge(n, x1.id, x2.id);
+    expect(t).toMatchObject({ stepFree: "unknown", reason: "no-station-data" });
+    expect(t.evidence).toEqual([]);
+    // Proven only by a path between the two platforms inside the station data.
+    const inside = edge(build([pathway(["X01", "X02"], { X01: ["A1"] }, [["X01", "X02"]])]), x2.id, x1.id);
+    expect(inside).toMatchObject({ stepFree: "step-free", basis: "in-station" });
+    expect(inside.evidence[0]!.source).toBe("GTFS-Pathways（test）");
   });
 });
 

@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 // Headless walkthrough of the PUBLIC site with live ODPT data, Japanese + English captions burned in.
-//   node scripts/record-demo-live.mjs [base URL] [out dir] [--from1=tokyo --to1=musashi-kosugi]
+//   node scripts/record-demo-live.mjs [base URL] [out dir] [--from1=ikebukuro --to1=higashi-shinjuku] [--from2=wakoshi --to2=shinjuku-sanchome]
 // Defaults: base https://detour-tokyo.shotaro-takakura.workers.dev, out dir docs/demo.
 // Writes <out dir>/detour-tokyo-live.webm (1280x720, no audio). The trip is chosen on the day so that its usual route
 // crosses a stopped or delayed line and the wheelchair detours have transfers with step-free evidence (check /api/route first).
-// Order: the ほこナビ result, Now board, wheelchair detours with evidence, staff card, languages, data gaps (LINKS), footer.
+// from1/to1: a trip whose usual route rides the delayed or stopped line, with a transfer verified at both ends (the evidence scene).
+// from2/to2: a trip with a transfer whose one exit is not in the data (the one-side mark and the staff card's question).
+// Order: the ほこナビ result, the status board, wheelchair detours with evidence, the scope line, one-side and staff card,
+// languages, data gaps (LINKS), footer.
 
 import { mkdir, readdir, rename, rm } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -154,32 +157,55 @@ async function walkthrough(page) {
     [
       ["Detour Tokyo", 54, 800],
       ["電車が止まったとき、段差なしで別の路線へ", 34, 700],
-      ["ほこナビの歩行空間ネットワークで、乗換え578本に道のりの根拠。うち436本は出口まで段差なし", 24, 600],
-      ["578 transfers backed by MLIT ほこナビ walking data; 436 step-free to both exits", 21, 500],
+      ["ほこナビの歩行空間ネットワークで、東京とその周辺の22か所の乗換え456本に段差なしの道", 24, 600],
+      ["うち新宿のJR⇔大江戸線の新宿駅・新宿西口駅の20本は、両端の駅の出入口まで確認", 24, 600],
+      ["A step-free walk for 456 transfers at 22 interchanges in and around Tokyo (MLIT ほこナビ); 20 at Shinjuku verified to the exits at both ends", 20, 500],
     ],
     6500,
   );
-  await caption(page, `「いま」：止まった・遅れている路線が先頭に（${DATE_JA}、10事業者の運行情報）`, `Now: stopped and delayed lines first (${DATE_EN}, status from 10 operators)`, 4500);
+  await caption(page, `「運行状況」：止まった・遅れている路線が先頭に（${DATE_JA}、10事業者の運行情報）`, `Now: stopped and delayed lines first (${DATE_EN}, status from 10 operators)`, 4500);
   await page.getByRole("link", { name: /step-free detour/i }).click();
   await page.locator("#from-input").waitFor();
-  await caption(page, "ボタンひとつで「旅程」へ。駅はローマ字・かな・漢字・駅番号で探せます", "One tap to My trip. Stations by romaji, kana, kanji or code", 2500);
-  await typeStation(page, "from", opt("from1", "tokyo"));
-  await typeStation(page, "to", opt("to1", "musashi-kosugi"));
+  await caption(page, "ボタンひとつで「ルート検索」へ。駅はローマ字・かな・漢字・駅番号で探せます", "One tap to My trip. Stations by romaji, kana, kanji or code", 2500);
+  await typeStation(page, "from", opt("from1", "ikebukuro"));
+  await typeStation(page, "to", opt("to1", "higashi-shinjuku"));
   await findRoutes(page, "wheelchair");
-  await caption(page, "車いすの設定：乗換えの段差を確かめた迂回だけを最大3本出します", "Wheelchair: up to 3 detours, every transfer checked for steps", 5000);
-  const ev = page.locator(".route-list .route-card .evidence").first();
+  await caption(page, "車いすの設定：遅れている路線を避ける経路を先に出し、乗換えごとに確かめた範囲を印で出します", "Wheelchair: routes that avoid the delayed line come first, each transfer marked by how far it was verified", 5000);
+  // The evidence scene: a transfer verified at both ends, JR ⇔ Oedo Line at Shinjuku.
+  const ev = page.locator(".route-list .transfer.access-step-free .evidence").first();
   if ((await ev.count()) > 0) {
     await ev.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "smooth" }));
     await page.waitForTimeout(1200);
-    const text = (await ev.innerText()).split("\n")[0].replace(/^[^:：]+[:：]\s*/, "");
-    await caption(page, `乗換えの根拠「${text}」：ほこナビの歩行空間ネットワーク（国土交通省）`, "Evidence for the transfer, from the ほこナビ walking-space network (MLIT)", 5500);
-    await caption(page, "階段・エスカレーター・5cmを超える段差・急な坂を避けた道のりです", "The walk avoids stairs, escalators, steps over 5 cm and steep slopes", 4000);
+    await caption(page, "新宿のJR⇔大江戸線の新宿駅：ほこナビの段差なしの道と、両端の駅の段差なしの出入口", "Shinjuku, JR ⇔ Oedo Line: the step-free walk (ほこナビ) and a step-free exit at each station", 5500);
+    await caption(page, "JR側はJR東日本のGTFS-Pathway、大江戸線側はほこナビの駅構内ネットワーク。両方そろったときだけ「段差なし」", "JR East's GTFS-Pathway and the ほこナビ Oedo station network; only with both is it called step-free", 5000);
   }
-  await page.locator(".route-list .route-card").first().getByRole("button", { name: "Show to staff" }).click();
-  await page.locator("dialog.staff").waitFor();
-  await caption(page, "駅員に見せるカード：利用者の言語と日本語を並べて表示", "Show to staff: the user's language and Japanese side by side", 4500);
-  await page.locator("dialog.staff").getByRole("button", { name: "Close" }).click();
-  await page.waitForTimeout(400);
+  const scope = page.locator(".results .scope").first();
+  if ((await scope.count()) > 0) {
+    await scope.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "smooth" }));
+    await page.waitForTimeout(1000);
+    await caption(page, "段差の判定は乗換えが対象。乗換えのない経路には印を付けません", "Only transfers are checked; a route without a transfer gets no step-free mark", 4500);
+  }
+  await page.locator("#from-input").evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await typeStation(page, "from", opt("from2", "wakoshi"));
+  await typeStation(page, "to", opt("to2", "shinjuku-sanchome"));
+  await findRoutes(page, "wheelchair");
+  const oneSide = page.locator(".route-list .transfer.access-one-side").first();
+  if ((await oneSide.count()) > 0) {
+    await oneSide.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "smooth" }));
+    await page.waitForTimeout(1200);
+    await caption(page, "片方の駅の出口がデータに無いときは「道は段差なし・東武鉄道 東上線の池袋駅の出口は未確認」のように分けて出します", "If one station's exit is not in the data: \"walk step-free, exit not confirmed\", naming the operator and line", 5000);
+    await oneSide.locator("xpath=ancestor::*[contains(@class,'route-card')][1]").getByRole("button", { name: "Show to staff" }).click();
+    await page.locator("dialog.staff").waitFor();
+    await caption(page, "駅員に見せるカード：利用者の言語と日本語を並べ、未確認の出口は尋ねる一文を添えます", "Show to staff: the user's language and Japanese, with a question about the unconfirmed exit", 5000);
+    await page.locator("dialog.staff").getByRole("button", { name: "Close" }).click();
+    await page.waitForTimeout(400);
+  } else {
+    await page.locator(".route-list .route-card").first().getByRole("button", { name: "Show to staff" }).click();
+    await page.locator("dialog.staff").waitFor();
+    await caption(page, "駅員に見せるカード：利用者の言語と日本語を並べて表示", "Show to staff: the user's language and Japanese side by side", 4500);
+    await page.locator("dialog.staff").getByRole("button", { name: "Close" }).click();
+    await page.waitForTimeout(400);
+  }
 
   const en = await page.goto(`${base}/#now`).then(() => page.locator(".situation p").first().innerText().catch(() => ""));
   await setLang(page, "zh-Hans");
@@ -196,7 +222,7 @@ async function walkthrough(page) {
   await page.locator(".gaps-table").waitFor({ timeout: 30000 });
   await page.locator(".gaps").evaluate((el) => el.scrollIntoView({ block: "start", behavior: "smooth" }));
   await page.waitForTimeout(1200);
-  await caption(page, "「データの空白」：段差を確かめられない乗換え508組を、Project LINKSの輸送密度で並べます", "Data gaps: 508 unverified transfers, ordered by Project LINKS transport density", 5500);
+  await caption(page, "「データの空白」：両端まで段差なしと確かめられない乗換え666組を、Project LINKSの輸送密度で並べます", "Data gaps: 666 transfer pairs not verified at both ends, ordered by Project LINKS transport density", 5500);
   await caption(page, "次に歩行空間データを整えると多くの人に効く乗換えの一覧。迂回の順位には使いません", "Where new walking data would help the most people. It never changes route ranking", 5000);
   await smoothScroll(page, await page.evaluate(() => document.body.scrollHeight), 1500);
   await caption(page, "どの画面も下に、出典・データの時点・問い合わせ先・注意書き", "Every view ends with sources, data time, contact and disclaimer", 4500);

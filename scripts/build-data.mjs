@@ -74,8 +74,8 @@ const OPERATORS = [
 const AREA = { minLat: 35.5, maxLat: 35.85, minLon: 139.55, maxLon: 139.95 };
 
 const GTFS_PATHWAYS = [
-  ["public", "files/Toei/data/Toei-Train-GTFS-Pathway.zip"],
-  ["challenge", "files/JR-East/data/JR-East-Train-GTFS-Pathway.zip"],
+  ["public", "files/Toei/data/Toei-Train-GTFS-Pathway.zip", "都営"],
+  ["challenge", "files/JR-East/data/JR-East-Train-GTFS-Pathway.zip", "JR東日本"],
 ];
 const TOEI_BUS_GTFS = ["public", "files/Toei/data/ToeiBus-GTFS.zip"];
 
@@ -225,13 +225,15 @@ async function buildLive(publicOnly) {
   }
 
   const pathways = [];
-  for (const [host, path] of GTFS_PATHWAYS) {
+  for (const [host, path, publisher] of GTFS_PATHWAYS) {
     if (!usable(host)) continue;
     try {
       const gtfs = await readGtfs(new Uint8Array(await (await get(host, path)).arrayBuffer()), ["stops", "pathways"]);
-      const found = analysePathways(gtfs.stops, gtfs.pathways);
+      const found = analysePathways(gtfs.stops, gtfs.pathways, publisher);
       pathways.push(...found);
-      console.log(`${path}: ${found.length} stations with pathways`);
+      const codes = found.reduce((n, p) => n + Object.keys(p.exitsByCode ?? {}).length, 0);
+      const pairs = found.reduce((n, p) => n + (p.stepFreePairs ?? []).length, 0);
+      console.log(`${path}: ${found.length} stations with pathways, ${codes} platform codes with a step-free exit, ${pairs} step-free platform pairs`);
     } catch (err) {
       console.log(`skip ${path}: ${err.message}`);
     }
@@ -268,6 +270,9 @@ async function buildLive(publicOnly) {
   });
   const walked = network.graph.edges.filter((e) => e.kind === "transfer" && e.evidence.some((x) => x.source === "ほこナビ")).length;
   console.log(`ほこナビ evidence on ${walked} transfer edges`);
+  const tally = {};
+  for (const e of network.graph.edges) if (e.kind === "transfer") tally[e.basis ?? e.stepFree] = (tally[e.basis ?? e.stepFree] ?? 0) + 1;
+  console.log(`transfer verdicts: ${JSON.stringify(tally)}; ${Object.values(network.facilities.exits).filter((x) => x.stepFree).length} stations with a step-free exit of their own`);
 
   let bus = { source: "odpt", builtAt, routes: [] };
   try {
